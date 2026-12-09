@@ -1,7 +1,8 @@
 # Masterarbeit Aviation AI – Forschungsstand
 
-**Stand:** 6. Dezember 2026  
-**Status:** DS05-Exploration, Rohsensor-Baseline, Feature-Ablation und Healthy-Reference-Pilot mit Robustheits- und Cross-Target-Analyse abgeschlossen. pyCycle-Machbarkeit, betriebspunktabhängige HPC-Sensitivitäten, modellinterne Schätzunsicherheit und nichtlineare Rückschätzung untersucht. Der Transfer auf DS05 wurde als Machbarkeitsprüfung ausgewertet. Die Fehlermechanismen und die gemeinsame inverse Schätzung wurden in Phase 4.1 und 4.2 untersucht.
+**Stand:** 9. Dezember 2026
+
+**Status:** DS05-Exploration, Rohsensor-Baseline, Feature-Ablation und Healthy-Reference-Pilot mit Robustheits- und Cross-Target-Analyse abgeschlossen. pyCycle-Machbarkeit, betriebspunktabhängige HPC-Sensitivitäten, modellinterne Schätzunsicherheit und nichtlineare Rückschätzung untersucht. Der Transfer auf DS05 wurde als Machbarkeitsprüfung ausgewertet. Die Fehlermechanismen und die gemeinsame inverse Schätzung wurden in Phase 4.1 und 4.2 untersucht. Phase 5.1 hat die mathematische Trennbarkeit und die Schätzung bei unbekanntem Nc-Offset geprüft.
 
 ## 1. Forschungsrichtung B2
 **Arbeitstitel:** *Physics-Guided Estimation of High-Pressure Compressor Efficiency and Flow-Capacity Degradation under Varying Flight Conditions.*
@@ -368,3 +369,21 @@ Bericht, Paar- und Engine-Analysen, Referenzdiagnostik, Vorwärtsbewertung, Graf
 
 - J2 mit geschrumpfter Sensorkovarianz ist eine einfache Referenz für vollständige und hinreichend kalibrierte Sensorik. Die getestete lokale Supportregel und eine komplexe hybride Architektur werden auf dieser Grundlage vorerst zurückgestellt. Offen sind eine verlässliche Offsetbehandlung, eine Qualitätsentscheidung auf neuen Triebwerken sowie die Unabhängigkeit von dieser einzelnen simulierten Development-Population. Eine Eingrenzung oder Auswahl für unabhängige Validierung müsste vor Öffnung der offiziellen DS05-Testdaten festgelegt werden.
 - Ergebnisbericht, Vorhersagen, Fehler-, Support- und Kontrasttabellen, fünf Grafiken, Code und Ausführungsanleitung liegen in `work/b2_joint_inverse_pilot`. Der Bericht heißt `JOINT_INVERSE_PILOT_REPORT.md`. Geprüft wurden 10.920 archivierte direkte Flugprognosen, 2.493 exakte Rückfälle, 46 innere Aufteilungen, sämtliche 816 Matching-Verknüpfungen und 54 beschränkte Fits mit einem unabhängigen numerischen Solver. Die offiziellen DS05-Testdaten blieben reserviert.
+
+
+## 20. Mathematische Trennbarkeit und unbekannter Nc-Offset
+
+Forschungsrichtung B ist für die weitere Arbeit gewählt. Die geplanten Meilensteine sind die Proposal-Verteidigung Anfang März 2027 und die Einreichung Ende Mai 2027.
+
+### Bestätigte Befunde
+
+- Ein konstanter relativer Nc-Offset wirkt auf die absolute Drehzahl: Die zusätzliche Residualkomponente ist $b e_c e_c^T[s^{\mathrm{ref}}+f(W,\theta)]$. Die exakte Form wurde vor der Linearisierung abgeleitet. Bei der affinen Ridge-Antwort enthält sie einen bilinearen Offset×Health-Term. Die freie lokale Projektion, die Schur-Komplement-Information und die Minimum-Varianz-Indikatoren wurden algebraisch und numerisch abgeglichen. In 15.154 DS05-Fällen mit inaktiver Health-Box stimmten Indikator und linear profilierter Schätzer bis auf Rundung überein.
+- In pyCycle ist ein freier Offset bei nur einem Betriebspunkt lokal äquivalent zum Informationsstand ohne Nc. Bei 0,1 % angenommener unabhängiger Sensor-SD beträgt die lokale Flow-SD mit Offsetfreiheitsgrad 4,010 pp am REF-Punkt, 1,337 pp für neun REF-Wiederholungen und 0,265 pp für neun unterschiedliche Betriebspunkte. Die Kontrollrechnungen mit 53 älteren und 24 separat simulierten nichtlinearen Fällen zeigen deutliche Verstärkung von Modellabweichungen. Der rauschfreie zentrale Offsetprojektor erreicht für 1-%- und 3-%-Faktoränderungen Flow-MAE von 2,579 und 17,229 pp. Die pyCycle- und DS05-Skalen bleiben getrennt.
+- Bei DS05 bleibt das erweiterte Design für volle Sensorik über alle bewerteten Flüge numerisch von Rang drei. Mit acht S4-Punkten und korrelierter Arbeitskovarianz verbleiben im Median nur 1,7 % der schwächsten Health-Information. Die mediane Konditionszahl steigt von 1,38 auf 10,99. Lokale Flow-SD 0,222 → 1,713 pp. Die Soll-Entkopplung auf dem eigenen Design schützt nicht vor Kreuzsensitivität bei anderer Engine-Zusammensetzung. Bei den 26 schwierigen historischen W-Zeilenpaaren erreicht J2 26 richtige Flow-Richtungen und die freie inverse Schätzung 10.
+- Dieselben 390 Development-Flüge und sechs äußeren LOEO-Folds wurden bei identischen S4-/64-Messpunkten verglichen. Das historische R und J2 wurden bis auf Rundung reproduziert. Bei acht Punkten ohne Offset erreicht J2 0,028/0,062 pp Makro-MAE für Efficiency/Flow, die freie Inversion 0,098/0,497 pp. Bei 0,5 % relativer Nc-Offset-SD erreicht die freie Inversion 0,497 pp Flow gegenüber 1,084 pp (J2), 0,418 pp (R) und 0,373 pp (R ohne Nc). Die geschrumpfte Offsetvariante erreicht 0,981 pp. Die zusätzliche Offset-SD wurde in fünf vorgegebenen Stärken mit denselben sechs Ziehungen verglichen. Die wahre Störung floss nur in die Auswertung ein. Die 531.960 Flugprognosen waren endlich. Die freie Variante liegt bei acht sauberen Punkten in 62,1 % der Fälle an einer Health-Grenze.
+- Die Herleitungen liefern lokale Aussagen und modellbasierte Standardabweichungen. Sie belegen weder globale Identifizierbarkeit noch real kalibrierte Konfidenzintervalle. Die DS05-Antwort ist empirisch und die beschränkte Suche stellt kein mathematisches globales Optimumszertifikat dar. Die offiziellen DS05-Testdaten bleiben reserviert.
+
+### Entscheidung für Phase 5.2
+
+- Ein kleiner strukturierter Vorwärtsmodell-Pilot mit zwei W-abhängigen Köpfen für Baseline und Health-Sensitivitäten ist prüfbar. Die exakte relative Offsetgleichung bleibt analytisch außerhalb des Netzes. Priorität haben unabhängige Kalibrierung, stabile Ableitungen und eine vorab definierte Rückfallregel auf die robusten R-Baselines. Erzwungene Orthogonalität oder starke Unabhängigkeitsstrafen ersetzen keine Messinformation. Die Methode muss an denselben Messpunkten in sauberen und gestörten Szenarien einen zusätzlichen Nutzen zeigen. Wissenschaftliche Neuheit erfordert eine vertiefte Literaturprüfung und unabhängige Validierung.
+- Mathematische Herleitung, Berichte, vollständige Tabellen, Abbildungen und Code liegen in `work/b2_mathematical_framework`. Die Herleitung ist in `MATHEMATICAL_DERIVATIONS.tex` und `MATHEMATICAL_FRAMEWORK.md` auf Englisch dokumentiert.

@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\Nc}{N_{\mathrm c}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Id}{\mathrm I}
+\title{Local identifiability and minimum-variance decoupling of HPC degradation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Observation model and exact relative offset}
+Let $W_i$ be the observed operating condition at measurement point $i$ and
+$\theta=(\theta_\eta,\theta_f)\T$ the dimensionless efficiency and flow-capacity modifiers,
+constant within a flight. Let $s_i^{\rm ref}$ be a fixed reference for the sensor vector.
+The noiseless native sensor value is $s_i^{\rm ref}+f(W_i,\theta)$, so $f$
+predicts the sensor residual in native units. With $e_c$ selecting the \(\Nc\) channel,
+a common dimensionless relative gain offset $b$ over the flight gives
+\begin{align}
+s_i^{\rm obs}&=(\Id+b e_ce_c\T)\big[s_i^{\rm ref}+f(W_i,\theta)\big]+\epsilon_i,\\
+r_i^{\rm obs}&=s_i^{\rm obs}-s_i^{\rm ref}=
+f(W_i,\theta)+b e_c q_i(\theta)+\epsilon_i,\qquad
+q_i(\theta)=e_c\T\big[s_i^{\rm ref}+f(W_i,\theta)\big].
+\end{align}
+Here $b=10^{-3}$ denotes a relative offset of $0.1\%$. This equation treats stochastic
+error as additive after the deterministic gain. If the gain acts on pre-existing
+noise as well, its conditional covariance generally depends on $b$.
+For DS05, $s_i^{\rm ref}$ is the training-only healthy estimate and the reference is
+kept fixed during the perturbation. For pyCycle, it is the operating-point nominal
+output at map factors $(1,1)$. The pyCycle factors are distinct from the DS05
+modifiers. In pyCycle relative sensor coordinates both sides of the residual
+equation are divided componentwise by $s_i^{\rm ref}$.
+
+Choose a fixed expansion point $(\theta_0,0)$. Write
+$\theta=\theta_0+D_\theta z$ and $b=b_*\beta$, with a positive diagonal health scale
+$D_\theta$ and $b_*=10^{-3}$. Then
+\begin{equation}
+r_i^{\rm obs}-f(W_i,\theta_0) = H_i z + g_i\beta + \epsilon_i +
+O(\|z\|^2+|\beta|\|z\|),\quad
+H_i=\left.\frac{\partial f_i}{\partial\theta}\right|_{\theta_0}D_\theta,
+\quad g_i=b_*e_c q_i(\theta_0).
+\end{equation}
+For an affine forward model the remainder is exactly $\beta D_i z$ with
+$D_i=b_*e_ce_c\T H_i$. An additive offset on the residual would instead imply a
+different nuisance column and a different estimator. The DS05 expansion point and
+scales are the outer-training mean and standard deviations. For pyCycle the
+comparison uses $D_\theta=0.01\Id$ and nominal conditions. Rank is invariant to
+positive rescaling. Singular values, conditioning and angles involving sums
+depend on the declared metric and scale.
+
+\section{Whitening, information and elimination}
+Stack the flight points. For a fixed positive-definite working covariance
+$\Sigma=LL\T$, let $x=L^{-1}(r^{\rm obs}-f_0)$,
+$A=L^{-1}H$ and $u=L^{-1}g$. Two health coordinates are locally linearly identifiable
+with known offset if $\rank A=2$. With a nonzero unknown nuisance column they are
+identifiable if $\rank[A\ u]=3$, or equivalently $\rank(PA)=2$, where
+\[
+P=\Id-u(u\T u)^{-1}u\T .
+\]
+When the selected channels omit \(\Nc\), $u=0$ and $P=\Id$. In this case the
+measurement channel model contains no information about $b$.
+In the fixed Gaussian model with parameter-independent $\Sigma$, the Fisher
+information of $(z,\beta)$ is the Gram matrix of $[A\ u]$. Otherwise this Gram
+matrix is the local weighted least-squares information measure. Eliminating
+the unknown nuisance gives the Schur complement
+\begin{equation}
+F_{h\mid b}=A\T A-A\T u(u\T u)^{-1}u\T A=A\T PA=(PA)\T(PA).
+\end{equation}
+Hence information loss is positive semidefinite and has rank at most one.
+For any direction $v$ with $Av\ne0$, its fractional loss equals
+$\cos^2(Av,u)$. If $\beta$ is penalized by $\lambda\beta^2$, the profiled form uses
+$Q_\lambda=\Id-u(u\T u+\lambda)^{-1}u\T$. The augmented diagonal term $\lambda$
+represents imposed information. With a true Gaussian random effect and the
+corresponding variance, marginalization gives the same information through the
+Woodbury identity. For a fixed unknown offset and a shrinkage estimator the
+sampling covariance is instead the sandwich covariance of the linear indicator.
+Repeated points can share reference and model errors. A working block-diagonal
+$\Sigma$ does not establish repeated-point independence or calibrated
+confidence limits.
+
+Positive rank is a local differential property. Practical identifiability also
+requires sensitivity in weak directions, adequate error characterisation and
+sufficient model stability. Global identifiability requires injectivity over an
+explicit nonlinear parameter region. Full local rank, a small reconstruction
+error, an active box constraint and the existence of a numerical minimizer
+individually provide no such result.
+
+\section{Minimum-variance linear indicators}
+For a full-column-rank stacked design $M=[H\ g]$, the coefficient vector $c_j$
+solves
+\[
+\min_{c} c\T\Sigma c \quad\text{subject to}\quad M\T c=d_j,
+\quad d_\eta=(1,0,0)\T,\quad d_f=(0,1,0)\T.
+\]
+The Lagrangian stationarity equation is $\Sigma c=M\nu$ up to the multiplier sign
+convention. Thus
+\[
+c_j=\Sigma^{-1}M(M\T\Sigma^{-1}M)^{-1}d_j.
+\]
+Applying the two coefficients to the centered observations recovers the first
+two coordinates of generalized least squares. Equivalently,
+\begin{equation}
+\widehat z=(A\T PA)^{-1}A\T Px,\qquad
+\widehat\beta=(u\T u)^{-1}u\T(x-A\widehat z).
+\end{equation}
+This equivalence uses the same fixed design and covariance, unconstrained
+quadratic loss and linear nuisance. With a health box the objective can still
+be profiled, but the constrained estimate is piecewise affine in the data.
+The exact relative offset changes the health-sensitivity matrix to $A+\beta
+L^{-1}D$ and is bilinear in $(z,\beta)$. A fixed linear indicator agrees with
+its inverse only in the linearized, unconstrained limit or in special cases
+where the omitted interaction vanishes in the relevant subspace. At one
+operating point, removing arbitrary additive \(\Nc\) contamination discards
+that coordinate's marginal information even under correlated sensor noise.
+For multiple operating points a single persistent bias removes only one
+flight-wide direction. Variation orthogonal to that direction can remain
+informative. If $P A$ lacks rank two, simultaneous exact decoupling of both
+health parameters is infeasible.
+
+A useful approximate decoupler is
+$C_\lambda=(A\T Q_\lambda A)^{-1}A\T Q_\lambda$ in whitened
+coordinates. Under the working white-noise assumption its conditional covariance is
+$C_\lambda C_\lambda\T$. Its offset leakage is $C_\lambda u\beta$.
+Even for $\lambda=0$ the two coordinates can have correlated errors. If the
+actual Jacobian is $H+\Delta H$ and the nuisance column is $g+\Delta g$, the
+corresponding local leakage is exactly $C L^{-1}\Delta H$ and $C L^{-1}\Delta g$
+relative to the nominal transformation. Small intended signal and large
+coefficient norm amplify model errors. Curvature adds finite-amplitude
+cross-sensitivity beyond this first-order expression.
+
+\section{Exact offset-aware inverse as a profiled problem}
+For the affine DS05 model use
+\[
+\mathcal L(z,\beta)=\|x-\beta u-(A+\beta L^{-1}D)z\|^2+\lambda\beta^2 .
+\]
+At fixed $\beta$ the two-dimensional problem in $z$ is a convex quadratic
+with the fold's marginal health limits. Its optimum is the unconstrained
+solution if feasible, or an optimum on an edge. A bounded one-dimensional
+profile search over $\beta$ therefore retains the exact relative-offset mean
+model. A broad search box is a numerical/physical restriction. Estimation
+near this box and local alternatives must be inspected. In the ideal
+unbounded local linear model the variance for the known-covariance Gaussian
+case is $F_{h\mid b}^{-1}$, or $D_\theta F_{h\mid b}^{-1}D_\theta$ in native
+health units. A box can reduce measured error through prior restriction
+without adding sensor information.
+
+\section{Information supplied by an added sensor block}
+Partition the observations into retained channels $a$ and additional channels $c$.
+For the extended design $J=[H\ g]$ and working covariance blocks $\Sigma_{ij}$,
+the full information equals the information using the retained channels plus
+\begin{equation}
+\left(J_c-\Sigma_{ca}\Sigma_{aa}^{-1}J_a\right)\T
+\left(\Sigma_{cc}-\Sigma_{ca}\Sigma_{aa}^{-1}\Sigma_{ac}\right)^{-1}
+\left(J_c-\Sigma_{ca}\Sigma_{aa}^{-1}J_a\right).
+\end{equation}
+This follows by subtracting the linear conditional prediction of the added block
+before whitening. It credits the added channel only for its conditional response.
+If the added block has one coordinate at one operating point and that coordinate
+has an unrestricted offset, the offset can fit the entire conditional residual.
+The profiled health information is then the retained-channel information, even for
+correlated errors. With several operating points the added block has a larger
+dimension. A single shared offset removes only its direction. The remaining
+conditional responses can improve health information. The joint covariance also
+determines which part of a measurement improves the effective health variance.
+Neither ranking sensors by marginal correlation nor simply adding separate channel
+information is valid in general.
+\section{Relation to gas-path diagnostics}
+Sensor-to-health influence matrices, residuals, weighted least squares and
+measurement selection are established tools in gas-path analysis. The
+formulation above isolates the effect of one flight-persistent measurement
+nuisance, and tests consequences in the specified archived models. It does
+not establish structural identifiability of the real engine. See
+\href{https://doi.org/10.2514/3.60240}{Urban, Gas Path Analysis Applied to
+Turbine Engine Condition Monitoring (1973)} and
+\href{https://doi.org/10.1115/1.4032339}{Simon and Rinehart, Sensor Selection for
+Aircraft Engine Performance Estimation and Gas Path Fault Diagnostics (2016)}.
+Partitioned least squares is also related to the
+\href{https://doi.org/10.2307/1907330}{Frisch--Waugh residualization principle}.
+\end{document}

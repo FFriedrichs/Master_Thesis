@@ -16,6 +16,7 @@ This repository records the experiments behind a master's thesis on estimating h
 | Empirical identifiability | [Cross-target analysis](work/b2_identifiability/IDENTIFIZIERBARKEIT_CROSSTARGET_BERICHT.md) |
 | Thermodynamic feasibility and inverse estimation | [pyCycle setup](work/b2_physics_feasibility/FEASIBILITY_REPORT.md), [operating points](work/b2_operating_identifiability/OPERATING_IDENTIFIABILITY_REPORT.md), [noise](work/b2_noise_identifiability/NOISE_IDENTIFIABILITY_REPORT.md) and [nonlinear inversion](work/b2_nonlinear_inverse/NONLINEAR_INVERSE_REPORT.md) |
 | DS05 transfer and joint inverse pilot | [Phase 4](work/b2_ds05_multipoint_transfer/DS05_MULTIPOINT_TRANSFER_REPORT.md), [Phase 4.1](work/b2_failure_mechanisms/FAILURE_MECHANISMS_REPORT.md) and [Phase 4.2](work/b2_joint_inverse_pilot/JOINT_INVERSE_PILOT_REPORT.md) |
+| Mathematical identifiability and persistent sensor gain | [Phase 5.1 framework](work/b2_mathematical_framework/MATHEMATICAL_FRAMEWORK.md), [sensor decoupling](work/b2_mathematical_framework/SENSOR_DECOUPLING_REPORT.md) and [offset-aware inverse results](work/b2_mathematical_framework/OFFSET_AWARE_INVERSE_REPORT.md) |
 
 ## Running the DS05 baseline
 
@@ -29,4 +30,4 @@ python3.12 -m venv .venv
 
 On Windows, the virtual environment's interpreter is `.venv\Scripts\python.exe`. Later experiments document their dependencies in `AUSFUEHRUNG.md` or their reports. In those instructions, the project workspace that contains the experiment folders corresponds to `work/` in this checkout. Some historical Colab and replay scripts reference their original execution paths.
 
-The Git snapshot contains reports, figures and selected CSV tables, including the per-engine Phase 4.2 metrics. Full prediction tables, fold binaries and portable replay bundles stay in the original experiment archives. Restore the required inputs at the paths specified in each run guide before replaying a later phase.
+The Git snapshot contains reports, figures and selected CSV tables, including the per-engine metrics for Phases 4.2 and 5.1. Full prediction tables, fold binaries and portable replay bundles stay in the original experiment archives. Restore the required inputs at the paths specified in each run guide before replaying a later phase.
