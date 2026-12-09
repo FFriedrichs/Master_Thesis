@@ -1,0 +1,245 @@
+{
+  "baseline": {
+    "dataset": "/workspace/work/N-CMAPSS_DS05.h5",
+    "dataset_bytes": 2599166216,
+    "split": "dev",
+    "features": [
+      "alt",
+      "Mach",
+      "TRA",
+      "T2",
+      "T24",
+      "T30",
+      "T48",
+      "T50",
+      "P15",
+      "P2",
+      "P21",
+      "P24",
+      "Ps30",
+      "P40",
+      "P50",
+      "Nf",
+      "Nc",
+      "Wf"
+    ],
+    "targets": [
+      "HPC_eff_mod",
+      "HPC_flow_mod"
+    ],
+    "target_zero_based_columns": [
+      4,
+      5
+    ],
+    "splitter": "LeaveOneGroupOut",
+    "model": "RandomForestRegressor",
+    "model_params": {
+      "n_estimators": 100,
+      "max_depth": 14,
+      "min_samples_leaf": 8,
+      "max_features": 1.0,
+      "bootstrap": true,
+      "random_state": 42,
+      "n_jobs": 3
+    },
+    "target_transform": "StandardScaler fitted in training fold only",
+    "sampling": {
+      "cycles_per_engine": 65,
+      "rows_per_cycle": 64,
+      "rule": "rounded evenly spaced cycle ranks and midpoint row ranks"
+    },
+    "folds": [
+      {
+        "held_out_engine": 1,
+        "train_engines": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n_train": 20800,
+        "n_evaluated": 4160
+      },
+      {
+        "held_out_engine": 2,
+        "train_engines": [
+          1,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n_train": 20800,
+        "n_evaluated": 4160
+      },
+      {
+        "held_out_engine": 3,
+        "train_engines": [
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "n_train": 20800,
+        "n_evaluated": 4160
+      },
+      {
+        "held_out_engine": 4,
+        "train_engines": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        "n_train": 20800,
+        "n_evaluated": 4160
+      },
+      {
+        "held_out_engine": 5,
+        "train_engines": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "n_train": 20800,
+        "n_evaluated": 4160
+      },
+      {
+        "held_out_engine": 6,
+        "train_engines": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "n_train": 20800,
+        "n_evaluated": 4160
+      }
+    ],
+    "python": "3.12.14",
+    "versions": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "h5py": "3.16.0",
+      "sklearn": "1.8.0",
+      "matplotlib": "3.10.8"
+    }
+  },
+  "features": [
+    "T30/T24",
+    "T30−T24",
+    "Nc korrigiert",
+    "Ps30/P24"
+  ],
+  "temperature_reference_K": 288.15,
+  "combinations": {
+    "0": [],
+    "1": [
+      "T30/T24"
+    ],
+    "2": [
+      "T30−T24"
+    ],
+    "3": [
+      "T30/T24",
+      "T30−T24"
+    ],
+    "4": [
+      "Nc korrigiert"
+    ],
+    "5": [
+      "T30/T24",
+      "Nc korrigiert"
+    ],
+    "6": [
+      "T30−T24",
+      "Nc korrigiert"
+    ],
+    "7": [
+      "T30/T24",
+      "T30−T24",
+      "Nc korrigiert"
+    ],
+    "8": [
+      "Ps30/P24"
+    ],
+    "9": [
+      "T30/T24",
+      "Ps30/P24"
+    ],
+    "10": [
+      "T30−T24",
+      "Ps30/P24"
+    ],
+    "11": [
+      "T30/T24",
+      "T30−T24",
+      "Ps30/P24"
+    ],
+    "12": [
+      "Nc korrigiert",
+      "Ps30/P24"
+    ],
+    "13": [
+      "T30/T24",
+      "Nc korrigiert",
+      "Ps30/P24"
+    ],
+    "14": [
+      "T30−T24",
+      "Nc korrigiert",
+      "Ps30/P24"
+    ],
+    "15": [
+      "T30/T24",
+      "T30−T24",
+      "Nc korrigiert",
+      "Ps30/P24"
+    ]
+  },
+  "reused_predictions": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    15
+  ],
+  "permutation_blocks": {
+    "Temperatur T24/T30": [
+      "T24",
+      "T30"
+    ],
+    "Core-Drehzahl Nc": [
+      "Nc"
+    ],
+    "Druck P24/Ps30": [
+      "P24",
+      "Ps30"
+    ],
+    "Alle fünf Quellsensoren": [
+      "T24",
+      "T30",
+      "Nc",
+      "P24",
+      "Ps30"
+    ]
+  },
+  "permutation_repeats": 5,
+  "permutation_seed_base": 20261130,
+  "permutation_strata": "Tertiles of alt, Mach, TRA and T2 fitted on training fold",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  },
+  "sample_digest": "81f7f2d2bfd06aa281cf78ac571e7c07851baeb3c56296b53a48c86ab3767da5",
+  "prior_digest": "e7f0bbfd16cdfe97b09adea24c7871b1954f7991bba425492a6fc79539fe1091",
+  "runner_digest": "50725d2474b1dc2dca0a9b448916ab4702cf70c45641f1833daf6077f40a6d91"
+}

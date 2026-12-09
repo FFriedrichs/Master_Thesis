@@ -1,0 +1,2 @@
+first_sampled_cycle,last_sampled_cycle,early_cycle_max,late_cycle_min,early_candidates,late_candidates,accepted_pairs,rejected_early,unique_late_partners,late_partners_used_multiple_times,pairs_with_reused_late_partner,uses_beyond_first,max_uses_of_one_late_partner
+1,80,12.85,68.15,1115,1073,1074,41,428,238,884,646,31

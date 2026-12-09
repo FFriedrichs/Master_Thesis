@@ -1,0 +1,32 @@
+# Master Thesis B2 · HPC Degradation Estimation
+
+This repository records the experiments behind a master's thesis on estimating high-pressure compressor efficiency and flow-capacity degradation under varying flight conditions. The data-driven experiments use the N-CMAPSS DS05 development split. The pyCycle studies use a separate thermodynamic reference model. The official DS05 test engines remain reserved.
+
+- [Research context and verified findings](PROJECT_CONTEXT.md)
+- [Project workflow and validation rules](AGENTS.md)
+- [Original exploratory Colab notebook, with outputs cleared](notebooks/DS05.ipynb)
+
+## Experiments
+
+| Study | Code, reports and results |
+| --- | --- |
+| Early/late operating-point matching | [Matching audit](work/audit_ds05.py) and [sensor screening](work/screen) |
+| Baselines and physics features | [Baseline evaluation](work/b2_evaluation), [physics features](work/b2_physics) and [feature ablation](work/b2_grid) |
+| Healthy Reference | [Evaluation](work/b2_healthy), [method audit](work/b2_healthy_audit/METHODEN_AUDIT_DS05.md) and [robustness report](work/b2_healthy_robustness/ERGEBNISBERICHT_DS05_ROBUSTHEIT.md) |
+| Empirical identifiability | [Cross-target analysis](work/b2_identifiability/IDENTIFIZIERBARKEIT_CROSSTARGET_BERICHT.md) |
+| Thermodynamic feasibility and inverse estimation | [pyCycle setup](work/b2_physics_feasibility/FEASIBILITY_REPORT.md), [operating points](work/b2_operating_identifiability/OPERATING_IDENTIFIABILITY_REPORT.md), [noise](work/b2_noise_identifiability/NOISE_IDENTIFIABILITY_REPORT.md) and [nonlinear inversion](work/b2_nonlinear_inverse/NONLINEAR_INVERSE_REPORT.md) |
+| DS05 transfer and joint inverse pilot | [Phase 4](work/b2_ds05_multipoint_transfer/DS05_MULTIPOINT_TRANSFER_REPORT.md), [Phase 4.1](work/b2_failure_mechanisms/FAILURE_MECHANISMS_REPORT.md) and [Phase 4.2](work/b2_joint_inverse_pilot/JOINT_INVERSE_PILOT_REPORT.md) |
+
+## Running the DS05 baseline
+
+Use Python 3.12 and the listed dependencies. Obtain `N-CMAPSS_DS05.h5` separately from the [NASA N-CMAPSS dataset archive](https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip). Run from the repository root and supply your own HDF5 path.
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r work/b2_ds05_multipoint_transfer/requirements.txt
+.venv/bin/python work/train_b2_ds05.py --h5 /path/to/N-CMAPSS_DS05.h5 --out work/run_phase_baseline
+```
+
+On Windows, the virtual environment's interpreter is `.venv\Scripts\python.exe`. Later experiments document their dependencies in `AUSFUEHRUNG.md` or their reports. In those instructions, the project workspace that contains the experiment folders corresponds to `work/` in this checkout. Some historical Colab and replay scripts reference their original execution paths.
+
+The Git snapshot contains reports, figures and selected CSV tables, including the per-engine Phase 4.2 metrics. Full prediction tables, fold binaries and portable replay bundles stay in the original experiment archives. Restore the required inputs at the paths specified in each run guide before replaying a later phase.

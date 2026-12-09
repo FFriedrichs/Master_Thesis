@@ -1,0 +1,79 @@
+{
+  "ds05_analogs": {
+    "outputs": [
+      "T24_degR",
+      "T30_degR",
+      "T48_degR",
+      "P24_psia",
+      "Ps30_psia",
+      "Nc_rpm",
+      "Wf_lbm_s"
+    ],
+    "singular_values": [
+      1.482690751135968,
+      0.2331686445328987
+    ],
+    "rank": 2,
+    "cosine": 0.7361993608985504,
+    "condition_2": 6.358877087038043,
+    "relative_vector_linearization_errors_pct_at_1pct_3pct": [
+      [
+        31.646187422297015,
+        25.374732735367953
+      ],
+      [
+        48.398309152172665,
+        28.18813562862973
+      ]
+    ],
+    "mixed_grid_relative_vector_linearization_error_pct": [
+      33.62512282650518,
+      37.35656464224124,
+      48.62057681996399,
+      49.78659211342874
+    ]
+  },
+  "all_outputs": {
+    "outputs": [
+      "T24_degR",
+      "T30_degR",
+      "T48_degR",
+      "P24_psia",
+      "Ps30_psia",
+      "Nc_rpm",
+      "Wf_lbm_s",
+      "hpc_Tt_in_degR",
+      "hpc_Pt_in_psia",
+      "Pt30_psia",
+      "hpc_Wc_lbm_s",
+      "hpc_W_in_lbm_s",
+      "hpc_eff",
+      "hpc_PR",
+      "Fn_lbf",
+      "T4_degR"
+    ],
+    "singular_values": [
+      3.1857810324779563,
+      0.24078223438934457
+    ],
+    "rank": 2,
+    "cosine": 0.93197419437573,
+    "condition_2": 13.230963823213603,
+    "relative_vector_linearization_errors_pct_at_1pct_3pct": [
+      [
+        24.916122128862877,
+        21.229710666284067
+      ],
+      [
+        40.383129007042314,
+        23.624924992192824
+      ]
+    ],
+    "mixed_grid_relative_vector_linearization_error_pct": [
+      26.517119835136846,
+      30.02096629719847,
+      40.59079808858647,
+      41.716653494335034
+    ]
+  }
+}

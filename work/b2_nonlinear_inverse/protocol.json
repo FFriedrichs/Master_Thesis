@@ -1,0 +1,52 @@
+{
+  "points": ["REF", "BODEN", "REISE_M07"],
+  "grid_factors": [0.96, 0.97, 0.98, 0.99, 1.0],
+  "held_out_factors": {
+    "eff_mild": [0.985, 1.0],
+    "flow_mild": [1.0, 0.985],
+    "joint_mid": [0.975, 0.975],
+    "mixed_eff": [0.965, 0.985],
+    "mixed_flow": [0.985, 0.965],
+    "knot_joint": [0.9995, 0.9995],
+    "knot_eff": [0.9995, 1.0],
+    "knot_flow": [1.0, 0.9995]
+  },
+  "inverse_cases": ["nominal", "eff_mild", "flow_mild", "joint_mid", "mixed_eff", "mixed_flow", "knot_joint"],
+  "noise_sd_pct": [0.01, 0.1, 0.5],
+  "offset_sd_pct": 0.1,
+  "offset_independent_sd_pct": 0.1,
+  "base_seed": 420305,
+  "draws": 1000,
+  "primary_factor_bounds": [0.96, 1.0],
+  "minimum_valid_holdouts": 8,
+  "forward_gate": {
+    "median_whitened_rmse_max": 0.5,
+    "maximum_whitened_rmse_max": 1.0,
+    "maximum_standardized_channel_error_max": 2.0
+  },
+  "inverse_gate": {
+    "median_case_maximum_abs_error_pp": 0.25,
+    "maximum_abs_error_pp": 0.5
+  },
+  "selection_policy": "For each design and noise, apply both gates to every held-out case. Among eligible models prefer lower RMS over the held-out whitened vector errors, with bilinear as greater-priority tie break. Treat this as a test of the interpolation family and no independent estimate of model selection stability. Run exploratory D at all noise levels labeled eligible or ineligible.",
+  "direct_single": [
+    ["REF", "nominal", "iid_0.5", 0],
+    ["REF", "mixed_eff", "iid_0.01", 0],
+    ["REF", "mixed_flow", "iid_0.1", 0],
+    ["REF", "joint_mid", "iid_0.5", 0],
+    ["BODEN", "eff_mild", "iid_0.1", 0],
+    ["BODEN", "flow_mild", "iid_0.5", 0],
+    ["BODEN", "mixed_flow", "iid_0.01", 0],
+    ["REISE_M07", "eff_mild", "iid_0.5", 0],
+    ["REISE_M07", "flow_mild", "iid_0.1", 0],
+    ["REISE_M07", "mixed_eff", "iid_0.1", 0],
+    ["REISE_M07", "joint_mid", "iid_0.01", 0],
+    ["REISE_M07", "mixed_flow", "iid_0.5", 0]
+  ],
+  "direct_multi": [],
+  "alternative_starts": ["REF/eff_1/noise_free", "REF/both_3/monte_carlo", "REISE_M07/flow_3/monte_carlo"],
+  "alternate_factor_start": [0.982, 0.982],
+  "max_direct_nfev": 12,
+  "forward_failure_policy": "Try nearest valid cached thermodynamic state, then independent nominal start when distinct. Record both. Stop the optimizer start if both attempts fail; no fabricated residual. Keep the failed fit in the planned denominator.",
+  "slope_percent": 0.1
+}

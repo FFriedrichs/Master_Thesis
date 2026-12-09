@@ -1,0 +1,37 @@
+{
+  "upstream_commit": "867f1d6acb340d5a9840ce5a53345aa8893ce133",
+  "driver_sha256": "8bcf2084e376e87c90ccd7e08019ec44d2577e7028516d0e605e96a2a9f1f159",
+  "point": "OD_full_pwr",
+  "outer_boundary": {
+    "fc.alt": [
+      35000.0,
+      "ft"
+    ],
+    "fc.MN": [
+      0.8,
+      null
+    ],
+    "fc.dTs": [
+      0.0,
+      "degR"
+    ],
+    "T4_MAX": [
+      2857.0,
+      "degR"
+    ]
+  },
+  "factors": [
+    1.0,
+    0.99,
+    0.97
+  ],
+  "central_step": 0.005,
+  "energy_balance_limit_Btu_s": 1e-05,
+  "mass_balance_limit_lbm_s": 1e-07,
+  "shaft_balance_limit_hp": 0.0001,
+  "residual_limit": 1e-06,
+  "nominal_baseline_verified": true,
+  "normalization": "Jacobian rows divided by absolute nominal output; no measurement noise assumed",
+  "simulation_driver_sha256": "1d61dccd2d9ac8a80c62128e521ee8d4f93a227fbd7b7083dba478c65a8e0c31",
+  "plot_revision_note": "Figure title and legend placement revised after the simulation. Numerical outputs are unchanged."
+}

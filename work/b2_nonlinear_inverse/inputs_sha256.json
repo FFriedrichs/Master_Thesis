@@ -1,0 +1,18 @@
+{
+  "phase1_simulation_runs": {
+    "file": "b2_operating_identifiability/simulation_runs.csv",
+    "sha256": "c38b79e857d1cb8a1ab9803915db8ef6343b5d8075dfd16c6b0ae134f529f325"
+  },
+  "phase1_jacobians": {
+    "file": "b2_operating_identifiability/jacobian_by_operating_point.csv",
+    "sha256": "9de8b73c17dacddcb4e05c42e898b8e4b66ebd1307d9da5343ed447d57dd72de"
+  },
+  "phase2_solutions": {
+    "file": "b2_noise_identifiability/nonlinear_pilot_solutions.csv",
+    "sha256": "b9f5369f7194511c409c10bf640a59d20894f74cad40eec0629baf639b1294f4"
+  },
+  "predeclared_protocol": {
+    "file": "b2_nonlinear_inverse/protocol.json",
+    "sha256": "5c9b55aa15e3b513f8ede5d21f6709408cea4de3d87f6dffb256dae93843daab"
+  }
+}

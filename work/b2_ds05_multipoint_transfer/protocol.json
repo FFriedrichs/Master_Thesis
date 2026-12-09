@@ -1,0 +1,35 @@
+{
+  "sensor_sets": {
+    "full14": [],
+    "analog7": ["T24", "T30", "T48", "P24", "Ps30", "Nc", "Wf"],
+    "full_noNc": ["-Nc"],
+    "analog_noNc": ["T24", "T30", "T48", "P24", "Ps30", "Wf"],
+    "full_noPs30": ["-Ps30"],
+    "full_noWf": ["-Wf"]
+  },
+  "budgets": [4, 8, 16, 64],
+  "selection_seeds": [42101, 42102, 42103, 42104, 42105],
+  "noise_seeds": [42501, 42502, 42503, 42504, 42505, 42506],
+  "relative_nc_noise_pct": [0.1, 0.5],
+  "strong_flow_limit": -0.04,
+  "healthy_flight_coverage": "Insufficient if more than half of the 64 candidates are beyond the archived 95th-percentile healthy-distance threshold or outside a marginal healthy span.",
+  "information": {
+    "neighbors": 512,
+    "target_min_eigenvalue": 0.0025,
+    "target_max_condition": 30,
+    "min_flights": 12,
+    "min_effective_flights": 8,
+    "min_engines": 4,
+    "max_engine_weight": 0.55,
+    "primary_ridge": 0.01,
+    "ridge_controls": [0.001, 0.1],
+    "min_cosine": 0.7,
+    "max_relative_drift": 0.75,
+    "max_regularization_drift": 0.5,
+    "max_weighted_jacobian_condition": 30,
+    "residual_covariance_diagonal_shrinkage": 0.15,
+    "coverage_quantile": 0.95,
+    "leave_engine_control": "Delete one outer training engine from the local neighborhood and recompute other training residuals from the three eligible healthy engines; outer W and response scales stay fixed for this perturbation.",
+    "fallback": "S5e weighted W-diversity with reliability from local median cross-fitted healthy residual norm on training engines. Use whole-flight fallback if fewer than the required budget of independently supported candidates."
+  }
+}

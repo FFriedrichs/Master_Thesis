@@ -1,0 +1,40 @@
+{
+  "h5": "/workspace/work/N-CMAPSS_DS05.h5",
+  "h5_bytes": 2599166216,
+  "split": "dev",
+  "engines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "sensors": [
+    "T30/T24",
+    "Nc",
+    "Wf",
+    "P24",
+    "Ps30",
+    "T48"
+  ],
+  "stride": 100,
+  "cycle_window_fraction": 0.15,
+  "max_distance_exclusive": 0.35,
+  "matching_scale": {
+    "alt": 8021.778511622762,
+    "Mach": 0.12063872830965575,
+    "TRA": 18.226489175413416,
+    "T2": 19.65848601642862
+  },
+  "smd": "Late minus Early mean, divided by the unweighted pooled sample standard deviation of the Early/Late candidate groups.",
+  "relative_delta": "100 * (Late - Early) / Early",
+  "python": "3.12.14",
+  "versions": {
+    "h5py": "3.16.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "seed": 420205,
+  "draws": 1000,
+  "factor_delta_bounds": [
+    -0.04,
+    0.04
+  ],
+  "degradation_bounds": [
+    -0.04,
+    0
+  ],
+  "sensors": [
+    "T24_degR",
+    "T30_degR",
+    "T48_degR",
+    "P24_psia",
+    "Ps30_psia",
+    "Nc_rpm",
+    "Wf_lbm_s"
+  ],
+  "hpc_parameters": [
+    "s_eff",
+    "s_Wc"
+  ],
+  "normalizing_nominal": "Phase 1 per point",
+  "sha256": {
+    "simulation_runs.csv": "c38b79e857d1cb8a1ab9803915db8ef6343b5d8075dfd16c6b0ae134f529f325",
+    "jacobian_by_operating_point.csv": "9de8b73c17dacddcb4e05c42e898b8e4b66ebd1307d9da5343ed447d57dd72de"
+  }
+}

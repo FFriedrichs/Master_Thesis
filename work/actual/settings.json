@@ -1,0 +1,28 @@
+{
+  "h5": "/workspace/work/N-CMAPSS_DS05.h5",
+  "h5_bytes": 2599166216,
+  "split": "dev",
+  "engines": [
+    1,
+    5
+  ],
+  "stride": 100,
+  "cycle_window_fraction": 0.15,
+  "distance_strictly_below": 0.35,
+  "dev_sample_rows": 43507,
+  "scale": {
+    "alt": 8021.778511622762,
+    "Mach": 0.12063872830965575,
+    "TRA": 18.226489175413416,
+    "T2": 19.65848601642862
+  },
+  "ratio": "T30/T24",
+  "difference": "late - early",
+  "versions": {
+    "h5py": "3.16.0",
+    "scipy": "1.17.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8"
+  }
+}

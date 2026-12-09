@@ -1,0 +1,17 @@
+{
+  "qualified_points": [
+    "REISE_M07"
+  ],
+  "evaluation_factors": [
+    0.985,
+    0.985
+  ],
+  "finite_difference_increment": 2e-05,
+  "total_jacobian_seconds": 0.746474568999929,
+  "numeric_pair_seconds": 26.487476747000073,
+  "relative_error_norm_per_column": [
+    2.84025722e-05,
+    3.02635077e-05
+  ],
+  "applicability": "New REISE_M07 optimizations only; the objective and physical gates are unchanged."
+}
