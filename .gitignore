@@ -151,3 +151,7 @@ run_phase*/
 /work/b2_mathematical_framework/sensitivity_analysis.csv
 portable/
 run_data/
+
+# Phase 5.2 full per-flight diagnostics
+/work/b2_structured_forward_pilot/forward_outer_by_flight.csv
+/work/b2_structured_forward_pilot/sensitivity_by_flight.csv

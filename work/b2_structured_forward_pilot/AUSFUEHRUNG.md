@@ -1,0 +1,68 @@
+# Reproduce the Phase 5.2 pilot
+
+## Experiment home and inputs
+
+In the Git checkout, the experiment home is the work directory. Use Python 3.12.14 with the versions in the Phase 5.2 requirements file. Keep the existing Phase 4.1, 4.2 and 5.1 input files in their original relative directories. The official DS05 HDF5 test split is not involved. The locked Phase 4 inputs are the Development candidate arrays and ID table, sampling records, reference archives and direct forecasts. The Phase 4.2 inputs are the verifying row lists and paired inner archives. The Phase 5.1 inputs are the model setup, baseline metrics and complete flight estimates. See the preceding phases' execution guides for where to restore those inputs.
+
+The four Phase 5.1 prediction archives contain CSVs named predictions_b8_bis_005.csv, predictions_b8_ab_010.csv, predictions_b64_bis_005.csv and predictions_b64_ab_010.csv. If the combined archive is missing, assemble it in b2_mathematical_framework after unpacking the four files:
+
+    python - <<'PY'
+    from pathlib import Path
+    import csv
+    import gzip
+    from shutil import copyfileobj
+
+    folder = Path("b2_mathematical_framework")
+    parts = sorted(folder.glob("predictions_b*_*.csv"))
+    assert len(parts) == 4
+    with gzip.open(folder / "predictions_by_flight.csv.gz", "wt", encoding="utf-8", newline="") as output:
+        first_header = None
+        for path in parts:
+            with path.open(encoding="utf-8", newline="") as stream:
+                header = next(stream)
+                if first_header is None:
+                    first_header = next(csv.reader([header]))
+                    output.write(header)
+                assert first_header == next(csv.reader([header]))
+                copyfileobj(stream, output)
+    PY
+
+Only the scenario slice specified in protocol.json is used. The four archived input pieces contain the same used predictions in a different row order, which has no effect on forecast matching by engine, cycle, budget and seed. The Phase 5.1 preparation step also retains a small extra offset level for backward compatibility. Phase 5.2 excludes that level.
+
+## Commands
+
+From the experiment home, use an isolated virtual environment. On Windows, its interpreter is in the Scripts folder.
+
+    python3.12 -m venv .venv-phase52
+    .venv-phase52/bin/python -m pip install -r b2_structured_forward_pilot/requirements.txt
+    mkdir -p run_phase52/.mpl
+    export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg PYTHONDONTWRITEBYTECODE=1
+    export MPLCONFIGDIR="$(pwd)/run_phase52/.mpl"
+
+If b2_joint_inverse_pilot/inner and b2_mathematical_framework/run_data are absent, generate their contents with the fixed historical programs. Use those paths in the main commands or explicitly pass the output locations to --inner and --prepared.
+
+    .venv-phase52/bin/python b2_joint_inverse_pilot/nested_inputs.py --out b2_joint_inverse_pilot/inner
+    .venv-phase52/bin/python b2_mathematical_framework/phase51_inputs.py --out b2_mathematical_framework/run_data
+
+Run the forward experiment first. Its gate decision controls whether the evaluation calls the neural inverse. The audit checks the originally recorded gate, seeds, indices and all benchmark and fallback reconstructions.
+
+    .venv-phase52/bin/python b2_structured_forward_pilot/forward_stage.py --out run_phase52
+    .venv-phase52/bin/python b2_structured_forward_pilot/evaluate_phase52.py --out run_phase52
+    .venv-phase52/bin/python b2_structured_forward_pilot/verify_results.py --out run_phase52
+    .venv-phase52/bin/python b2_structured_forward_pilot/plot_results.py --out run_phase52
+
+## Results
+
+| Files | Content |
+|---|---|
+| protocol.json, gate_by_fold.csv, gate_decision.json, fold_audit.csv | Fixed experimental decisions, all inner checks and group provenance |
+| forward_summary.csv, outer_sensor_metrics.csv, training_trace.csv | Fold, regime and sensor summaries, and training-loss checkpoints |
+| forward_inner_by_flight.csv, forward_outer_by_flight.csv, sensitivity_by_flight.csv | Full forward scores, selected test case slices and paired derivative diagnostics |
+| metrics_by_engine.csv, metrics_by_seed.csv, health_predictions.csv.gz | Inverse and baseline health predictions, MAE, RMSE, bias and constraints, stratified by engine, severity, regime and scenario as applicable |
+| offset_estimation.csv, forward_vs_health.csv, fallback_analysis.csv | Offset recovery, sensor-to-health error relationships and effect of the fixed inference-time switch |
+| matched_contrast_summary.csv, clean_historical_contrasts.csv, historical_W_row_baselines.csv | Contrast direction, cross-target leakage and separate historical row-level reference results |
+| neural_inverse_solver_verification.csv, verification.json, evaluation_check.json | Numerical and comparison audits |
+| figures/ | PDF and PNG figures |
+| checkpoints/ | Reproducible intermediate outer model and design arrays generated by the forward stage |
+
+The per-flight predictions contain no held health or offset truth. Missing offset errors for methods without an estimate are expected. The gain columns are relative fractions. The health columns are native DS05 modifier fractions. Multiply by 100 for percentage-point values. The reported sensor RMSE is dimensionless. Results outside Git, including complete per-flight tables, are in the downloadable Phase 5.2 bundles.

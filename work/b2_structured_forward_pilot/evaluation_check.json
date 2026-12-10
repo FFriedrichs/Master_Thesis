@@ -1,0 +1,19 @@
+{
+  "gate_passed": true,
+  "n_forecasts": 195000,
+  "methods": [
+    "J2",
+    "J2_fallback",
+    "NN_fallback",
+    "NN_gain_free",
+    "NN_gain_regularized",
+    "NN_zero",
+    "R",
+    "R_noNc",
+    "Ridge_gain_free",
+    "Ridge_gain_regularized"
+  ],
+  "n_fallback_switches": 14590,
+  "n_scenario_cases": 25,
+  "n_historical_flight_pairs": 1044
+}

@@ -1,0 +1,6 @@
+budget,kind,method,weight,contrast,n,correct,MAE_contrast,MAE_anchor,cohort
+-1,historical_W_rows,J2,shrink,flow,26,26,0.0011181310479202,0.0005588661174964,difficult26
+-1,historical_W_rows,R,none,flow,26,0,0.0083470243022093,0.0003264442506924,difficult26
+-1,historical_W_rows,R_noNc,none,flow,26,14,0.0063476022263581,0.0007365908574804,difficult26
+-1,historical_W_rows,Ridge_gain_free,shrink,flow,26,10,0.0120735052788385,0.0016192726809293,difficult26
+-1,historical_W_rows,Ridge_gain_regularized,shrink,flow,26,26,0.0017831232732029,0.0004917517863376,difficult26

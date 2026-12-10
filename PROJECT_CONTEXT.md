@@ -1,8 +1,8 @@
 # Masterarbeit Aviation AI – Forschungsstand
 
-**Stand:** 9. Dezember 2026
+**Stand:** 10. Dezember 2026
 
-**Status:** DS05-Exploration, Rohsensor-Baseline, Feature-Ablation und Healthy-Reference-Pilot mit Robustheits- und Cross-Target-Analyse abgeschlossen. pyCycle-Machbarkeit, betriebspunktabhängige HPC-Sensitivitäten, modellinterne Schätzunsicherheit und nichtlineare Rückschätzung untersucht. Der Transfer auf DS05 wurde als Machbarkeitsprüfung ausgewertet. Die Fehlermechanismen und die gemeinsame inverse Schätzung wurden in Phase 4.1 und 4.2 untersucht. Phase 5.1 hat die mathematische Trennbarkeit und die Schätzung bei unbekanntem Nc-Offset geprüft.
+**Status:** DS05-Exploration, Rohsensor-Baseline, Feature-Ablation und Healthy-Reference-Pilot mit Robustheits- und Cross-Target-Analyse abgeschlossen. pyCycle-Machbarkeit, betriebspunktabhängige HPC-Sensitivitäten, modellinterne Schätzunsicherheit und nichtlineare Rückschätzung untersucht. Der Transfer auf DS05 wurde als Machbarkeitsprüfung ausgewertet. Die Fehlermechanismen und die gemeinsame inverse Schätzung wurden in Phase 4.1 und 4.2 untersucht. Phase 5.1 hat die mathematische Trennbarkeit und die Schätzung bei unbekanntem Nc-Offset geprüft. Phase 5.2 hat einen strukturierten neuronalen Vorwärtsmodell-Piloten abgeschlossen.
 
 ## 1. Forschungsrichtung B2
 **Arbeitstitel:** *Physics-Guided Estimation of High-Pressure Compressor Efficiency and Flow-Capacity Degradation under Varying Flight Conditions.*
@@ -387,3 +387,19 @@ Forschungsrichtung B ist für die weitere Arbeit gewählt. Die geplanten Meilens
 
 - Ein kleiner strukturierter Vorwärtsmodell-Pilot mit zwei W-abhängigen Köpfen für Baseline und Health-Sensitivitäten ist prüfbar. Die exakte relative Offsetgleichung bleibt analytisch außerhalb des Netzes. Priorität haben unabhängige Kalibrierung, stabile Ableitungen und eine vorab definierte Rückfallregel auf die robusten R-Baselines. Erzwungene Orthogonalität oder starke Unabhängigkeitsstrafen ersetzen keine Messinformation. Die Methode muss an denselben Messpunkten in sauberen und gestörten Szenarien einen zusätzlichen Nutzen zeigen. Wissenschaftliche Neuheit erfordert eine vertiefte Literaturprüfung und unabhängige Validierung.
 - Mathematische Herleitung, Berichte, vollständige Tabellen, Abbildungen und Code liegen in `work/b2_mathematical_framework`. Die Herleitung ist in `MATHEMATICAL_DERIVATIONS.tex` und `MATHEMATICAL_FRAMEWORK.md` auf Englisch dokumentiert.
+
+## 21. Strukturierter neuronaler Vorwärtsmodell-Pilot
+
+### Bestätigte Befunde
+
+- Ein Netzwerk mit zwei 16er-Tanh-Schichten, 14 Baseline-Ausgängen und einer 14×2-Health-Antwort wurde auf denselben 390 DS05-Development-Flügen mit sechs äußeren LOEO-Folds und identischen S4-/64-Messpunkten geprüft. Die exakte Nc-Verstärkung bleibt außerhalb des Netzes. Die 30 inneren Prüfungen nutzten je vier Trainings-Engines für Modell, Skalierung und diagnostische Kovarianz. Alle zwölf vorab festgelegten Gates bestanden. Der kleinste Anteil stabiler Richtungen vor Offsetprojektion betrug 80,6 %. Bei acht Punkten fiel der gepoolte innere Anteil nach Offsetprojektion von 93,5 % auf 81,4 %, gegenüber 97,8 % und 91,9 % für Ridge.
+- Der saubere achtpunktige Makro-Sensor-RMSE sank von 0,460 auf 0,451. Mit derselben Kovarianzgewichtung wie in der Inversion stieg er von 0,257 auf 0,286. Der saubere achtpunktige inverse Makro-MAE stieg gegenüber J2 von 0,028/0,062 auf 0,034/0,077 pp (Efficiency/Flow). Die Flow-MAE stiegen in allen sechs Engines. Auf zehn stark flow-degradierten Flügen verbesserte sich der gepoolte Vorwärts-RMSE von 1,222 auf 0,892, während der Flow-MAE von 0,447 auf 0,591 pp stieg.
+- Bei 0,5 % persistenter relativer Nc-Offset-SD und acht Punkten lag der Flow-MAE der freien neuronalen Inversion bei 0,499 pp gegenüber 0,497 pp für freie Ridge-Inversion. Die neuronale Offset-Schätzung erreichte eine Korrelation von 0,931 mit dem injizierten Gain und 0,107 pp Gain-MAE. R ohne Nc lieferte den kleineren Flow-MAE von 0,373 pp. Auf 689 sauberen Flow-Kontrasten gewann J2 689 richtige Richtungen, das neuronale Modell mit Null-Offset 686 und mit freiem Offset 407. Die 26 schwierigen Flugpaare behielten 26 richtige Richtungen für beide Null-Offset-Modelle.
+- Die feste Rückfallregel nutzte ausschließlich den geschätzten freien Ridge-Gain mit einer Schwelle von 0,2 %. Sie schaltete bei acht Punkten auf 15,4 % der sauberen und 69,7 % der am stärksten gestörten Fälle um. Der neuronale Flow-MAE fiel bei 0,5 % von 1,068 auf 0,426 pp, stieg aber ohne Störung von 0,077 auf 0,254 pp. Alle zehn sauberen stark degradierten Fälle wurden umgeschaltet.
+- Die Prüfung bestätigte 780 Messpunktauswahlen, 30 innere Splits, 2.400 historische Kennzahlen und 39.000 Rückfallentscheidungen. Die Prüfung per alternativem numerischen Solver umfasste 48 Profilierungen auf ausgewählten Flügen. Alle 195.000 Vorhersagen waren endlich. Die offiziellen DS05-Testdaten blieben reserviert.
+
+### Entscheidung
+
+**No-go für die Ablösung der etablierten Schätzer durch dieses Netz.** Die Verbesserung des durchschnittlichen Sensorfits führte unter gleichen Punktbudgets zu keinem konsistenten Health-Vorteil. J2 bleibt die Referenz bei ausreichend kalibrierter Sensorik, die beiden Forests die Robustheitsvergleiche. Eine unabhängige Nc-Kalibrierung oder Messinformation für die schwache Richtung hat Vorrang. Die lokalen Diagnosen belegen keine strukturelle Identifizierbarkeit. DS05-Simulatormodifikatoren und pyCycle-Kennfeldfaktoren behalten getrennte Skalen.
+
+Bericht, Konfiguration, Code, Kennzahlen und Abbildungen liegen in work/b2_structured_forward_pilot. Der Bericht heißt STRUCTURED_FORWARD_PILOT_REPORT.md.

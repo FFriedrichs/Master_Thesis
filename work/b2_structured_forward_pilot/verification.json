@@ -1,0 +1,9 @@
+{
+  "n_measurement_selections": 780,
+  "n_nested_splits": 30,
+  "n_gate_rows": 12,
+  "n_predictions": 195000,
+  "n_fallback_decisions": 39000,
+  "n_archived_metrics": 2400,
+  "max_independent_solver_objective_difference": 3.751665644813329e-11
+}

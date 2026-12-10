@@ -1,0 +1,76 @@
+{
+  "phase": "5.2",
+  "split": "archived DS05 Development, 390 flights, six outer LOEO folds",
+  "budgets": [
+    8,
+    64
+  ],
+  "offset_sd_pct": [
+    0.0,
+    0.05,
+    0.1,
+    0.25,
+    0.5
+  ],
+  "offset_seeds": [
+    42501,
+    42502,
+    42503,
+    42504,
+    42505,
+    42506
+  ],
+  "network": {
+    "input": [
+      "alt",
+      "Mach",
+      "TRA",
+      "T2"
+    ],
+    "hidden": [
+      16,
+      16
+    ],
+    "activation": "tanh",
+    "baseline_outputs": 14,
+    "sensitivity_outputs": [
+      14,
+      2
+    ],
+    "optimizer": "Adam",
+    "epochs": 60,
+    "flights_per_batch": 16,
+    "initialization_seed": 52,
+    "learning_rate": 0.003,
+    "l2": 0.0001,
+    "dtype": "float64"
+  },
+  "inverse_gate": {
+    "scope": "all six outer training populations, assessed only on pooled predictions and designs from inner held engines at both budgets",
+    "min_cosine": 0.7,
+    "max_relative_drift": 0.75,
+    "min_stable_fraction": 0.8,
+    "rank_rtol": 1e-08,
+    "min_projected_full_rank_fraction": 0.99,
+    "max_inner_rmse_ratio_vs_ridge": 1.05,
+    "max_numerical_check_error": 1e-07,
+    "inner_scoring_metric": "Ridge scales and in-sample Ridge geometry covariance estimated only on the four inner training engines. The refitted child supplies held-engine forward predictions; comparison with the parent design at the same W measures sensitivity to deleting one engine."
+  },
+  "inverse_when_gate_passes": {
+    "covariance": "same archived positively definite shrunk Ridge error covariance, independently verified against inner OOF errors",
+    "health_bounds": "marginal minimum and maximum of current outer training targets",
+    "offset_algorithms": [
+      "fixed_zero",
+      "exact_free",
+      "exact_regularized"
+    ],
+    "offset_and_regularization": "exact Phase 5.1 gain model with its same +/-5% search interval and fold-local penalty"
+  },
+  "fallback": {
+    "signal": "absolute free-gain estimate from archived fold-local Ridge exact inverse, separately scored at each budget",
+    "threshold_relative": 0.002,
+    "rule": "If abs(estimated b) > threshold or the estimate is nonfinite, return R_noNc instead of the primary fixed-zero inverse prediction",
+    "threshold_origin": "fixed relative 0.2% engineering screen between historical 0.1% and 0.25% perturbation SDs, exploratory and not a calibrated detector"
+  },
+  "severe_flow_at_or_below": -0.04
+}
