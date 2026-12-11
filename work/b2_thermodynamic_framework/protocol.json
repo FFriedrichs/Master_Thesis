@@ -1,0 +1,21 @@
+{
+  "scope": "DS05 Development only; fixed Phase 5.1 candidate rows and full14 S4 selections",
+  "engines": [1, 2, 3, 4, 5, 6],
+  "flight_count": 390,
+  "budgets": [8, 64],
+  "reference": {"last_cycle": 10, "k": 15, "weights": "distance", "training": "engine-cross-fitted"},
+  "conditional_response": {"ridge_alpha": 1.0, "features": "W quadratic + state + W-by-state interactions"},
+  "covariance": {"source": "inner engine out-of-fold forward errors", "diagonal_shrinkage": 0.15},
+  "oracle_variants": {"A": [], "B": ["P30"], "C": ["W25"], "D": ["P30", "W25"],
+                      "E": ["P30", "W25", "T40", "P45", "W31", "W32"]},
+  "offset_sd_percent": [0.0, 0.1, 0.5],
+  "seeds": [42501, 42502, 42503, 42504, 42505, 42506],
+  "offset_modes": ["zero", "free"],
+  "offset_box_relative": [-0.05, 0.05],
+  "health_box": "per-target min/max of outer training targets",
+  "theoretical_working_assumption": "block diagonal covariance across selected rows; geometry at train mean health and zero offset, before imposing boxes",
+  "stability": {"minimum_column_cosine": 0.7, "maximum_relative_column_drift": 0.75},
+  "severe_flow_threshold": -0.04,
+  "thermodynamic_SI_references": {"T_K": 288.15, "P_Pa": 101325.0, "cp_J_kg_K": 1005.0, "gamma": 1.4},
+  "pycycle": {"targeted_point": "REF", "cases": [[1.0,1.0],[0.99,1.0],[1.0,0.99],[0.99,0.99]], "derivative_step": 0.001}
+}

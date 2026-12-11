@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs}
+\setlength{\emergencystretch}{3em}
+\usepackage[margin=24mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\HPC}{\mathrm{HPC}}
+\title{Phase 5.2a\\Thermodynamische Herleitungen für die HPC-Diagnose}
+\author{Masterarbeit B2}
+\date{11. Dezember 2026}
+\begin{document}
+\maketitle
+
+\section{Kontrollvolumen und Einheiten}
+Station 25 bezeichnet den Hochdruckverdichtereintritt, Station 30 den Austritt.
+Die Datensatzpublikation ordnet $T_{24}$ und $P_{24}$ dem LPC-Austritt zu.
+Die Arbeit nähert damit den Eintrittszustand an. $P_{s30}$ ist statischer Druck,
+$P_{30}$ virtueller Gesamtdruck. Für isentrope Abbremsung eines idealen Gases gilt
+$p_t/p=[1+(\gamma-1)M_\mathrm{lokal}^2/2]^{\gamma/(\gamma-1)}$.
+Für die SI-Rechnung werden °R mit $5/9$, psia mit $6894{,}757293168$
+und lbm/s mit $0{,}45359237$ multipliziert.
+Die Stations- und Einheitenangaben folgen \href{https://doi.org/10.3390/data6010005}{Arias Chao et al., Tab. 4--8}.
+
+Mit positiver Wellenleistung und Wärme in das Kontrollvolumen und vernachlässigbarer
+Höhenenergie folgen die Massen- und Energiebilanzen
+\begin{align}
+  \frac{\dd M}{\dd t} &= \dot m_{25}-\dot m_{30}-\sum_b \dot m_b,\\
+  \frac{\dd E}{\dd t} &= \dot Q+P_\HPC+\dot m_{25}h_{t25}-\dot m_{30}h_{t30}
+                       -\sum_b \dot m_b h_{t,b}, \quad h_t=h+V^2/2 .
+\end{align}
+Die Gleichungen setzen den Eintritt als einzigen Zufluss voraus. Stationär, adiabatisch
+und ohne Zapfströme gilt $P_\HPC=\dot m_{25}(h_{t30}-h_{t25})$.
+Das spezifische Werk $w_\HPC=h_{t30}-h_{t25}$
+ist bei konstantem $c_p$ gleich $c_p(T_{t30}-T_{t25})$.
+Bei einem Zapfstrom, der einen Anteil $\xi$ des idealisierten spezifischen
+Arbeitswegs durchlaufen hat, sinkt der Ein-Strom-Leistungsproxy näherungsweise um
+$\dot m_b(1-\xi)w_\HPC$. Die Lage und Enthalpie der tatsächlichen Abzweigungen bleiben für DS05 offen.
+
+\section{Effizienz und Leistungsdifferential}
+Für ein ideales Gas mit konstantem $c_p$ und $\gamma$ sei
+$\kappa=R/c_p=(\gamma-1)/\gamma$ und $\pi=p_{t30}/p_{t25}$.
+Aus $\dd s=c_p\dd\ln T_t-R\dd\ln p_t=0$ folgt die
+isentrope Austrittstemperatur $T_{t30,s}=T_{t25}\pi^\kappa$.
+\begin{align}
+ \eta_{\rm is}
+ &=\frac{h_{t30,s}-h_{t25}}{h_{t30}-h_{t25}}
+  =\frac{\pi^\kappa-1}{T_{t30}/T_{t25}-1},&
+ \frac{T_{t30}}{T_{t25}}&=1+\frac{\pi^\kappa-1}{\eta_{\rm is}},\\
+ \dd\ln T_t&=\frac{\kappa}{\eta_{\rm p}}\dd\ln p_t,&
+ \eta_{\rm p}&=\frac{\kappa\ln\pi}{\ln(T_{t30}/T_{t25})}.
+\end{align}
+Die zweite Zeile integriert eine konstante polytrope Effizienz.
+Für $c_p(T)$ ersetzt man $c_p\Delta T$ durch $\int c_p(T)\,\dd T$.
+Die isentrope Temperatur folgt dann aus
+$\int_{T_{\rm in}}^{T_{\rm out,s}}c_p(T)\,\dd T/T=R\ln\pi$.
+
+Aus $P=\dot m\,c_p T_{\rm in}(\pi^\kappa-1)/\eta_{\rm is}$
+folgt bei unverändertem $c_p,\gamma$
+\begin{align}
+ \dd \ln(\pi^\kappa-1)&=\frac{\kappa\pi^\kappa}{\pi^\kappa-1}\dd\ln\pi,\\
+ \frac{\dd P}{P}
+ &=\frac{\dd\dot m}{\dot m}-\frac{\dd\eta_{\rm is}}{\eta_{\rm is}}
+   +\frac{\dd T_{\rm in}}{T_{\rm in}}+K_\pi\frac{\dd\pi}{\pi},&
+ K_\pi&=\frac{\kappa\pi^\kappa}{\pi^\kappa-1}.
+\end{align}
+Die Vorzeichen einzelner Terme gelten bei festen übrigen Zuständen.
+Im gekoppelten Off-Design-Fall ändern sich die Zustände gemeinsam.
+
+\section{Kennfeld und Hochdruckwelle}
+Bei Ähnlichkeit, fester Geometrie und Gaszusammensetzung folgt aus der
+Skalierung der Schallgeschwindigkeit und des Massenstroms
+\begin{align}
+ N_{\rm corr}&=N_c/\sqrt{T_{t25}/T_{\rm ref}},&
+ \dot m_{\rm corr}&=\dot m_{25}\frac{\sqrt{T_{t25}/T_{\rm ref}}}{p_{t25}/p_{\rm ref}} .
+\end{align}
+Hier sind $T_{\rm ref}=288{,}15$\,K und $p_{\rm ref}=101325$\,Pa.
+Eine exemplarische Skalierung mit plattformabhängigen Kartenkoordinaten $n,r$
+ist $\eta=s_\eta\eta_{\rm map}(n,r)$,
+\[\dot m_{\rm corr}=s_W\dot m_{\rm map}(n,r),\qquad \pi-1=s_\pi(\pi_{\rm map}(n,r)-1).\]
+Also enthält $\dd\ln\dot m$ sowohl $\dd\ln s_W$ als auch
+$\dd\ln\dot m_{\rm map}+\dd\ln p_{t25}-\tfrac12\dd\ln T_{t25}$.
+Analog addieren sich für $\dd\ln\eta$ der Skalen- und der Kennfeldterm.
+Die pyCycle-Skalenfaktoren und die DS05-Health-Modifikatoren behalten getrennte Definitionen.
+
+Für $\omega=2\pi N_c/60$, konstantes Trägheitsmoment $I$ und
+rotationsrichtige Leistung gilt
+\begin{equation}
+ \frac{\dd}{\dd t}\left(\frac{I\omega^2}{2}\right)
+   =I\omega\dot\omega=P_{\rm HPT}-P_\HPC-P_{\rm Zubehör}-P_{\rm mech,V}.
+\end{equation}
+Die linke Seite verschwindet an einem stationären Gleichgewicht.
+Im transienten Datensatz begrenzt das unbekannte $I$ die absolute
+Beschleunigungsleistungsbewertung. Der Pilot verwendet benachbarte
+Drehzahldifferenzen pro Messschritt als Näherungsindikator.
+
+\section{Kettenregel und Messinformation}
+Für $y=g(W,q(W,\theta),\theta)$ ist
+$J_{y\theta}=J_{yq}J_{q\theta}+\left.\partial_\theta g\right|_{W,q}$.
+Mit $q=(\ln T_{ti},\ln p_{ti},\ln\dot m,\ln\eta,\ln\pi)$ und
+$k=(\pi^\kappa-1)/\eta$, $u=k/(1+k)$ ergibt sich für
+$(\ln T_{to},\ln p_{to},\ln\dot m_{\rm corr},\ln P,\ln w)$ die
+analytische Ableitung nach $q$
+\[
+ J_{yq}=
+ \begin{bmatrix}
+ 1 & 0 & 0 & -u & uK_\pi\\
+ 0 & 1 & 0 & 0 & 1\\
+ \tfrac12 & -1 & 1 & 0 & 0\\
+ 1 & 0 & 1 & -1 & K_\pi\\
+ 1 & 0 & 0 & -1 & K_\pi
+ \end{bmatrix}.
+\]
+Die zweite und dritte Zeile beruhen auf Definitionen.
+Die übrigen sind unter den genannten Energie- und Stoffannahmen approximativ.
+
+Mit absoluter Nc-Modellantwort $s_c^\mathrm{ref}+f_c$ ist
+$r_{c,\rm obs}=f_c+b(s_c^\mathrm{ref}+f_c)$.
+Nach Gewichtung mit der inversen Cholesky-Matrix der Arbeitskovarianz
+bezeichne $A$ die Health-Antwort und $u_b$ die Gain-Richtung.
+Die effiziente Information ohne Kenntnis des Gains lautet
+\begin{equation}
+ F_{\rm frei}=A^\top\!\left(I-\frac{u_bu_b^\top}{u_b^\top u_b}\right)A
+\end{equation}
+für $u_b\ne0$, andernfalls $A^\top A$.
+Die Singulärwerte beziehen sich auf das projizierte gewichtete Design. Die
+Informationsmatrix beschreibt lokale Messinformation. Die trainierte Health-Box
+und das Gain-Intervall begrenzen die nichtlineare Schätzung separat.
+Eine numerisch reguläre Matrix belegt weder strukturelle noch globale Identifizierbarkeit.
+\end{document}

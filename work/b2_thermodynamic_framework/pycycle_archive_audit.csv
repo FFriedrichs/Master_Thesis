@@ -1,0 +1,10 @@
+point,nominal,central_rows,archive1_valid,archive3_valid,invalid
+BODEN,1,4,6,8,0
+REF,1,4,4,8,0
+REISE_M07,1,4,6,8,0
+REISE_M07_TEIL,1,4,6,0,0
+REISE_TEILLAST,1,4,6,0,0
+START,1,4,6,0,0
+STEIG_MITTEL,1,4,6,0,0
+STEIG_TEILLAST,1,4,6,0,0
+STEIG_TIEF,1,4,5,0,1

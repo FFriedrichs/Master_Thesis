@@ -1,0 +1,12 @@
+{
+  "thermodynamic_max_derivative_gap": 3.78578279836006e-11,
+  "invariant_noNc_flights": 3900,
+  "metrics": {
+    "rows": 1080,
+    "maximum_error_pp": 6.661338147750939e-16
+  },
+  "profile": {
+    "n_cases": 60,
+    "maximum_relative_objective_gap": 1.6428506780625502e-12
+  }
+}

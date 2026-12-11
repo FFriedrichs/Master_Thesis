@@ -1,0 +1,22 @@
+# Entscheidung für Phase 5.2b
+
+**Go für einen kleinen, vorab begrenzten Test mit überwachten physikalischen Zwischenzuständen. No-go für eine Ablösung der etablierten Schätzer auf dieser Datenlage.**
+
+Die exakten virtuellen Signale verbessern die schwache Flow-Information unter unbekanntem Nc-Offset. Bei acht S4-Punkten liegt selbst der beste getestete Oracle-Zusatz E für Flow mit freier Inversion bei 0,471 pp gegenüber 0,373 pp des bisherigen Forest ohne Nc. Sauber und mit festem Offset verschlechtert sich Flow mit E. Der wichtigste Forschungswert eines Folgeversuchs liegt darin, repräsentationsabhängige Fehlermuster und die Trennbarkeit unter real verfügbaren Signalen zu prüfen. [Oracle-Experiment](VIRTUAL_SENSOR_INFORMATION_REPORT.md)
+
+| Ansatz | Abwägung |
+| --- | --- |
+| Konditionales neuronales Vorwärtsmodell | Phase 5.2 verbesserte einen durchschnittlichen Vorwärtsfehler, verschlechterte aber die inverse Flow-Schätzung. Ein erneuter Architekturversuch hätte ohne unabhängigen Hinweis auf getrennte Sensitivitäten eine schwache Begründung. [Phase 5.2](../b2_structured_forward_pilot/STRUCTURED_FORWARD_PILOT_REPORT.md) |
+| Zwischenzustandsrekonstruktion und mehrpunktige Inversion | Ermöglicht einen sauberen Vergleich zwischen gemessener Eingabe, OOF-Rekonstruktion und Oracle. Einzelne virtuelle Größen sind sehr gut rekonstruierbar, doch die schwachen diagnostischen Restanteile müssen separat geprüft werden. Dies ist der ausgewählte, begrenzte Pilot. [Rekonstruktionskontrolle](virtual_recoverability.csv) |
+| Thermodynamischer Vorwärtskern mit gelernter Residualkorrektur | Kann Stoff- und Stationsfehler modellieren. Die reine empirische Zustandskette bildet die direkten DS05-Schwachrichtungen bisher unzureichend ab. Ohne unabhängige Plausibilitätsbedingungen könnte ein Residualkopf die gleichen Fehlschlüsse verdecken. [Sensitivitätsbericht](PHYSICALLY_STRUCTURED_SENSITIVITY_REPORT.md) |
+
+## Vorgeschlagenes konkretes Modell
+
+1. **Eingabe:** die vier Betriebsgrößen und Healthy-Reference-Residuals der real verfügbaren Sensoren. Zuerst wird ohne Nc gearbeitet. Ein späterer separater Nc-Lauf verwendet weiter die exakte multiplikative Gain-Gleichung. Die 5.1-Messpunktbanken bleiben für den Vergleich fixiert.
+2. **Kompakter Zustandsschätzer:** ein kleines Netz mit zwei gemeinsamen Schichten à 16 Einheiten und zwei überwachten Zustandsausgaben für P30 und W25. P30 wird beispielsweise oberhalb von Ps30 parametrisiert und W25 positiv parametrisiert. Die physikalische Ausgabeprüfung muss Messabweichungen berücksichtigen. Zur Vergleichskontrolle liefert ein Ridge-Fit dieselben zwei Ausgaben. Die übrigen vier virtuellen Größen bleiben die obere Oracle-Vergleichsstufe.
+3. **Zwei Stufen ohne Leckage:** Die virtuellen Zielwerte und ihre Skalierungen stehen nur im Training der Zwischenzustände zur Verfügung. Für jede Trainingsengine erzeugt ein Modell aus den vier anderen Engines vorhergesagte Zustände. Für das ausgelassene Triebwerk erzeugen fünf Trainingsengines die Zustände. Die beobachteten virtuellen Werte der äußeren Engine werden ausschließlich zur nachträglichen Auswertung verwendet.
+4. **Inverse Stufe:** Wiederverwendung des foldlokalen bedingten Ridge-Modells und der mehrpunktigen Profilierung. Die Kovarianz wird aus den Fehlern gegenüber den **rekonstruierten** Zuständen in Trainings-OOF-Flügen gelernt. Vorhersagen deterministischer Funktionen von Messdaten dürfen bei der Gewichtung keine zweite unabhängige Sensorbeobachtung vortäuschen. Als kontrollierter Vergleich läuft der gleiche Inversionskopf einmal mit und einmal ohne rekonstruierte Zustände. Eine praktisch singuläre oder instabile Kovarianz soll als negatives Ergebnis zum Abbruch führen. [Vorbild für die ursprüngliche Profilierung](../b2_mathematical_framework/profile_inverse.py)
+
+## Vorab festzulegende Erfolgsbedingungen
+
+Das Modell sollte auf denselben Flügen und Budgets ohne gemessene Nc-Information sowohl den etablierten Forest ohne Nc als auch das Inversionsmodell ohne Zustandsrekonstruktion beim Flow-MAE schlagen. Bewertet werden außerdem gepaarte Engine-Differenzen, die schwierigen Kontraste, der Bias für starke Flow-Degradation und eine vorab begrenzte Änderung der Efficiency-MAE. Ein kleiner mittlerer Fehler der Zwischenzustände allein reicht als Weiterentwicklungskriterium nicht aus. Kandidatenauswahl und Freigabe bleiben voneinander getrennt. Unabhängige Validierung und der Abgleich der wissenschaftlichen Neuheit mit der Gas-Path-Diagnostics-Literatur bleiben offen. [Literaturstand](THERMODYNAMIC_FRAMEWORK.md)

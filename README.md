@@ -18,6 +18,7 @@ This repository records the experiments behind a master's thesis on estimating h
 | DS05 transfer and joint inverse pilot | [Phase 4](work/b2_ds05_multipoint_transfer/DS05_MULTIPOINT_TRANSFER_REPORT.md), [Phase 4.1](work/b2_failure_mechanisms/FAILURE_MECHANISMS_REPORT.md) and [Phase 4.2](work/b2_joint_inverse_pilot/JOINT_INVERSE_PILOT_REPORT.md) |
 | Mathematical identifiability and persistent sensor gain | [Phase 5.1 framework](work/b2_mathematical_framework/MATHEMATICAL_FRAMEWORK.md), [sensor decoupling](work/b2_mathematical_framework/SENSOR_DECOUPLING_REPORT.md) and [offset-aware inverse results](work/b2_mathematical_framework/OFFSET_AWARE_INVERSE_REPORT.md) |
 | Structured forward-model pilot | [Phase 5.2 report](work/b2_structured_forward_pilot/STRUCTURED_FORWARD_PILOT_REPORT.md), [reproduction guide](work/b2_structured_forward_pilot/AUSFUEHRUNG.md) and [per-engine metrics](work/b2_structured_forward_pilot/metrics_by_engine.csv) |
+| Thermodynamic states and structured sensitivities | [Phase 5.2a framework](work/b2_thermodynamic_framework/THERMODYNAMIC_FRAMEWORK.md), [virtual-sensor results](work/b2_thermodynamic_framework/VIRTUAL_SENSOR_INFORMATION_REPORT.md), [reproduction guide](work/b2_thermodynamic_framework/AUSFUEHRUNG.md) and [Phase 5.2b design](work/b2_thermodynamic_framework/AI_ARCHITECTURE_DECISION.md) |
 
 ## Running the DS05 baseline
 
@@ -31,4 +32,4 @@ python3.12 -m venv .venv
 
 On Windows, the virtual environment's interpreter is `.venv\Scripts\python.exe`. Later experiments document their dependencies in `AUSFUEHRUNG.md` or their reports. In those instructions, the project workspace that contains the experiment folders corresponds to `work/` in this checkout. Some historical Colab and replay scripts reference their original execution paths.
 
-The Git snapshot contains reports, figures and selected CSV tables, including the per-engine metrics for Phases 4.2, 5.1 and 5.2. Full prediction tables, fold binaries and portable replay bundles stay in the original experiment archives. Restore the required inputs at the paths specified in each run guide before replaying a later phase.
+The Git snapshot contains reports, figures and selected CSV tables, including the per-engine metrics for Phases 4.2, 5.1 and 5.2. Phase 5.2a includes compact replay inputs and compressed flight-level outputs. Other full prediction tables, fold binaries and replay bundles stay in the original experiment archives. Restore the required inputs at the paths specified in each run guide before replaying a later phase.

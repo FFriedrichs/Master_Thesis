@@ -1,0 +1,14 @@
+{
+  "J2": {
+    "rows": 10140,
+    "max_abs_difference": 7.73686670285656e-16
+  },
+  "J2_noNc": {
+    "rows": 10140,
+    "max_abs_difference": 1.979319486089537e-15
+  },
+  "exact_free": {
+    "rows": 10140,
+    "max_abs_difference": 1.3200758519280043e-08
+  }
+}

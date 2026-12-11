@@ -1,0 +1,47 @@
+group,index_zero_based,variable,unit,description,station,role,publication_table
+W,0,alt,ft,Flughöhe,flight,operating_input,4
+W,1,Mach,1,Machzahl,flight,operating_input,4
+W,2,TRA,%,Throttle-resolver angle,flight,operating_input,4
+W,3,T2,°R,Gesamttemperatur am Fan-Eintritt,2,operating_input,4
+X_s,0,T24,°R,Gesamttemperatur am LPC-Austritt,24,measured_input,5
+X_s,1,T30,°R,Gesamttemperatur am HPC-Austritt,30,measured_input,5
+X_s,2,T48,°R,Gesamttemperatur am HPT-Austritt,48,measured_input,5
+X_s,3,T50,°R,Gesamttemperatur am LPT-Austritt,50,measured_input,5
+X_s,4,P15,psia,Gesamtdruck im Bypasskanal,15,measured_input,5
+X_s,5,P2,psia,Gesamtdruck am Fan-Eintritt,2,measured_input,5
+X_s,6,P21,psia,Gesamtdruck am Fan-Austritt,21,measured_input,5
+X_s,7,P24,psia,Gesamtdruck am LPC-Austritt,24,measured_input,5
+X_s,8,Ps30,psia,Statischer Druck am HPC-Austritt,30,measured_input,5
+X_s,9,P40,psia,Gesamtdruck am Brennkammeraustritt,40,measured_input,5
+X_s,10,P50,psia,Gesamtdruck am LPT-Austritt,50,measured_input,5
+X_s,11,Nf,rpm,Physische Fandrehzahl,fan shaft,measured_input,5
+X_s,12,Nc,rpm,Physische Kerndrehzahl,HP shaft,measured_input,5
+X_s,13,Wf,lbm/s (pps),Brennstoffmassenstrom,burner,measured_input,5
+X_v,0,T40,°R,Gesamttemperatur am Brennkammeraustritt,40,oracle_or_training_supervision_only,6
+X_v,1,P30,psia,Gesamtdruck am HPC-Austritt,30,oracle_or_training_supervision_only,6
+X_v,2,P45,psia,Gesamtdruck am HPT-Austritt (Bezeichnung laut Datensatzpublikation),45,oracle_or_training_supervision_only,6
+X_v,3,W21,lbm/s (pps),Fan-Massenstrom,21,oracle_or_training_supervision_only,6
+X_v,4,W22,lbm/s,LPC-Austrittsmassenstrom,22,oracle_or_training_supervision_only,6
+X_v,5,W25,lbm/s,HPC-Eintrittsmassenstrom,25,oracle_or_training_supervision_only,6
+X_v,6,W31,lbm/s,HPT-Kühlluftstrom,31,oracle_or_training_supervision_only,6
+X_v,7,W32,lbm/s,HPT-Kühlluftstrom,32,oracle_or_training_supervision_only,6
+X_v,8,W48,lbm/s,HPT-Austrittsmassenstrom,48,oracle_or_training_supervision_only,6
+X_v,9,W50,lbm/s,LPT-Austrittsmassenstrom,50,oracle_or_training_supervision_only,6
+X_v,10,SmFan,1 (Tabellenangabe –),Stall Margin des Fans,fan,oracle_or_training_supervision_only,6
+X_v,11,SmLPC,1 (Tabellenangabe –),Stall Margin des LPC,LPC,oracle_or_training_supervision_only,6
+X_v,12,SmHPC,1 (Tabellenangabe –),Stall Margin des HPC,HPC,oracle_or_training_supervision_only,6
+X_v,13,phi,(lbm/s)/psi,Brennstoffmassenstrom geteilt durch Ps30,burner/HPC,oracle_or_training_supervision_only,6
+T,0,fan_eff_mod,1,fan-Wirkungsgradmodifikator,fan,excluded_health,7
+T,1,fan_flow_mod,1,fan-Durchflusskapazitätsmodifikator,fan,excluded_health,7
+T,2,LPC_eff_mod,1,LPC-Wirkungsgradmodifikator,LPC,excluded_health,7
+T,3,LPC_flow_mod,1,LPC-Durchflusskapazitätsmodifikator,LPC,excluded_health,7
+T,4,HPC_eff_mod,1,HPC-Wirkungsgradmodifikator,HPC,target,7
+T,5,HPC_flow_mod,1,HPC-Durchflusskapazitätsmodifikator,HPC,target,7
+T,6,HPT_eff_mod,1,HPT-Wirkungsgradmodifikator,HPT,excluded_health,7
+T,7,HPT_flow_mod,1,HPT-Durchflusskapazitätsmodifikator,HPT,excluded_health,7
+T,8,LPT_eff_mod,1,LPT-Wirkungsgradmodifikator,LPT,excluded_health,7
+T,9,LPT_flow_mod,1,LPT-Durchflusskapazitätsmodifikator,LPT,excluded_health,7
+A,0,unit,1,Triebwerks-ID,none,fold_selection_only,8
+A,1,cycle,1,Flugzyklus,none,fold_selection_only,8
+A,2,Fc,1,Flugklasse,none,excluded_auxiliary,8
+A,3,hs,1,Gesundheitszustandslabel,none,excluded_auxiliary,8
