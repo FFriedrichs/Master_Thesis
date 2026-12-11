@@ -20,6 +20,7 @@ This repository records the experiments behind a master's thesis on estimating h
 | Structured forward-model pilot | [Phase 5.2 report](work/b2_structured_forward_pilot/STRUCTURED_FORWARD_PILOT_REPORT.md), [reproduction guide](work/b2_structured_forward_pilot/AUSFUEHRUNG.md) and [per-engine metrics](work/b2_structured_forward_pilot/metrics_by_engine.csv) |
 | Thermodynamic states and structured sensitivities | [Phase 5.2a framework](work/b2_thermodynamic_framework/THERMODYNAMIC_FRAMEWORK.md), [virtual-sensor results](work/b2_thermodynamic_framework/VIRTUAL_SENSOR_INFORMATION_REPORT.md), [reproduction guide](work/b2_thermodynamic_framework/AUSFUEHRUNG.md) and [Phase 5.2b design](work/b2_thermodynamic_framework/AI_ARCHITECTURE_DECISION.md) |
 | Physical-state reconstruction | [Phase 5.2b report](work/b2_state_reconstruction_pilot/PHASE52B_REPORT.md), [reproduction guide](work/b2_state_reconstruction_pilot/AUSFUEHRUNG.md) and [per-engine metrics](work/b2_state_reconstruction_pilot/health_by_engine.csv) |
+| Physical sensitivities and coupled equilibrium | [Phase 5.3a verification](work/b2_physical_sensitivity_model/SENSITIVITY_VERIFICATION_REPORT.md), [mathematical derivation](work/b2_physical_sensitivity_model/PHYSICAL_MODEL_DERIVATION.pdf), and [Phase 5.3b protocol](work/b2_physical_sensitivity_model/PHASE53B_PROTOCOL.md) |
 
 ## Running the DS05 baseline
 

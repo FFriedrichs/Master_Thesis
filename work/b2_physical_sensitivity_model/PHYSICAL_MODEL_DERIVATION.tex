@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ddln}{\dd\!\ln}
+\newcommand{\map}{\mathrm{map}}
+\newcommand{\inl}{\mathrm{in}}
+\newcommand{\out}{\mathrm{out}}
+\title{Phase 5.3a\\Physikalische HPC-Sensitivität im gekoppelten Gleichgewicht}
+\author{Masterarbeit B2}
+\date{11. Dezember 2026}
+\begin{document}
+\maketitle
+
+\section{Energie und Verdichterkennfeld}
+Die Aufgabenstellung verweist auf die Eulergleichung (RWTH GTM 5.133), die Energiebilanz
+(5.34), die Verdichterwirkungsgrade (Kapitel 7) sowie Ähnlichkeit und Kennfelder
+(Kapitel 9--10). Die Originaldatei war hier nicht zugänglich. Die folgenden Beziehungen
+werden aus den üblichen, explizit angegebenen mechanischen und thermodynamischen
+Annahmen hergeleitet. Die Nummern sind die Zuordnung aus der Aufgabenstellung.
+
+In einem stationären Rotor ist das Wellenmoment je Massenstrom
+$r_2 c_{\vartheta 2}-r_1c_{\vartheta 1}$ (Drallsatz, $c_\vartheta$ positiv in
+Drehrichtung). Mit $U_i=\omega r_i$ folgt die Eulersche spezifische Arbeit
+$w_\mathrm{E}=U_2c_{\vartheta 2}-U_1c_{\vartheta 1}$, positiv als Arbeit am Gas.
+Für eine stationäre, adiabate Stufe mit einem Strömungspfad und vernachlässigbarer
+Höhenänderung gilt nach dem ersten Hauptsatz
+$w_\mathrm{E}=h_{t2}-h_{t1}$, mit $h_t=h+c^2/2$.
+Für einen mehrstufigen Verdichter ist der Gesamtenthalpiehub die Summe der
+Stufenbeiträge im idealisierten Ein-Strom-Fall. Bei Zapfluft gilt stattdessen
+\begin{align}
+ \dot m_{\inl}&=\dot m_{\out}+\sum_j \dot m_{b,j},\\
+ P_\mathrm C+\dot Q&=\dot m_{\out} h_{t,\out}+\sum_j\dot m_{b,j}h_{t,b,j}
+                              -\dot m_{\inl}h_{t,\inl}.
+\end{align}
+Die Vorzeichen $P_\mathrm C>0$ und $\dot Q>0$ stehen für Energiezufuhr zum Gas.
+Die Euler-Gleichung liefert eine Energiebilanz und legt keine einzelnen
+Kennfeldsteigungen fest.
+
+Für die Kalorik-Näherung sei das Gas ideal mit festem $c_p$, $\gamma$ und
+$\kappa=(\gamma-1)/\gamma$. Druck und Temperatur sind absolute Totalgrößen,
+$\pi=p_{t,\out}/p_{t,\inl}>1$. Aus $\dd s=c_p\ddln T_t-R\ddln p_t=0$
+folgt $T_{t,\out,s}=T_{\inl}\pi^\kappa$. Der isentrope
+Total-zu-Total-Wirkungsgrad ist
+$\eta=(h_{t,\out,s}-h_{t,\inl})/(h_{t,\out}-h_{t,\inl})$.
+Für konstante polytrope Effizienz $\eta_p$ gilt in diesem Stoffmodell
+$\ddln T_t=\kappa\ddln p_t/\eta_p$ und
+$\eta_p=\kappa\ln\pi/\ln(T_{t,\out}/T_{\inl})$.
+Im stationären adiabaten Ein-Strom-Fall ohne Wellenverluste gilt
+\begin{equation}
+ P_\mathrm C = \frac{\dot m c_p T_{\inl}}{\eta}(\pi^\kappa-1),\qquad
+ \ddln P_\mathrm C=\ddln\dot m+\ddln T_{\inl}-\ddln\eta+K_\pi\ddln\pi,
+ \quad K_\pi=\frac{\kappa\pi^\kappa}{\pi^\kappa-1}.
+ \label{power}
+\end{equation}
+Jeder Term vor der Substitution ist eine Partialableitung bei den jeweils
+anderen konstanten Argumenten. Beispielsweise bedeutet $-1$ für Effizienz
+festen Massenstrom, Eintrittszustand und Druckverhältnis.
+
+Mit fester Referenz $(T_*,p_*)$ gelten die Ähnlichkeitskoordinaten
+$N_\mathrm{corr}=N_H/\sqrt{T_{\inl}/T_*}$ und
+$\dot m_\mathrm{corr}=\dot m\sqrt{T_{\inl}/T_*}/(p_{t,\inl}/p_*)$.
+Im Modell sind $n=N_\mathrm{corr}/s_N$, $r$ eine Rline-Koordinate und der
+Geometrieparameter $\alpha$ fest. Die ursprüngliche Designkalibrierung bleibt fixiert:
+\begin{align}
+  s_\eta&=s_{\eta0} f_\eta,\qquad
+  s_W=s_{W0}f_W,\qquad
+  \theta=(f_\eta,f_W)^\top,\quad f_\eta,f_W>0,\\
+  \eta&=s_\eta\eta_\map(n,r),\qquad
+  \dot m_\mathrm{corr}=s_W\dot m_\map(n,r),\qquad
+  \pi=1+s_\pi(\pi_\map(n,r)-1).
+\end{align}
+Mit $g_i=\partial_i\ln\dot m_\map-\partial_i\ln\eta_\map+
+K_\pi\,s_\pi\partial_i\pi_\map/\pi$ für $i=n,r$ folgt
+\begin{equation}
+ \boxed{\ddln P_\mathrm C =
+     -\ddln f_\eta+\ddln f_W
+     +g_n\dd n+g_r\dd r+\ddln p_{t,\inl}
+     +\tfrac12\ddln T_{\inl}.}
+ \label{direct}
+\end{equation}
+Die ersten zwei Terme sind direkt in der Koordinate
+$(n,r,T_{\inl},p_{t,\inl})$, bei festen Basisfaktoren, Geometrie, Stoffwerten und
+Druckskalierung. Die Koeffizienten nach $n$ bzw.\ $r$ halten jeweils die
+anderen Koordinaten und beide Faktoren fest. Ein Durchflussfaktor skaliert
+hier die \emph{korrigierte Karten-Kapazität}. Die tatsächliche Masse ändert
+sich nach der Rückrechnung und Anpassung des Betriebspunkts.
+
+Ein anderes experimentelles Festhalten liefert einen anderen direkten Anteil.
+Bei festem $n,\dot m_\mathrm{corr},T_{\inl},p_{t,\inl}$ gilt
+$0=\ddln f_W+(\partial_r\ln\dot m_\map)\dd r$,
+also bei lokal von null verschiedener Kennfeldsteigung
+$\left.\partial r/\partial\ln f_W\right|_{n,\dot m_\mathrm{corr}}=
+-1/\partial_r\ln\dot m_\map$. Der direkte Faktorbeitrag kann nun durch eine
+Druckverhältnisänderung über $r$ auftreten. Die beiden Beschreibungen
+sind unterschiedliche Partialableitungen desselben Modells.
+
+\section{Gemeinsames Gleichgewicht}
+Die Hochdruckwelle koppelt HPC und HPT, die Niederdruckwelle koppelt Fan/LPC
+und LPT. Die stationären Wellenbilanzen sind
+\begin{align}
+ R_H&=(1-\ell_H)P_\mathrm{HPT}-P_\mathrm{HPC}-P_{\mathrm{aux},H}=0,\\
+ R_L&=(1-\ell_L)P_\mathrm{LPT}-P_\mathrm{fan}-P_\mathrm{LPC}-P_{\mathrm{aux},L}=0 .
+\end{align}
+Hier ist $P_\mathrm{HPT}$ die erzeugte Leistung und $P_\mathrm{HPC}$ ihr
+positiver Verbrauch. $P=\omega\tau$, $\omega=2\pi N/60$ bei $N$ in rpm.
+Gegeben sind ferner die Massenbilanz am Splitter, die Bleedströme und deren
+Mischbilanzen. Beispielsweise sind bei Bypassverhältnis BPR, ohne vorgelagerte
+Zapfung, $\dot m_\mathrm{core}=W_\mathrm{in}/(1+\mathrm{BPR})$ und
+$\dot m_\mathrm{bypass}=\mathrm{BPR}\,\dot m_\mathrm{core}$.
+Beim Mischer folgen aus Massenerhaltung und adiabater Energie
+$\dot m_\mathrm{mix}=\sum_i\dot m_i$ und
+$\dot m_\mathrm{mix}h_{t,\mathrm{mix}}=\sum_i\dot m_i h_{t,i}$.
+Eine vereinfachte Brennkammerbilanz ist
+$\dot m_a h_{t,a}+\dot m_f(h_f+\eta_b Q_\mathrm{LHV})
+=(\dot m_a+\dot m_f)h_{t4}$.
+Die HBTF-Implementierung verwendet CEA, Kühlpfade, definierte Druckverluste
+und Düsengeometrien, wie im angepinnten Modell beschrieben.
+
+Mit $W=(\mathrm{alt},\mathrm{Mach},\Delta T_\mathrm{ISA},T_{4,\mathrm{cmd}})$
+als vorgegebenem Betriebspunkt enthält die instrumentierte, reduzierte
+Schließung $R(z,\theta,W)=0$ diese neun Gleichungen:
+\begin{enumerate}
+ \item $T_4-T_{4,\mathrm{cmd}}=0$ über das Brennstoff-Luft-Verhältnis FAR.
+ \item Kern- und Bypass-Düsenhalsflächen minus die fixierten Design-Flächen
+ über Eintrittsmassenstrom und BPR.
+ \item LP- und HP-Nettoleistung über die beiden physikalischen Wellendrehzahlen.
+ Der HBTF-REF verwendet unter anderem $P_{\mathrm{aux},H}=250$ hp.
+ \item Für HPT und LPT je korrigierte Drehzahl und korrigierter Durchsatz minus
+ skalierte Kennfeldwerte, über Turbinen-Drehzahlkoordinate und
+ Druckverhältnis-Koordinate. Diese vier Bedingungen werden explizit gehalten,
+ weil ein flacher Durchsatzverlauf die Eliminierung des Turbinenkennfelds
+ bei vorgegebenen fünf äußeren Größen schlecht konditionieren kann.
+\end{enumerate}
+Thermochemie, weitere Komponenten- und Druckkopplungen, stationäre Statik
+und die verbleibenden Kartenabgleiche lösen sich in der inneren Auswertung.
+$R$ ist eine aus dem HBTF-Gleichgewicht gewonnene Schließung, keine
+Behauptung über die vollständige interne CEA-Zustandsliste.
+Der ausgewertete Zustand $z$ entspricht den fünf äußeren Variablen und
+den vier Turbinenkennfeldkoordinaten. $W$ bleibt für alle Ableitungen fest.
+
+\section{Totale Sensorantwort und HP-Schur-Komplement}
+Ist $R,h$ in einer Umgebung stetig differenzierbar, hat $R=0$ eine
+konsistente Lösung und ist $R_z$ regulär, dann gilt lokal
+\begin{equation}
+ \frac{\dd z}{\dd\theta}=-R_z^{-1}R_\theta,\qquad
+ \boxed{\frac{\dd y}{\dd\theta}=
+   h_\theta-h_zR_z^{-1}R_\theta},\qquad y=h(z,\theta,W).
+ \label{IFT}
+\end{equation}
+$R_\theta$ ist der Gleichgewichtsfehler, den eine Faktoränderung bei fixiertem
+$z$ erzeugt. $R_z$ beschreibt, wie die neun Residuen auf die Zustandsanpassung
+reagieren. $h_\theta$ hält die neun Zustände fest und darf innere Komponenten
+und Kartenkoordinaten bewegen, die in diesen neun nicht enthalten sind.
+$h_z$ hält $\theta,W$ fest. Die Summanden sind koordinatenabhängig
+(siehe auch Gl.~\eqref{direct}); bei einer glatten, invertierbaren
+Reparametrisierung bleibt bei derselben physikalischen Faktorvariation
+die totale Sensorantwort gleich. An Kennfeldknoten können verschiedene
+einseitige Ableitungen existieren. Eine zentrale Sekante dort belegt keine
+stetige Differenzierbarkeit.
+
+Mit $z=(u,N_H)$ und $R=(R_u,R_H)$, $u$ steht für alle anderen acht Zustände, gilt
+falls $R_{uu}$ regulär ist,
+\begin{align}
+ K_H&=R_{HN}-R_{Hu}R_{uu}^{-1}R_{uN},\\
+ G_H&=R_{H\theta}-R_{Hu}R_{uu}^{-1}R_{u\theta},\qquad
+ \frac{\dd N_H}{\dd\theta}=-G_H/K_H.
+ \label{schur}
+\end{align}
+Bei physisch festgesetztem $N_H$ und aktiven übrigen Abgleichen gilt
+\begin{equation}
+ J_{\mathrm{fix}\,N_H}=h_\theta-h_uR_{uu}^{-1}R_{u\theta},\quad
+ J=J_{\mathrm{fix}\,N_H}+(h_N-h_uR_{uu}^{-1}R_{uN})\frac{\dd N_H}{\dd\theta}.
+\end{equation}
+Eine externe Leistung müsste den verbleibenden Wellenfehler aufnehmen.
+$K_H$ ist die Änderung der statischen HP-Leistungsbilanz mit Drehzahl,
+nachdem die anderen acht Bedingungen wieder erfüllt sind. $G_H$ ist der
+entsprechende Antrieb durch Kennfeldänderung bei festem $N_H$.
+Die Rechnung bestimmt weder eine transiente Stabilität noch eine Inertialantwort
+einer realen Maschine. Für das Beschleunigen der Welle würde
+$I_H\omega_H\dot\omega_H=R_H$ gelten, zusammen mit eigenen dynamischen
+Gleichungen für weitere Zustände und den Regler.
+
+\section{Stoffwertscheck und Informationsmaß}
+Die alternative Näherung setzt $c_p(T)=1005+0{,}18(T-300)$ in J/(kg K)
+und $R=287{,}05$ J/(kg K) nur als Sensitivitätscheck. Mit
+$\int_{T_{\inl}}^{T_s}c_p(T)\,\dd T/T=R\ln\pi$ und
+$H_s=\int_{T_{\inl}}^{T_s}c_p(T)\,\dd T$ gilt
+\begin{equation}
+ \dd H_s=c_p(T_{\inl})(T_s/T_{\inl}-1)\dd T_{\inl}+R T_s\,\ddln\pi .
+\end{equation}
+In Gl.~\eqref{direct} wird $\tfrac12$ entsprechend durch
+$\partial_{\ln T_{\inl}}\ln H_s-\tfrac12$ und $K_\pi$ durch
+$R T_s/H_s$ ersetzt. Die CEA-Simulation und ihre Zapfströme bleiben
+der separate Referenzfall.
+
+Für bekannte Messkovarianz $\Sigma$ skaliert man die totale, relativ zum
+jeweiligen Sensorsignal normierte Sensitivität je Faktor mit 0,01 und
+stapelt mehrere Betriebspunkte. $A$ sei das damit gebildete und mit
+$\Sigma^{-1/2}$ gewichtete Design. Bei freiem flugpersistentem Nc-Gain $b$
+gilt für die physische Messung $N_{c,\mathrm{obs}}=(1+b)N_c$.
+Die gewichtete Richtung $v$ von $b$ ist beim Null-Gain proportional
+zur gewichteten Nc-Koordinate. Damit ist
+$F_\mathrm{frei}=A^\top(I-vv^\top/(v^\top v))A$.
+Ohne Nc wird der Kanal vor dem Whiten entfernt. Ein einzelner Betriebspunkt
+mit freiem Gain liefert dieselbe effiziente Information wie die verbleibenden
+Sensoren. Mehrere Punkte mit gemeinsamem Gain können zusätzlich relative
+Änderungen von Nc nutzen. Kovarianz, Parameternormierung und Offsetannahme
+definieren ein statistisches Informationsmaß. Sie ändern die physikalischen
+Ableitungen aus Gl.~\eqref{IFT} nicht.
+\end{document}

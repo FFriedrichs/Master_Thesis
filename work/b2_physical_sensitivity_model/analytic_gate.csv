@@ -1,0 +1,11 @@
+point,center,closed_analytic,prescribed_analytic,closed_error,prescribed_error
+REF,nominal,True,True,,
+REISE_M07,nominal,True,False,,Singular linear factorization in OD_full_pwr
+REISE_M07,degraded_interior,True,False,,Singular linear factorization in OD_full_pwr
+REISE_M07_TEIL,nominal,True,True,,
+REISE_TEILLAST,nominal,True,True,,
+STEIG_TEILLAST,nominal,True,True,,
+STEIG_MITTEL,nominal,True,True,,
+STEIG_TIEF,nominal,True,True,,
+START,nominal,True,True,,
+BODEN,nominal,True,True,,

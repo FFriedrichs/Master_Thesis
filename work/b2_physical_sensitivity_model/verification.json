@@ -1,0 +1,20 @@
+{
+  "nominal_points": 9,
+  "additional_degraded_centers": 1,
+  "closed_endpoints": 44,
+  "independently_prescribed_entries": 494,
+  "prescribed_fd_valid_entries": 494,
+  "centers_closed_analytic": 10,
+  "centers_reduced_analytic": 8,
+  "maximum_split_vs_closed_relative_sensor_gap": 1.2611618905312979e-09,
+  "maximum_scaled_map_closure_gap": 6.217248937900877e-15,
+  "max_open_fd_relative_measurement_gap": 0.005593164339668729,
+  "nc_signs_by_finite_difference_branch": {
+    "central": 9,
+    "decrease_side": 9,
+    "increase_side": 9
+  },
+  "historical_weight_covariance_cases": 4,
+  "theoretical_noNc_free_single_point_identity": "checked in summarize.py",
+  "numerical_method": "analytic derivatives qualified against independent closed and prescribed finite differences"
+}
