@@ -1,0 +1,18 @@
+{
+  "baseline_replay": {
+    "J2_noNc": {
+      "rows": 780,
+      "native_max_gap": 1.5994150448506161e-15
+    },
+    "Oracle_D": {
+      "rows": 780,
+      "native_max_gap": 2.099882767669925e-15
+    }
+  },
+  "reconstruction_predictions": 192,
+  "unique_models": 82,
+  "covariance_splits": 120,
+  "independent_solver_checks": 72,
+  "max_relative_solver_gap": 1.9712156619808523e-13,
+  "maximum_jacobian_gap": 1.1383065434689144e-08
+}

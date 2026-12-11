@@ -19,6 +19,7 @@ This repository records the experiments behind a master's thesis on estimating h
 | Mathematical identifiability and persistent sensor gain | [Phase 5.1 framework](work/b2_mathematical_framework/MATHEMATICAL_FRAMEWORK.md), [sensor decoupling](work/b2_mathematical_framework/SENSOR_DECOUPLING_REPORT.md) and [offset-aware inverse results](work/b2_mathematical_framework/OFFSET_AWARE_INVERSE_REPORT.md) |
 | Structured forward-model pilot | [Phase 5.2 report](work/b2_structured_forward_pilot/STRUCTURED_FORWARD_PILOT_REPORT.md), [reproduction guide](work/b2_structured_forward_pilot/AUSFUEHRUNG.md) and [per-engine metrics](work/b2_structured_forward_pilot/metrics_by_engine.csv) |
 | Thermodynamic states and structured sensitivities | [Phase 5.2a framework](work/b2_thermodynamic_framework/THERMODYNAMIC_FRAMEWORK.md), [virtual-sensor results](work/b2_thermodynamic_framework/VIRTUAL_SENSOR_INFORMATION_REPORT.md), [reproduction guide](work/b2_thermodynamic_framework/AUSFUEHRUNG.md) and [Phase 5.2b design](work/b2_thermodynamic_framework/AI_ARCHITECTURE_DECISION.md) |
+| Physical-state reconstruction | [Phase 5.2b report](work/b2_state_reconstruction_pilot/PHASE52B_REPORT.md), [reproduction guide](work/b2_state_reconstruction_pilot/AUSFUEHRUNG.md) and [per-engine metrics](work/b2_state_reconstruction_pilot/health_by_engine.csv) |
 
 ## Running the DS05 baseline
 

@@ -1,0 +1,28 @@
+{
+  "scope": "DS05 Development, same 390 flights and six LOEO folds as Phase 5.2a; eight S4 and 64 fixed points; state reconstruction without Nc",
+  "reconstruction": {
+    "inputs": "W and 13 measured Healthy-Reference residuals",
+    "targets": ["log(P30-Ps30), native psia", "log(W25), native lbm/s"],
+    "ridge_alpha": 1.0,
+    "mlp": {"hidden_layer_sizes": [16, 16], "activation": "tanh", "solver": "adam", "batch_size": 512,
+            "learning_rate_init": 0.003, "alpha": 0.0001, "max_iter": 150, "random_state": 42,
+            "tol": 0.0, "n_iter_no_change": 150, "early_stopping": false},
+    "target_and_input_scaling": "fit on reconstruction-training engines only",
+    "healthy_reference": {"first_cycles": 10, "k": 15, "weights": "distance"}
+  },
+  "inverse": {
+    "model": "historical Ridge alpha=1, W quadratic and W-by-health interactions, train-target bounds",
+    "calibration": "nested LOEO within the outer five engines, entire two-stage pipeline rebuilt per inner split",
+    "measured_cov_diagonal_shrinkage": 0.15,
+    "generated_states": "subtract the local first-order dependence of each reconstructed output on measured channels; remove remaining linear error cross-covariance using inner OOF; treat resulting discrepancy as a capped regularization term",
+    "innovation_eigenvalue_floor": 1.0,
+    "innovation_relative_rank_gate": 1e-6,
+    "minimum_weighted_design_ratio": 1e-9,
+    "severe_flow": -0.04
+  },
+  "success": {
+    "both_budgets_flow_mae_below": ["J2_noNc", "R_noNc"],
+    "minimum_flow_engine_wins_vs_forest": 4,
+    "maximum_eff_mae_ratio_vs_j2_noNc": 1.05
+  }
+}

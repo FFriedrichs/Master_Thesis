@@ -1,0 +1,32 @@
+{
+  "development_shapes": {
+    "W": [
+      4350606,
+      4
+    ],
+    "X_s": [
+      4350606,
+      14
+    ],
+    "X_v": [
+      4350606,
+      14
+    ],
+    "T": [
+      4350606,
+      10
+    ],
+    "A": [
+      4350606,
+      4
+    ]
+  },
+  "no_units_in_hdf_attributes": true,
+  "verified_rows": 24960,
+  "packages": {
+    "h5py": "3.16.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0"
+  }
+}

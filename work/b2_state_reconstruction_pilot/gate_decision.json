@@ -1,0 +1,52 @@
+{
+  "Ridge": {
+    "8": {
+      "checks": {
+        "complete": false,
+        "beats_j2": false,
+        "beats_forest": false,
+        "enough_engine_wins": false,
+        "efficiency_tolerance": false
+      },
+      "engines_beating_forest": 0,
+      "pass_budget": false
+    },
+    "64": {
+      "checks": {
+        "complete": false,
+        "beats_j2": false,
+        "beats_forest": false,
+        "enough_engine_wins": false,
+        "efficiency_tolerance": false
+      },
+      "engines_beating_forest": 0,
+      "pass_budget": false
+    },
+    "go": false
+  },
+  "MLP": {
+    "8": {
+      "checks": {
+        "complete": true,
+        "beats_j2": true,
+        "beats_forest": false,
+        "enough_engine_wins": false,
+        "efficiency_tolerance": true
+      },
+      "engines_beating_forest": 1,
+      "pass_budget": false
+    },
+    "64": {
+      "checks": {
+        "complete": true,
+        "beats_j2": true,
+        "beats_forest": true,
+        "enough_engine_wins": false,
+        "efficiency_tolerance": true
+      },
+      "engines_beating_forest": 2,
+      "pass_budget": false
+    },
+    "go": false
+  }
+}
