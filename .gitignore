@@ -167,3 +167,6 @@ run_data/
 # Phase 5.2b compact flight-level predictions
 !/work/b2_state_reconstruction_pilot/inverse_predictions.csv.gz
 !/work/b2_state_reconstruction_pilot/health_predictions_with_forest.csv.gz
+
+# Phase 5.3b flight-level predictions for independent metric replay
+!/work/b2_bias_robust_selection/predictions.csv.gz

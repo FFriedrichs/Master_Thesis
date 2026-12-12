@@ -1,0 +1,37 @@
+{
+  "archive_replay": {
+    "archive": "predictions_by_flight.csv.gz",
+    "checks": {
+      "exact_free": {
+        "rows": 19500,
+        "max_native_abs_difference": 1.636379640124197e-08
+      },
+      "exact_regularized": {
+        "rows": 19500,
+        "max_native_abs_difference": 1.2044641999921224e-08
+      },
+      "J2": {
+        "rows": 19500,
+        "max_native_abs_difference": 7.997075224253081e-16
+      },
+      "J2_noNc": {
+        "rows": 780,
+        "max_native_abs_difference": 1.9012569296705806e-15
+      },
+      "R_noNc": {
+        "rows": 780,
+        "max_native_abs_difference": 1.0061396160665481e-16
+      }
+    }
+  },
+  "predictions": 322920,
+  "selections": 4680,
+  "independent_profile_checks": 24,
+  "largest_relative_profile_gap": 7.768253223463864e-13,
+  "outer_folds": 6,
+  "nested_folds": 30,
+  "numerical_checks": {
+    "selector_independently_recomputed": true,
+    "maximum_whitening_difference": 8.881784197001252e-16
+  }
+}

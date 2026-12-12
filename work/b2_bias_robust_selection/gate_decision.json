@@ -1,0 +1,27 @@
+{
+  "go": false,
+  "criteria": {
+    "flow_beats_same_estimator_S4": false,
+    "flow_beats_historical_forest_without_Nc": false,
+    "n_engine_wins_meets_gate": true,
+    "clean_efficiency_within_5pct": true
+  },
+  "flow_mae_pp": {
+    "A": 0.4965193261430494,
+    "D": 0.5109101481256043,
+    "R_noNc": 0.37338197359897274
+  },
+  "efficiency_clean_mae_pp": {
+    "A": 0.09795588539235216,
+    "D": 0.09416125074891857
+  },
+  "engine_wins_vs_A": 4,
+  "delta_D_minus_A_flow_by_engine_pp": {
+    "1": 0.19924056721276162,
+    "2": -0.017020027193353104,
+    "3": 0.17018668438418183,
+    "4": -0.02856230786900349,
+    "5": -0.2367797600414997,
+    "6": -0.0007202245977577793
+  }
+}

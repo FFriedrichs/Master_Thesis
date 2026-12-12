@@ -21,6 +21,7 @@ This repository records the experiments behind a master's thesis on estimating h
 | Thermodynamic states and structured sensitivities | [Phase 5.2a framework](work/b2_thermodynamic_framework/THERMODYNAMIC_FRAMEWORK.md), [virtual-sensor results](work/b2_thermodynamic_framework/VIRTUAL_SENSOR_INFORMATION_REPORT.md), [reproduction guide](work/b2_thermodynamic_framework/AUSFUEHRUNG.md) and [Phase 5.2b design](work/b2_thermodynamic_framework/AI_ARCHITECTURE_DECISION.md) |
 | Physical-state reconstruction | [Phase 5.2b report](work/b2_state_reconstruction_pilot/PHASE52B_REPORT.md), [reproduction guide](work/b2_state_reconstruction_pilot/AUSFUEHRUNG.md) and [per-engine metrics](work/b2_state_reconstruction_pilot/health_by_engine.csv) |
 | Physical sensitivities and coupled equilibrium | [Phase 5.3a verification](work/b2_physical_sensitivity_model/SENSITIVITY_VERIFICATION_REPORT.md), [mathematical derivation](work/b2_physical_sensitivity_model/PHYSICAL_MODEL_DERIVATION.pdf), and [Phase 5.3b protocol](work/b2_physical_sensitivity_model/PHASE53B_PROTOCOL.md) |
+| Bias-robust measurement selection | [Phase 5.3b report](work/b2_bias_robust_selection/PHASE53B_REPORT.md), [reproduction guide](work/b2_bias_robust_selection/AUSFUEHRUNG.md) and [per-engine metrics](work/b2_bias_robust_selection/health_by_engine.csv) |
 
 ## Running the DS05 baseline
 
@@ -34,4 +35,4 @@ python3.12 -m venv .venv
 
 On Windows, the virtual environment's interpreter is `.venv\Scripts\python.exe`. Later experiments document their dependencies in `AUSFUEHRUNG.md` or their reports. In those instructions, the project workspace that contains the experiment folders corresponds to `work/` in this checkout. Some historical Colab and replay scripts reference their original execution paths.
 
-The Git snapshot contains reports, figures and selected CSV tables, including the per-engine metrics for Phases 4.2, 5.1 and 5.2. Phase 5.2a includes compact replay inputs and compressed flight-level outputs. Other full prediction tables, fold binaries and replay bundles stay in the original experiment archives. Restore the required inputs at the paths specified in each run guide before replaying a later phase.
+The Git snapshot contains reports, figures and selected CSV tables, including the per-engine metrics for Phases 4.2, 5.1 and 5.2. Phase 5.2a includes compact replay inputs and compressed flight-level outputs. Phase 5.3b includes its compressed flight-level predictions and archived measurement selections. Some historical prediction tables, fold binaries and replay bundles stay in the original experiment archives. Restore the required inputs at the paths specified in each run guide before replaying a later phase.
