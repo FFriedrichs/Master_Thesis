@@ -1,0 +1,7 @@
+archive,mode,method,rows,max_native_abs
+predictions_by_flight.csv.gz,full,J2,24180,8.014422459012849e-16
+predictions_by_flight.csv.gz,full,exact_free,24180,1.7572512700167464e-08
+predictions_by_flight.csv.gz,full,R,24180,0.0
+predictions_by_flight.csv.gz,full,R_noNc,24180,0.0
+predictions_by_flight.csv.gz,missing,J2_noNc,780,1.700029006457271e-15
+predictions_by_flight.csv.gz,missing,R_noNc,780,0.0

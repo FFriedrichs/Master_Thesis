@@ -1,10 +1,12 @@
 # Masterarbeit Aviation AI – Forschungsstand
 
-**Stand:** 12. Dezember 2026
+**Stand:** 13. Dezember 2026
 
 **Status:** DS05-Exploration, Rohsensor-Baseline, Feature-Ablation und Healthy-Reference-Pilot mit Robustheits- und Cross-Target-Analyse abgeschlossen. pyCycle-Machbarkeit, betriebspunktabhängige HPC-Sensitivitäten, modellinterne Schätzunsicherheit und nichtlineare Rückschätzung untersucht. Der Transfer auf DS05 wurde als Machbarkeitsprüfung ausgewertet. Die Fehlermechanismen und die gemeinsame inverse Schätzung wurden in Phase 4.1 und 4.2 untersucht. Phase 5.1 hat die mathematische Trennbarkeit und die Schätzung bei unbekanntem Nc-Offset geprüft. Phase 5.2 umfasst den strukturierten Vorwärtsmodell-Piloten und die Zwischenzustandsrekonstruktion. Phase 5.3a hat die physikalische Sensitivitätszerlegung im gekoppelten HBTF-Modell geprüft.
 
 Phase 5.3b ist abgeschlossen. Die bias-robuste DS05-Messpunktauswahl verfehlt die vorab festgelegten Flow-MAE-Kriterien.
+
+Phase 5.4a ist abgeschlossen. Die physikalisch gruppierte Fehlerkovarianz verfehlt die vorab festgelegten Diagnosekriterien. Die Fehlerprojektion zeigt die Bedeutung der schwachen Flow-Richtung und aktiver Health-Grenzen.
 
 ## 1. Forschungsrichtung B2
 **Arbeitstitel:** *Physics-Guided Estimation of High-Pressure Compressor Efficiency and Flow-Capacity Degradation under Varying Flight Conditions.*
@@ -61,6 +63,12 @@ RWTH-Vorlesungsskript *Grundlagen der Turbomaschinen*, Wintersemester 2024/25, 2
 - Kapitel 9: Ähnlichkeitsgesetze.
 - Kapitel 10: Off-Design-Verhalten, Betriebsgrenzen, Verdichterkennfelder.
 - Kapitel 13: Verschleiß/Verschmutzung/Erosion.
+
+**Direkter Quellenabgleich vom 13. Dezember 2026.** Die hochgeladene Originaldatei `Skriptum_GTM.pdf` (WS 2024/25, 290 Seiten) war für diesen Abgleich verfügbar. Die Nummern unten bezeichnen PDF-Seiten. Frühere Phasenberichte dokumentieren den damaligen Zugriffsstand.
+
+- **Arbeit und Energie.** GTM Gl. (4.1), PDF-S. 62, und (5.34), PDF-S. 81, begründen die Verdichterarbeit aus dem Totalenthalpiehub im stationären adiabaten Fall bei vernachlässigbarer Höhenänderung. Bei mehreren Ein- oder Austritten braucht die Bilanz die einzelnen Enthalpieströme. GTM Gl. (5.133) und (5.134), PDF-S. 101, setzen für die vereinfachte Euler-Rotorarbeit $u_2c_{u2}-u_1c_{u1}$ ausdrücklich vernachlässigbare Reibarbeit am Gehäuse voraus. Die Drallkomponenten sind in DS05 nicht direkt gemessen.
+- **Wirkungsgrad und Notation.** GTM Gl. (7.17), PDF-S. 127, behandelt den polytropen statisch-zu-statischen Verdichterwirkungsgrad. Gl. (7.20), PDF-S. 128, und Gl. (7.26), PDF-S. 129, definieren den isentropen Total-zu-Total- bzw. Statisch-zu-statisch-Wirkungsgrad. Die für B2 verwendete ideale Total-zu-Total-Temperatur-Druck-Formel ist eine Ableitung unter angegebenen Stoff- und Prozessannahmen. Das GTM-Symbol κ bezeichnet $c_p/c_v$. In der Herleitung zu Phase 5.3a ist γ der Isentropenexponent und κ steht dort für $(\gamma-1)/\gamma$. Bei Übernahmen die Notation ausdrücklich abgleichen.
+- **Ähnlichkeit und Kennfeld.** GTM Gl. (9.5), (9.6) und (9.18), PDF-S. 166 und 169, definieren Durchsatz-, Enthalpie- und Druckkenngröße. Gl. (10.38) und (10.43), PDF-S. 204–205, geben die korrigierte Drehzahl und den korrigierten Massenstrom mit **288 K** und **1,01325 bar** als Skriptreferenz an. Abb. 10.11, PDF-S. 206, zeigt das Verdichterkennfeld. Projektbezogene Referenzen wie 288,15 K sind separat anzugeben. Für DS05 bleibt T24 eine Näherung für die HPC-Eintrittstemperatur und Ps30/P24 ein Druckindikator. Die durch die Triebwerkskopplung bedingte Änderung des Betriebspunkts, die DS05-Health-Skala und ein unbekannter Nc-Sensorgain sind eigenständige Modellannahmen und getrennt zu begründen.
 
 Mögliche physikalisch motivierte Features (nach Prüfung von Sensorverfügbarkeit und Einheiten):
 - Temperaturverhältnis `T30 / T24`.
@@ -449,3 +457,18 @@ Bericht, Konfiguration, Code, Kennzahlen und Abbildungen liegen in work/b2_struc
 
 - **No-go für weitere Optimierung der robusten Messpunktauswahl als Hauptbeitrag.** Ein begrenzter Folgeversuch sollte die betriebspunktabhängigen Fehler der Healthy-Reference- und Health-Antwortmodelle explizit und physikalisch motiviert modellieren. Die Kalibrierung bleibt auf innere OOF-Flüge beschränkt. Der Forest ohne Nc und dieselbe Inversion ohne physikalische Fehlerstruktur bleiben Kontrollen. Entscheidend sind gepaarte Health-Fehler und Stabilität über Engines, insbesondere bei starker Flow-Degradation. Ein größerer modellbasierter Informationswert allein reicht für eine Freigabe nicht aus.
 - Bericht, Vorhersagen, Konfiguration, Audit, Grafiken und Ausführungsanleitung liegen in [work/b2_bias_robust_selection](work/b2_bias_robust_selection/PHASE53B_REPORT.md). Der Audit umfasst 322.920 endliche Flugprognosen, 4.680 Messpunktpläne, 30 innere Splits und 60.060 historische Vergleichsschätzungen.
+
+## 26. Phase 5.4a – Physikalisch strukturierte Modellabweichung und Diagnoseunsicherheit
+
+### Bestätigte Befunde
+
+- Für festes Health-Paar und festen Betriebspunkt ergibt eine additive Störung der Gleichgewichtsbedingungen lokal $\Delta z=-R_z^{-1}d_R$ und die Sensorabweichung $\Delta y=-h_zR_z^{-1}d_R+d_h$ in erster Ordnung. Die durch das Gleichgewicht vermittelte Abweichung und die direkte Messabbildung können in DS05 gemeinsam auftreten. Aus der beobachteten Sensorkovarianz können ihre Ursachen nicht einzeln bestimmt werden. Die GTM-Fundstellen aus Abschnitt 4 stützen die physikalischen Bilanzen. Es wurden keine pyCycle-Ableitungen numerisch übertragen.
+- Auf denselben 390 DS05-Development-Flügen, sechs LOEO-Folds und S4-/64-Punktbudgets senkt die ungruppierte bedingte Kovarianz B bei acht Punkten den Flow-MAE mit freiem Gain bei 0,5 % SD von 0,497 auf 0,484 pp und bei fehlendem Nc von 0,505 auf 0,492 pp. Der Gewinn gegenüber der gleichen Inversion tritt in allen sechs Engines auf. Der Forest ohne Nc bleibt mit 0,373 pp vorn. Die physikalisch gruppierte Kovarianz C erreicht in beiden Fällen 0,537 pp. Auch bei sauberer Sensorik und in den zehn starken Flow-Fällen liegt C hinter A. Die W-lineare, in den Health- und Gain-Richtungen begrenzte Korrektur D besteht die innere Prüfung in keinem Fold.
+- Bei der historischen freien Inversion mit acht S4-Punkten liegen median 91,8 % der Fehlerenergie orthogonal zu den Diagnose- und Gain-Richtungen und 3,65 % in der schwächsten Health-Richtung. Im primären Gain-Fall korreliert ihr Betrag mit dem absoluten Flow-Fehler (Spearman 0,440), während der gesamte Sensorfehlerbetrag schwächer korreliert (0,212). Die beschränkte Tangentenrechnung am Istwert reduziert die Abweichung zur nichtlinearen Flow-Inversion von 0,787 auf 0,00023 pp. Diese rückblickende Erklärung verwendet die abgeschätzten Health-Grenzen und begründet keine vorhersagbaren Fehlerbalken.
+- Die mediane Sensorfehlerkorrelation liegt bei 0,939 innerhalb und 0,872 zwischen den vorgeschlagenen Gruppen. In einer zusätzlichen Korrelationskontrolle verbessert die ausschließlich aus inneren OOF-Fehlern geschätzte fluginterne Gewichtung A bei 64 Punkten und freiem Gain von 0,469 auf 0,402 pp Flow-MAE. Bei sauberer Nc-Messung mit festem Gain steigt er hingegen von 0,061 auf 0,107 pp. Das C-Design bleibt lokal von Rang zwei. Die schwächste Arbeitsinformation fällt im Median bei acht Punkten auf 82,8 % von A bei freiem Gain und 84,3 % bei fehlendem Nc.
+- Der Audit umfasst 294.840 endliche Flugprognosen, 30 nested Kalibrierungssplits, 124.800 historische innere Zeilenfehler und 48 unabhängig geprüfte Profile. Offizielle DS05-Testdaten wurden nicht geöffnet. Es wurde kein neuronales Modell trainiert.
+
+### Entscheidung
+
+- **No-go für ein AI-basiertes bedingtes Fehlermodell als nächsten Entwicklungsschritt.** Die Ergebnisse stützen einen begrenzten Test mit zusätzlicher, unabhängiger Mess- oder Kalibrierinformation für die schwache Flow-Richtung, etwa unabhängig bestimmtem Nc-Gain mit vorab festgelegter Unsicherheit. Als Vergleichsgrößen bleiben J2, die freie Inversion und der Forest ohne Nc erhalten. Der Befund gilt für die untersuchte Development-Population und die festgelegten Fehler- und Inversionsmodelle.
+- Rahmen, kompilierte Herleitung, Diagnostik- und Kovarianzberichte, reproduzierbarer Code, Tabellen und Grafiken liegen in [work/b2_model_discrepancy](work/b2_model_discrepancy/AUSFUEHRUNG.md). [Entscheidung für 5.4b](work/b2_model_discrepancy/PHASE54B_DECISION.md)

@@ -170,3 +170,9 @@ run_data/
 
 # Phase 5.3b flight-level predictions for independent metric replay
 !/work/b2_bias_robust_selection/predictions.csv.gz
+
+# Phase 5.4a reproducible flight predictions and diagnostic projections
+!/work/b2_model_discrepancy/results/predictions.csv.gz
+!/work/b2_model_discrepancy/results/inner_projections.csv.gz
+!/work/b2_model_discrepancy/results/outer_projections.csv.gz
+!/work/b2_model_discrepancy/results/reference_response_ablation.csv.gz

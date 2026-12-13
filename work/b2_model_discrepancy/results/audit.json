@@ -1,0 +1,56 @@
+{
+  "n_flights": 390,
+  "predictions": 294840,
+  "all_predictions_finite": true,
+  "numerical_rank_two": true,
+  "nested_calibration_splits": 30,
+  "unique_forward_fits": 41,
+  "n_replayed_oof_rows": 124800,
+  "replay_checks": [
+    {
+      "archive": "predictions_by_flight.csv.gz",
+      "mode": "full",
+      "method": "J2",
+      "rows": 24180,
+      "max_native_abs": 8.014422459012849e-16
+    },
+    {
+      "archive": "predictions_by_flight.csv.gz",
+      "mode": "full",
+      "method": "exact_free",
+      "rows": 24180,
+      "max_native_abs": 1.7572512700167464e-08
+    },
+    {
+      "archive": "predictions_by_flight.csv.gz",
+      "mode": "full",
+      "method": "R",
+      "rows": 24180,
+      "max_native_abs": 0.0
+    },
+    {
+      "archive": "predictions_by_flight.csv.gz",
+      "mode": "full",
+      "method": "R_noNc",
+      "rows": 24180,
+      "max_native_abs": 0.0
+    },
+    {
+      "archive": "predictions_by_flight.csv.gz",
+      "mode": "missing",
+      "method": "J2_noNc",
+      "rows": 780,
+      "max_native_abs": 1.700029006457271e-15
+    },
+    {
+      "archive": "predictions_by_flight.csv.gz",
+      "mode": "missing",
+      "method": "R_noNc",
+      "rows": 780,
+      "max_native_abs": 0.0
+    }
+  ],
+  "independent_bounded_tangent_control": true,
+  "independent_profile_checks": 48,
+  "largest_profile_gap": 1.332234618117215e-12
+}

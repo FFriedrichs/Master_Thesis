@@ -1,0 +1,10 @@
+{
+  "phase": "5.4a",
+  "frozen_utc_date": "2026-12-13",
+  "design": {"engines": [1, 2, 3, 4, 5, 6], "flights": 390, "budgets": [8, 64], "selection": "Archived S4 at eight and all 64", "gain_sd_pct": [0, 0.01, 0.05, 0.1, 0.25, 0.5], "gain_seeds": [42501, 42502, 42503, 42504, 42505, 42506], "strong_flow_threshold": -0.04},
+  "conditional": {"conditioning": "pointwise TRA training tertiles", "local_covariance_weight": 0.4, "diagonal_shrinkage": 0.15, "relative_eigen_floor": 0.05, "support_neighbor_count": 32, "support_quantile": 0.95, "minimum_local_rows": 256, "minimum_local_engines": 3,
+    "physical_groups": {"compressor_thermodynamics": ["T24", "T30", "P24", "Ps30", "P40"], "inlet_and_low_spool": ["P2", "P15", "P21", "Nf"], "shaft_combustion_and_turbines": ["Nc", "Wf", "T48", "T50", "P50"]},
+    "time_rho_max": 0.85, "time_rho_shrink": 0.5},
+  "mean": {"ridge_alpha_per_row": 4, "shrink_factor": 0.25, "retained_diagnostic_component": 0.15, "min_gain_inner_flow": 0.02, "min_gain_inner_sensor_mse": 0.02, "min_inner_engine_wins": 3, "max_inner_efficiency_ratio": 1.05, "inner_check": "linear free-gain clean diagnostic at budget eight, retrospectively scored"},
+  "decision": {"candidate": "C", "minimum_relative_flow_mae_gain_vs_A_and_B": 0.05, "primary_budget": 8, "primary_gain_sd_pct": 0.5, "minimum_engine_wins_vs_A_in_each_primary_case": 4, "requires_beating_best_historical_comparator_in_both_primary_cases": true, "maximum_clean_MAE_ratio_vs_A_each_target_and_budget": 1.05, "maximum_strong_flow_MAE_ratio_vs_A_each_primary_case": 1.05, "minimum_median_information_ratio_vs_A": 0.5, "requires_full_local_rank": true}
+}

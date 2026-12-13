@@ -1,0 +1,107 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{Phase 5.4a\\Modellabweichung im gekoppelten Gleichgewicht und Fehlerfortpflanzung}
+\author{Masterarbeit B2}
+\date{13. Dezember 2026}
+\begin{document}
+\maketitle
+
+\section{Gleichgewichts- und Messabweichungen}
+Seien $R(z,\theta,W)=0$ und $y=h(z,\theta,W)$ stetig differenzierbar
+an der betrachteten Lösung. $\theta$ enthält die beiden DS05-HPC-Modifikatoren,
+$W$ den vorgegebenen Betriebspunkt und $z$ die internen stationären
+Gleichgewichtsgrößen. Für eine additive Störung $d_R$ gilt bei festem
+$\theta,W$ und invertierbarem $R_z$
+\begin{align}
+ 0 &= R(z+\Delta z,\theta,W)+d_R
+       = R_z\Delta z+d_R+o(\|\Delta z\|), \\
+ \Delta z &=-R_z^{-1}d_R+o(\|d_R\|),\\
+ \Delta y &=-h_zR_z^{-1}d_R+d_h+o(\|d_R\|).
+\end{align}
+$d_h$ bezeichnet eine direkt additive Störung der Ausgangsabbildung.
+Bei einer differenzierbaren, zustandsabhängigen Störung ist die Formel
+die Ableitung zur Störstärke null, ausgewertet am ungestörten Zustand.
+Sie ist bei einem Kennfeldknick, einem singulären Gleichgewicht oder
+einer großen Zustandsänderung gegebenenfalls nur einseitig bzw. lokal gültig.
+
+Mit $M=-h_zR_z^{-1}$ und $C_{Rh}=\operatorname{Cov}(d_R,d_h)$ folgt
+\[
+ \operatorname{Cov}(\Delta y)
+ \simeq M\Sigma_RM^T+\Sigma_h+MC_{Rh}+C_{Rh}^TM^T.
+\]
+Die statische HP-Wellenbilanz, Massenabgleiche und Verdichterenergie
+tragen zur Abbildung $R_z$ bei. Als Quellen für diese Grundlagen dienen
+RWTH GTM, WS 2024/25, Gl. (4.1), (5.34), (5.133)--(5.134), (7.20)
+und (10.38), (10.43). Die Umkehrung aus Sensorfehlern zu internen
+Störungen ist im Allgemeinen unterbestimmt. Das Experiment nutzt
+DS05-OOF-Fehler und keine numerischen pyCycle-Steigungen.
+
+\section{Absolute Nc-Gain-Gleichung}
+Für einen Flug gilt $E_c=e_ce_c^T$ und
+\[
+ y_i^{\rm obs}=(I+bE_c)
+ [s_{\rm ref}(W_i)+f(W_i,\theta)+\delta(W_i)+u_i]+\epsilon_i.
+\]
+$u_i$ bezeichnet verbleibende Vorwärtsabweichungen, $\epsilon_i$
+nachgelagerte Messfehler. Der Trainingsfit von $\delta$ ist in der
+Inversion fest. Im affinen Modell und der lokalen Koordinate $q$ lautet
+der erwartete zentrierte, gewichtete Messvektor
+\[
+ m(q,\beta)=A_0q+\beta(g+Dq),\qquad \beta=b/10^{-3}.
+\]
+$g$ verwendet den absoluten vorhergesagten Nc am Trainingszentrum.
+$D$ enthält nur die mit Nc verknüpfte Health-Ableitung.
+Bei einem festen Mittelwertwechsel geht dessen Nc-Komponente in $g$ ein.
+Die Tangenten am retrospektiven Linearisierungspunkt sind $A=A_0+\beta D$
+und $v=g+Dq$. Bei festem Gain null gilt $A=A_0$.
+
+\section{Projektion und Fehlerverstärkung}
+Eine mögliche positive definite Arbeitskovarianz ist $\Sigma_w$.
+Der Residualvektor $r=L(y^{\rm obs}-\hat y)$ mit $L^TL=\Sigma_w^{-1}$
+enthält systematische und zufällige Modellabweichungen. $A$ und $v$
+sind bereits im selben gewichteten Raum. Aus
+$\min_{\Delta q,\Delta\beta}\|r-A\Delta q-v\Delta\beta\|^2$ folgt durch
+Elimination von $\Delta\beta$
+\[
+ P_v = I-v(v^Tv)^{-1}v^T,\qquad
+ I_{q\mid\beta}=A^TP_vA,\qquad \Delta\hat q = (P_v A)^+ P_vr.
+\]
+Ohne freien Gain setzt man $P_v=I$ auf den verfügbaren Sensoren.
+Schreibt man $P_vA=U\operatorname{diag}(s_1,s_2)V^T$ und
+$K=V\operatorname{diag}(1/s_1,1/s_2)U^TP_v$, so gilt
+\[
+ \mathbb E[\Delta\hat q]=K\mathbb E[r],\qquad
+ \operatorname{Cov}(\Delta\hat q)=K\operatorname{Cov}(r)K^T.
+\]
+Ein inneres Produkt mit dem zweiten Links-Singulärvektor hat die
+Gesundheitsverstärkung $1/s_2$. Der senkrechte Fehler
+$(I-UU^T)P_vr$ beeinflusst die unbeschränkte lineare Schätzung nicht.
+Die Einzelprojektionen auf die Effizienz- und Flow-Spalten sind bei
+korrelierten Spalten nicht orthogonal. Die SVD erlaubt die eindeutige
+Energiezerlegung bis auf Vorzeichen sowie bis auf Rotation im Fall
+gleicher Singulärwerte.
+
+\section{Grenzen und Identifizierbarkeit}
+Für eine feste aktive Fläche der Box wird die lokale lineare Schätzung
+auf die freien Koordinaten beschränkt. Der Gegenpart im Experiment ist
+eine beschränkte Tangentenrechnung über alle möglichen Boxflächen.
+Wenn sich die aktive Fläche ändert, ist die Fehlerabbildung
+stückweise affin. Liegt der wahre Parameter außerhalb der Box,
+bleibt bereits ohne Messfehler mindestens der Abstand zur Box.
+Bei bilinearem Gain kann der Tangentenfit vom exakten Profil abweichen.
+
+Falls ein frei schätzbarer Raum $U_d$ für Abweichungen hinzukäme, würde
+$A^TP_{[v,U_d]}A$ die Health-Information bestimmen. $P_{[v,U_d]}$
+projiziert auf das orthogonale Komplement des gemeinsamen Störraums.
+Dieser Raum kann eine Health-Richtung verlieren. In diesem Pilot wird
+keine solche freie Abweichung angepasst. Bei fester Geometrie und
+positiver definitiver Arbeitskovarianz bleibt der lokale Rang erhalten,
+sofern das entsprechend projizierte Design vollen Rang besitzt.
+Eine formale Varianz entspricht nur unter korrekter Arbeitskovarianz
+und lokal passenden Modellannahmen einer Fehlerkalibrierung.
+\end{document}

@@ -1,0 +1,86 @@
+{
+  "go_phase54b": false,
+  "checks": {
+    "full_gain_vs_A": false,
+    "full_gain_vs_B": false,
+    "full_historical": false,
+    "full_four_engine_wins": false,
+    "full_strong_flow": false,
+    "full_information": true,
+    "missing_gain_vs_A": false,
+    "missing_gain_vs_B": false,
+    "missing_historical": false,
+    "missing_four_engine_wins": false,
+    "missing_strong_flow": false,
+    "missing_information": true,
+    "clean_safeguard_8": false,
+    "clean_safeguard_64": false,
+    "full_local_rank": true
+  },
+  "primary_cases": [
+    {
+      "mode": "full",
+      "level_pct": 0.5,
+      "A": 0.49651932501307433,
+      "B": 0.483602585974998,
+      "C": 0.5365378116272649,
+      "best_historical": 0.37338197359897274,
+      "relative_gains": {
+        "vs_A": -0.08059804442281626,
+        "vs_B": -0.10946017905496386
+      },
+      "strong_A": 3.443165276417132,
+      "strong_C": 3.7629997002450803,
+      "wins": 1,
+      "median_weak_information_ratio": 0.8284830692612897,
+      "by_engine_C_minus_A": {
+        "1": 0.05763714454242358,
+        "2": 0.05022657219948795,
+        "3": 0.03582594424275165,
+        "4": -0.007777555087113475,
+        "5": 0.04247624836960151,
+        "6": 0.0617225654179927
+      }
+    },
+    {
+      "mode": "missing",
+      "level_pct": 0.0,
+      "A": 0.5054156152029411,
+      "B": 0.4922442448446435,
+      "C": 0.536688311943616,
+      "best_historical": 0.37338197359897274,
+      "relative_gains": {
+        "vs_A": -0.06187520883801323,
+        "vs_B": -0.09028864748433851
+      },
+      "strong_A": 3.503252544881258,
+      "strong_C": 3.788002190876206,
+      "wins": 1,
+      "median_weak_information_ratio": 0.8432244047205122,
+      "by_engine_C_minus_A": {
+        "1": 0.04672927032001262,
+        "2": 0.05310122832814357,
+        "3": 0.03097268005223386,
+        "4": -0.018095461378420497,
+        "5": 0.022389834015480115,
+        "6": 0.05253862910660012
+      }
+    }
+  ],
+  "clean_checks": [
+    {
+      "budget": 8,
+      "ratio": {
+        "eff": 1.0029923491085797,
+        "flow": 1.6379312455355453
+      }
+    },
+    {
+      "budget": 64,
+      "ratio": {
+        "eff": 1.0430314221558863,
+        "flow": 1.4467701384153262
+      }
+    }
+  ]
+}

@@ -22,6 +22,7 @@ This repository records the experiments behind a master's thesis on estimating h
 | Physical-state reconstruction | [Phase 5.2b report](work/b2_state_reconstruction_pilot/PHASE52B_REPORT.md), [reproduction guide](work/b2_state_reconstruction_pilot/AUSFUEHRUNG.md) and [per-engine metrics](work/b2_state_reconstruction_pilot/health_by_engine.csv) |
 | Physical sensitivities and coupled equilibrium | [Phase 5.3a verification](work/b2_physical_sensitivity_model/SENSITIVITY_VERIFICATION_REPORT.md), [mathematical derivation](work/b2_physical_sensitivity_model/PHYSICAL_MODEL_DERIVATION.pdf), and [Phase 5.3b protocol](work/b2_physical_sensitivity_model/PHASE53B_PROTOCOL.md) |
 | Bias-robust measurement selection | [Phase 5.3b report](work/b2_bias_robust_selection/PHASE53B_REPORT.md), [reproduction guide](work/b2_bias_robust_selection/AUSFUEHRUNG.md) and [per-engine metrics](work/b2_bias_robust_selection/health_by_engine.csv) |
+| Model discrepancy and diagnostic uncertainty | [Phase 5.4a framework](work/b2_model_discrepancy/MODEL_DISCREPANCY_FRAMEWORK.md), [error projection](work/b2_model_discrepancy/DIAGNOSTIC_ERROR_PROJECTION_REPORT.md), [conditional covariance](work/b2_model_discrepancy/CONDITIONAL_UNCERTAINTY_REPORT.md) and [Phase 5.4b decision](work/b2_model_discrepancy/PHASE54B_DECISION.md) |
 
 ## Running the DS05 baseline
 
