@@ -8,6 +8,8 @@ Phase 5.3b ist abgeschlossen. Die bias-robuste DS05-Messpunktauswahl verfehlt di
 
 Phase 5.4a ist abgeschlossen. Die physikalisch gruppierte Fehlerkovarianz verfehlt die vorab festgelegten Diagnosekriterien. Die Fehlerprojektion zeigt die Bedeutung der schwachen Flow-Richtung und aktiver Health-Grenzen.
 
+Phase 5.5a ist abgeschlossen. Eine unabhängige hypothetische Nc-Kalibrierbeobachtung mit bis zu 0,01 % SD auf dem geprüften Raster ermöglicht bei beiden Messpunktbudgets einen diagnostischen Vorteil der klassischen Inversion.
+
 ## 1. Forschungsrichtung B2
 **Arbeitstitel:** *Physics-Guided Estimation of High-Pressure Compressor Efficiency and Flow-Capacity Degradation under Varying Flight Conditions.*
 
@@ -472,3 +474,18 @@ Bericht, Konfiguration, Code, Kennzahlen und Abbildungen liegen in work/b2_struc
 
 - **No-go für ein AI-basiertes bedingtes Fehlermodell als nächsten Entwicklungsschritt.** Die Ergebnisse stützen einen begrenzten Test mit zusätzlicher, unabhängiger Mess- oder Kalibrierinformation für die schwache Flow-Richtung, etwa unabhängig bestimmtem Nc-Gain mit vorab festgelegter Unsicherheit. Als Vergleichsgrößen bleiben J2, die freie Inversion und der Forest ohne Nc erhalten. Der Befund gilt für die untersuchte Development-Population und die festgelegten Fehler- und Inversionsmodelle.
 - Rahmen, kompilierte Herleitung, Diagnostik- und Kovarianzberichte, reproduzierbarer Code, Tabellen und Grafiken liegen in [work/b2_model_discrepancy](work/b2_model_discrepancy/AUSFUEHRUNG.md). [Entscheidung für 5.4b](work/b2_model_discrepancy/PHASE54B_DECISION.md)
+
+## 27. Phase 5.5a – Kalibrierung, Identifizierbarkeit und diagnostische Genauigkeit
+
+### Bestätigte Befunde
+
+- Ein pro Flug beobachteter relativer Nc-Gain ergänzt die Inversion um $(b-b_{\rm cal})^2/\sigma_{\rm cal}^2$. Bei historischer Gain-Skala $0{,}001$ und Präzision $p=(0{,}001/\sigma_{\rm cal})^2$ ist die effektive Information monoton in $p$. Die Kalibrierung gibt einen Anteil $p/(s+p)$ der vom freien Gain entfernten Rang-eins-Komponente zurück. Der lokale Fehleroperator hat einen Sensor- und einen separaten Kalibrieranteil. Die formal modellierte Kovarianz gilt in erster Ordnung unter der verwendeten Arbeitskovarianz und bei inaktiven Grenzen.
+- Auf 390 historischen Development-Flügen in sechs LOEO-Folds ist 0,01 % die größte geprüfte Kalibrier-SD, die bei acht und 64 Punkten alle empirischen Gates erfüllt. Bei 0,5 % Gain-SD liegt der Flow-MAE bei 0,074/0,076 pp. Der Forest ohne Nc erreicht 0,373/0,382 pp und der mit derselben unabhängigen Beobachtung korrigierte Forest 0,135/0,157 pp. Mit 0,025 % SD bleibt der Flow-Vorteil der Inversion unter starker Gain-Störung erhalten, die sauberen Health-Toleranzen werden jedoch verfehlt. Bei 0,05 % ist der kalibrierte Forest im primären Regime genauer. Die bedingte Kovarianz B ergibt bei 0,01 % mit 0,069/0,073 pp nur begrenzten Zusatzgewinn, die Entscheidung bleibt auf A gestützt.
+- Für die formale Rückgewinnung von 80 % des Rang-eins-Verlusts in 80 % der Flüge ergeben sich bis zu 0,02026 % bzw. 0,00731 % Kalibrier-SD für acht bzw. 64 Punkte. Die entsprechende Rastersuche gibt 0,01 % und 0,005 %. Bei 64 Punkten erfüllt 0,01 % die empirischen Bedingungen, obwohl nur 16,7 % der Flüge die formale Rückgewinnungsschwelle erreichen. Die Schwellen beantworten unterschiedliche Fragen.
+- Unter 0,01 % Kalibrier-SD und 0,5 % Gain-SD trifft die Inversion die 26 schwierigen historischen Flow-Richtungen bei beiden Punktbudgets in allen Ziehungen. Mit acht Punkten sinkt der Flow-MAE der starken Fälle gegenüber freiem Gain auf Engine 5 von 2,418 auf 0,449 pp und auf Engine 6 von 4,468 auf 0,448 pp. Der stärkste Engine-5-Fall (Zyklus 100) bleibt mit 1,748 pp Mindestfehler durch die Trainings-Box begrenzt. Ein Kalibrierbias von ±0,05 Gain-Prozentpunkten erhöht bei sonst gleicher 0,01-%-Variante den 8-Punkte-Flow-MAE auf 0,165 bzw. 0,216 pp.
+- 847.860 Flugvorhersagen, 120.900 historische Vergleichsvorhersagen und 48 unabhängig gelöste Gain-Profile wurden geprüft. Die offiziellen DS05-Testdaten blieben reserviert. Es wurde kein neuronales Modell trainiert.
+
+### Entscheidung
+
+- **Bedingtes Go für einen gezielten diagnostisch gewichteten KI-Piloten auf Development.** Vorgesehen ist ein fester, foldlokal geschätzter und gedämpfter Health-Fehleroperator mit kontrollierter Loss-Gewichtung. Vergleichsmaßstab sind die kalibrierte klassische Inversion und der Forest mit derselben Zusatzbeobachtung. Der Pilot soll einen zusätzlichen Health-Vorteil liefern. Die Präzisionswerte sind hypothetische DS05-Entwicklungswerte und keine technischen Kalibrierspezifikationen.
+- Berichte, kompilierte Herleitung, Protokoll, Code, Tabellen und Grafiken liegen in [work/b2_calibration_aware_diagnosis](work/b2_calibration_aware_diagnosis/AUSFUEHRUNG.md). [Entscheidung zu 5.5b](work/b2_calibration_aware_diagnosis/PHASE55B_DECISION.md)

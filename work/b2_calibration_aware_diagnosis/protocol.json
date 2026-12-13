@@ -1,0 +1,7 @@
+{
+  "frozen_date": "2026-12-13",
+  "historical_design": {"engines": [1,2,3,4,5,6], "flights": 390, "budgets": [8,64], "gain_sd_pct": [0,0.01,0.05,0.1,0.25,0.5], "gain_seeds": [42501,42502,42503,42504,42505,42506], "strong_flow_limit": -0.04, "gain_scale_relative": 0.001},
+  "calibration": {"sd_pct": [0.005,0.01,0.025,0.05,0.1,0.25,0.5], "seed_namespace": 5512026, "common_draw_across_precision_and_gain_level": true, "stress_sd_pct": [0.01,0.05,0.1], "stress_bias_pct": [-0.05,0.05], "stress_gain_sd_pct": [0,0.5]},
+  "information": {"recovery_fraction_of_lost_weak_direction": 0.8, "coverage_of_flights": 0.8, "linearization": "outer-training health center and zero gain, fixed covariance"},
+  "decision": {"primary_gain_sd_pct": 0.5, "budgets": [8,64], "flow_mae_max_ratio_vs_best_uncalibrated": 0.85, "flow_mae_max_ratio_vs_calibrated_forest": 0.95, "min_engine_wins_vs_forest_without_nc": 4, "strong_flow_mae_max_ratio_vs_best_uncalibrated": 1.05, "clean_flow_mae_max_ratio_vs_zero_j2": 1.5, "clean_eff_mae_max_ratio_vs_zero_j2": 1.10, "min_mean_hard_flow_directions_of_26": 20, "aggregation": "macro MAE over six engines, or the two engines in severe cases; all conditions must pass at the same grid SD for both budgets"}
+}

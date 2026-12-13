@@ -1,0 +1,6 @@
+method,archive,n,max_native_gap
+J2_zero,predictions_by_flight.csv.gz,24180,8.014422459012849e-16
+J2_free,predictions_by_flight.csv.gz,24180,1.7590577799930784e-08
+J2_shrink,predictions_by_flight.csv.gz,24180,1.2155751599740583e-08
+R,predictions_by_flight.csv.gz,24180,0.0
+R_noNc,predictions_by_flight.csv.gz,24180,0.0

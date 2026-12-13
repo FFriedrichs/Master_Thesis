@@ -1,0 +1,48 @@
+{
+  "n_flights": 390,
+  "predictions": 847860,
+  "all_predictions_finite": true,
+  "matching_calibration_draws": true,
+  "forecasts_respect_target_lower_bound": true,
+  "clean_oracle_matches_zero_j2": true,
+  "profiles_tested": 48,
+  "max_independent_objective_gap": 5.368908449733873e-11,
+  "archived_baselines": [
+    {
+      "method": "J2_zero",
+      "archive": "predictions_by_flight.csv.gz",
+      "n": 24180,
+      "max_native_gap": 8.014422459012849e-16
+    },
+    {
+      "method": "J2_free",
+      "archive": "predictions_by_flight.csv.gz",
+      "n": 24180,
+      "max_native_gap": 1.7590577799930784e-08
+    },
+    {
+      "method": "J2_shrink",
+      "archive": "predictions_by_flight.csv.gz",
+      "n": 24180,
+      "max_native_gap": 1.2155751599740583e-08
+    },
+    {
+      "method": "R",
+      "archive": "predictions_by_flight.csv.gz",
+      "n": 24180,
+      "max_native_gap": 0.0
+    },
+    {
+      "method": "R_noNc",
+      "archive": "predictions_by_flight.csv.gz",
+      "n": 24180,
+      "max_native_gap": 0.0
+    }
+  ],
+  "checked_inner_oof_rows": 124800,
+  "math": {
+    "augmented_least_squares": true,
+    "model_variance_identity": true,
+    "loewner_monotonicity": true
+  }
+}

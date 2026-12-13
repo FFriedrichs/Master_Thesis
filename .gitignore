@@ -176,3 +176,9 @@ run_data/
 !/work/b2_model_discrepancy/results/inner_projections.csv.gz
 !/work/b2_model_discrepancy/results/outer_projections.csv.gz
 !/work/b2_model_discrepancy/results/reference_response_ablation.csv.gz
+
+# Phase 5.5a flight-level calibration and diagnostic replay tables
+!/work/b2_calibration_aware_diagnosis/results/predictions.csv.gz
+!/work/b2_calibration_aware_diagnosis/results/gain_truth.csv.gz
+!/work/b2_calibration_aware_diagnosis/results/information_by_flight.csv.gz
+!/work/b2_calibration_aware_diagnosis/results/linear_error.csv.gz

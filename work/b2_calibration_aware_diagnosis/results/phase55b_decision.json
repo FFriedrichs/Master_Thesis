@@ -1,0 +1,10 @@
+{
+  "go_limited_phase55b": true,
+  "largest_passing_grid_sd_pct": 0.01,
+  "passing_sd_pct": [
+    0.005,
+    0.01
+  ],
+  "phase55b_scope": "controlled Development experiment only",
+  "frozen_protocol_sha256": "bbf1af3e70c55a427d7cec902432a6136a5c2c9d4077dcb113131502cab4fd69"
+}

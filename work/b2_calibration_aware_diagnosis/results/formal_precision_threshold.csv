@@ -1,0 +1,5 @@
+covariance,budget,formal_largest_passing_grid_sd_pct,continuous_sd_limit_pct_at_80pct_flights
+A,8,0.01,0.020263951145334344
+A,64,0.005,0.007306051061892225
+B,8,0.01,0.01985250752144348
+B,64,0.005,0.007234138312960298

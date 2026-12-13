@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{2em}
+\title{Phase 5.5a\\Unabhängige Gain-Kalibrierung und diagnostische Information}
+\author{Masterarbeit B2}
+\date{13. Dezember 2026}
+\begin{document}
+\maketitle
+
+\section{Skalierung und Kalibrierung}
+Der relative Gain $b$ wirkt auf den absoluten Drehzahlkanal:
+$N_{c,\mathrm{obs}}=(1+b)N_c$. Die unabhängige Beobachtung ist
+$b_{\mathrm{cal}}=b+\varepsilon_{\mathrm{cal}}$ mit zugewiesener relativer
+Standardabweichung $\sigma_{\mathrm{cal}}$. Wir verwenden
+$\beta=b/s_b$, $s_b=10^{-3}$, $\tau=\sigma_{\mathrm{cal}}/s_b$ und
+$\beta_{\mathrm{cal}}=b_{\mathrm{cal}}/s_b$. Beispiel:
+$0{,}05\,\%$ entspricht $\sigma_{\mathrm{cal}}=5\cdot10^{-4}$
+und $\tau=0{,}5$. Die zwei Zielgrößen werden mit der
+Trainingsmitte und den trainingsseitigen SD in $q$ überführt.
+Mit gewichteten Flugbeobachtungen $x$ ist das Modell
+\[
+ m(q,\beta)=A_0q+\beta(g+Dq),\qquad
+ \mathcal J(q,\beta)=\|x-m(q,\beta)\|_2^2+
+       \frac{(\beta-\beta_{\mathrm{cal}})^2}{\tau^2}.
+\]
+$g$ wird aus absolutem $N_c$ am Health-Zentrum gebildet, $D$ ist
+der Gain-mal-Health-Term. Die DS05-Fits verwenden die historischen
+Trainingsgrenzen für $q$ und $|\beta|\le50$. Für festes $\beta$ ist
+die Health-Optimierung ein quadratisches Problem in zwei Variablen.
+
+\section{Schur-Komplement und Monotonie}
+Für die lokale lineare Schätzung sei $A=A_0+\beta D$ und
+$v=g+Dq$. Setze $H=A^TA$, $s=v^Tv$, $c=A^Tv$ und $p=\tau^{-2}$.
+Die unabhängige Kalibrierzeile ergänzt die gemeinsame Information:
+\[
+ I=\begin{pmatrix}H & c\\ c^T & s+p\end{pmatrix},
+ \qquad F(p)=H-\frac{cc^T}{s+p}.
+\]
+In relativer Gain-Skala lautet die Ergänzung
+$I_{bb}+1/\sigma_{\mathrm{cal}}^2$. Der Kreuzterm transformiert
+pro Gain-Koordinate mit $s_b$, der Gain-Diagonalterm mit $s_b^2$.
+Daher liefert das Schur-Komplement dieselbe Health-Information.
+Für $s>0$ gilt
+\[
+ F(0)=A^T\left(I-\frac{vv^T}{s}\right)A,\qquad
+ \lim_{p\to\infty}F(p)=H.
+\]
+Das erste Limit entspricht freiem Gain, das zweite bekanntem Gain.
+Wenn $v=0$ ist die Sensorgeometrie lokal unabhängig vom Gain.
+Für $p_2\ge p_1\ge0$ gilt
+\[
+ F(p_2)-F(p_1)=
+ \frac{p_2-p_1}{(s+p_1)(s+p_2)}cc^T\succeq0 .
+\]
+Damit sind jede quadratische Richtungsinformation und die geordneten
+Eigenwerte monoton. Die verlorene Rang-eins-Komponente wird mit
+$\frac{p}{s+p}$ zurückgewonnen. Die direkte Zielpräzision für
+Rückgewinnung $r_0\in(0,1)$ lautet
+$\sigma_{\mathrm{cal}}\le s_b\sqrt{(1-r_0)/(r_0s)}$.
+Diese Aussage gilt bei festem Design und vorgegebenem Gewichtsmodell.
+
+\section{Doppelter Fehleroperator}
+Sei $e$ der gewichtete Sensorfehler und $\xi=\varepsilon_{\mathrm{cal}}/s_b$.
+Die rechte Seite der lokalen Normalgleichung ist
+$(A^Te,\,v^Te+p\xi)^T$. Elimination der Gain-Änderung liefert
+\begin{align}
+ \Delta\hat q &= K_y e + k_\beta\xi,\\
+ K_y &= F^{-1}\left(A^T-\frac{cv^T}{s+p}\right),&
+ k_\beta &=-F^{-1}\frac{pc}{s+p}.
+\end{align}
+Der Erwartungswert ergibt sich durch Ersetzen der beiden Fehler
+durch ihre Mittelwerte. Sind die Fehler unabhängig, ist die
+Kovarianz $K_y\Sigma_eK_y^T+k_\beta\operatorname{Var}(\xi)k_\beta^T$.
+Für $\Sigma_e=I$ und $\operatorname{Var}(\xi)=1/p$ ergibt sich $F^{-1}$.
+Ist die Kalibrierung systematisch verschoben, wird ihr Bias auch bei
+hoher nomineller Präzision in die Health-Schätzung übertragen.
+Im bekannten Grenzfall gilt die klassische Least-Squares-Lösung
+mit vorgegebenem Gain. Konvergiert nur die nominelle Varianz gegen null,
+wird stattdessen der eventuell verzerrte Kalibrierwert festgehalten.
+
+\section{Numerische Konditionierung und beschränkte Schätzung}
+Man kann die Kalibrierzeile auch als augmentiertes Design schreiben:
+\[
+ J_\theta=\begin{bmatrix}A\\0\end{bmatrix},\qquad
+ J_\beta=\begin{bmatrix}v\\\tau^{-1}\end{bmatrix},\qquad
+ F=J_\theta^T P_{J_\beta} J_\theta .
+\]
+$P$ ist der orthogonale Projektor auf das Komplement der jeweiligen
+Gain-Richtung. Die Inversion entlang der schwächsten Health-Richtung
+verstärkt die gemeinsame normierte Fehlereingabe maximal mit
+$1/\sqrt{\lambda_{\min}(F)}$. Bei festem aktivem Parametersatz der
+Health-Box ändert sich der Operator auf die freien Koordinaten.
+Flächenwechsel sind stückweise affin im rein linearen Fall.
+Liegt der Istwert außerhalb der Trainingsgrenzen, gilt der
+marginale Abstand zur Box als unvermeidbare Fehlerschranke für
+die eingeschränkte Schätzung. Die unbeschränkte lokale Information
+liefert weder diese Schranke noch einen Kalibrierstandard.
+\end{document}
