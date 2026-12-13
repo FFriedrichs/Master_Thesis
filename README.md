@@ -3,6 +3,7 @@
 This repository records the experiments behind a master's thesis on estimating high-pressure compressor efficiency and flow-capacity degradation under varying flight conditions. The data-driven experiments use the N-CMAPSS DS05 development split. The pyCycle studies use a separate thermodynamic reference model. The official DS05 test engines remain reserved.
 
 - [Research context and verified findings](PROJECT_CONTEXT.md)
+- [Mathematical formula catalog and sources](MATHEMATICAL_FORMULA_CATALOG.md)
 - [Project workflow and validation rules](AGENTS.md)
 - [Original exploratory Colab notebook, with outputs cleared](notebooks/DS05.ipynb)
 
@@ -24,6 +25,7 @@ This repository records the experiments behind a master's thesis on estimating h
 | Bias-robust measurement selection | [Phase 5.3b report](work/b2_bias_robust_selection/PHASE53B_REPORT.md), [reproduction guide](work/b2_bias_robust_selection/AUSFUEHRUNG.md) and [per-engine metrics](work/b2_bias_robust_selection/health_by_engine.csv) |
 | Model discrepancy and diagnostic uncertainty | [Phase 5.4a framework](work/b2_model_discrepancy/MODEL_DISCREPANCY_FRAMEWORK.md), [error projection](work/b2_model_discrepancy/DIAGNOSTIC_ERROR_PROJECTION_REPORT.md), [conditional covariance](work/b2_model_discrepancy/CONDITIONAL_UNCERTAINTY_REPORT.md) and [Phase 5.4b decision](work/b2_model_discrepancy/PHASE54B_DECISION.md) |
 | Independent Nc calibration | [Phase 5.5a framework](work/b2_calibration_aware_diagnosis/CALIBRATION_INFORMATION_FRAMEWORK.md), [accuracy report](work/b2_calibration_aware_diagnosis/CALIBRATION_ACCURACY_REPORT.md), and [Phase 5.5b decision](work/b2_calibration_aware_diagnosis/PHASE55B_DECISION.md) |
+| Diagnostic-weighted forward learning | [Phase 5.5b report](work/b2_diagnostic_weighted_learning/PHASE55B_REPORT.md), [loss derivation](work/b2_diagnostic_weighted_learning/DIAGNOSTIC_LOSS_DERIVATION.pdf), and [reproduction guide](work/b2_diagnostic_weighted_learning/AUSFUEHRUNG.md) |
 
 ## Running the DS05 baseline
 

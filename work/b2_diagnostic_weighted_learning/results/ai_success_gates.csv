@@ -1,0 +1,3 @@
+budget,flow_ratio_vs_neural,flow_ratio_vs_J2,efficiency_ratio_vs_J2,n_engine_wins_vs_J2,severe_flow_ratio_vs_J2,severe_flow_ratio_vs_neural,n_neural_rank_failures,flow_beats_neural,flow_beats_J2_by_5pct,min_four_engine_wins,efficiency_within_5pct,severe_within_5pct,numerical_ok,passed
+8,1.0776410821380127,1.009657738960966,1.102389109032718,3,1.1392622308702411,1.0882586904368754,0,False,False,False,False,False,True,False
+64,1.0296715426852867,1.0042128892974562,1.142646794876245,4,0.9263937998894581,1.1507318963246642,0,False,False,True,False,False,True,False

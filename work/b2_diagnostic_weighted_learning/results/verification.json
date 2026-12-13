@@ -1,0 +1,14 @@
+{
+  "predictions": 65520,
+  "independent_solver_checks": 72,
+  "max_solver_objective_gap": 9.286537304889224e-11,
+  "archived_J2_replays": 16380,
+  "max_archived_J2_native_gap": 1.1763155930225032e-08,
+  "archived_forest_predictions": 16380,
+  "fixed_operator_blocks": 60,
+  "maximum_operator_SVD_check": 1.9428902930940242e-16,
+  "maximum_training_directional_gradient_gap": 5.654969926126154e-10,
+  "n_outer_folds": 6,
+  "n_inner_scopes": 30,
+  "matched_calibration": true
+}

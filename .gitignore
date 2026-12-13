@@ -182,3 +182,6 @@ run_data/
 !/work/b2_calibration_aware_diagnosis/results/gain_truth.csv.gz
 !/work/b2_calibration_aware_diagnosis/results/information_by_flight.csv.gz
 !/work/b2_calibration_aware_diagnosis/results/linear_error.csv.gz
+
+# Phase 5.5b paired flight predictions
+!/work/b2_diagnostic_weighted_learning/results/predictions.csv.gz

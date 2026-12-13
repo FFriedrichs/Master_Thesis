@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{2em}
+\title{Phase 5.5b\\Mathematische Herleitung des Diagnose-Losses}
+\author{Masterarbeit B2}
+\date{13. Dezember 2026}
+\begin{document}
+\maketitle
+
+\section{Kalibrierinformation und lokale Inversion}
+Phase 5.5a verwendet $Nc_{\mathrm{obs}}=(1+b)Nc$ und
+$\beta=b/10^{-3}$. Die aufgehellte affine Health-Antwort enthält
+weiterhin den exakten bilinearen Term des gemeinsamen Gain.
+Seien $A$ und $v$ die Ableitung nach den zwei standardisierten
+Health-Parametern und nach $\beta$ am Trainingsanker. Aus
+$b_{\rm cal}=b+\varepsilon_{\rm cal}$ mit unabhängiger SD
+$\sigma_{\rm cal}$ folgt $p=(10^{-3}/\sigma_{\rm cal})^2$.
+Im Pilot gilt $p=100$. Mit $c=A^Tv$ lautet das Schur-Komplement
+\[
+ F=A^TA-\frac{cc^T}{v^Tv+p}.
+\]
+Die Störparameter-Elimination kann über die augmentierte Geometrie
+$J=[A;0]$, $u=[v;\sqrt p]$, $P=I-uu^T/(u^Tu)$ und
+$E:r\mapsto[r;0]$ geschrieben werden. Dann gilt $F=J^TPJ$.
+Die ungedämpfte Änderung des Health-Schätzwerts aufgrund eines
+Sensorfehlers ist $\delta q=F^{-1}J^TPEr$ bei vollem Health-Rang.
+Ein Kalibrierfehler trägt additiv über den zweiten Operator aus
+Phase 5.5a bei. Er ist im Inferenzproblem weiterhin enthalten.
+
+\section{Dämpfung und physikalische Aussage}
+Für $PJ=U\operatorname{diag}(s_i)V^T$ erhalten wir
+\[
+ K=V\operatorname{diag}\left(\frac{s_i}{s_i^2+s_0^2}\right)U^TPE
+  =(F+s_0^2I)^{-1}
+   \left(A^T-\frac{cv^T}{v^Tv+p}\right).
+\]
+Die Funktion $s/(s^2+s_0^2)$ ist auf $s\ge0$ durch $1/(2s_0)$
+beschränkt und geht bei $s\to0$ gegen null. Im Pilot ist pro Flug und
+Messbudget $s_0=\max(0{,}25,0{,}1s_{\max})$, also $\|K\|_2\le2$.
+Der Operator wird in inneren Trainingssplits ohne die jeweilige
+Ziel-Engine aus Ridge-Antworten und OOF-Kovarianzen berechnet.
+Die Health-Skalierung und der neutrale Anker stammen aus dem dortigen
+Training. Der Operator bleibt über alle Epochen konstant.
+
+\section{Quadratische Form, Gradienten und Gewichtsbeschränkung}
+Für $r=L(\hat y-y)$ und $m=14n$:
+\[
+ \ell(r)=\frac{\|r\|^2}{m}+\frac{\lambda}{2}\|Kr\|^2
+       =r^TQr,\qquad
+ Q=\frac{I}{m}+\frac{\lambda}{2}K^TK .
+\]
+Der Sensorterm ist für $m>0$ positiv definit. Der diagnostische Term
+ist für $\lambda\ge0$ positiv semidefinit und von Rang höchstens zwei.
+Folglich
+\[
+ \frac{1}{m}I\preceq Q\preceq
+ \left(\frac1m+\frac{\lambda}{8s_0^2}\right)I,
+ \qquad \nabla_r\ell=2Qr,\qquad \nabla^2_r\ell=2Q .
+\]
+Für die gestapelte standardisierte Ausgabe $o$, Sensorskalierung
+$D_s$ und $W_s=I_n\otimes(LD_s)$ lauten die Netzgradienten
+$\nabla_o\ell=W_s^T(2Qr)$ und
+$\nabla_\phi\ell=J_o(\phi)^TW_s^T(2Qr)$.
+Beide Punktbudgets werden gleich gewichtet. Überlappende
+S4-Zeilen erhalten Beiträge aus beiden Budgettermen. Die gemeinsame
+historische $L_2$-Strafe ergänzt die Gradienten der Gewichtsmatrizen.
+
+Der Operator ist ein lokales, unbeschränktes Trainingssignal.
+Aktive Bounds und Fehler der gelernten Health-Antwort beeinflussen
+den tatsächlichen inversen Fit. In dieser Versuchsformulierung
+verteilt der Loss die Trainingspriorität innerhalb derselben
+Sensor- und Kalibrierinformation. Die strukturelle
+Identifizierbarkeit der physikalischen Messgleichungen ändert sich
+hierdurch nicht.
+
+\end{document}

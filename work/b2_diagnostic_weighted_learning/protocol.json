@@ -1,0 +1,13 @@
+{
+  "phase": "5.5b",
+  "frozen_date": "2026-12-13",
+  "architecture_config": "../b2_structured_forward_pilot/protocol.json#network",
+  "architecture": {"hidden": [16,16], "activation": "tanh", "epochs": 60, "batch_flights": 16, "seed": 52, "learning_rate": 0.003, "l2": 0.0001, "optimizer": "Adam", "dtype": "float64"},
+  "lambda": [0,0.1],
+  "train_budget_weights": {"8": 0.5, "64": 0.5},
+  "working_covariance": "Historical A, with 15% diagonal shrinkage and inner engine OOF errors for each scope",
+  "damping": {"min_s0": 0.25, "relative_to_largest_singular_value": 0.1, "neutral_anchor": "inner Ridge training health center, zero gain", "gain_scale": 0.001},
+  "scenarios": {"gain_sd_pct": [0,0.5], "gain_seeds_for_nonzero": [42501,42502,42503,42504,42505,42506], "cal_sd_pct": 0.01, "cal_bias_pct": [-0.05,0,0.05], "calibration_seed_namespace": 5512026},
+  "numerical": {"gradient_rtol": 1e-7, "profile_objective_gap_rtol": 1e-7, "full_rank_rtol": 1e-8},
+  "go": {"primary_gain_sd_pct": 0.5, "primary_cal_bias_pct": 0, "flow_ratio_vs_neural_sensor_max_exclusive": 1, "flow_ratio_vs_J2_max": 0.95, "min_engine_wins_vs_J2": 4, "efficiency_ratio_vs_J2_max": 1.05, "severe_flow_ratio_vs_J2_and_sensor_max": 1.05, "severe_flow_limit": -0.04, "rule": "all criteria on both budgets, no numerical failure; clean and bias are stress outcomes"}
+}
