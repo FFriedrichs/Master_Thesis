@@ -1,0 +1,69 @@
+# Phase 5.6a · Kalibrierungsbewusste Diagnosezuverlässigkeit
+
+**Entscheidung: No-Go für das getestete gelernte J2-Intervallmodell als allgemeine Erweiterung.** Drei der vier vorab festgelegten Ziel-Budget-Zellen scheitern an der Breitenanforderung. Der belastbarste Teilbefund ist HPC Flow mit acht S4-Messpunkten. Hier steigt die Abdeckung von 93,1 auf 95,8 %, bei 8,1 % geringerer mittlerer Breite. Bei retrospektiv gleicher Abdeckung beträgt die Breitenreduktion 16,2 %. Efficiency benötigt bei beiden Budgets deutlich breitere Intervalle. Die offizielle DS05-Teststichprobe blieb reserviert. [Protokoll](PHASE56A_PROTOCOL.md) · [Entscheidungstabelle](results/decision_gates.csv)
+
+## Versuch und Bewertungsgrößen
+
+390 DS05-Development-Flüge aus sechs äußeren LOEO-Folds, jeweils 65 Flüge. Acht archivierte S4-Messpunkte oder 64 archivierte Flugpunkte pro Flug. Das Primärszenario verwendet 0,5 % simulierte Nc-Gain-SD und 0,01 % unabhängige Kalibrier-SD, ohne systematischen Bias. Je Flug werden die sechs historischen Gain-/Kalibrierpaare wiederholt. Pro Ziel und Budget entstehen 2.340 Testzeilen aus 390 Flügen und sechs Engines. Clean und fehlendes Nc haben jeweils eine Zeile pro Flug. Coverage bezeichnet den Anteil der Fälle, in denen der J2-Punktfehler durch die Intervallhalbbreite abgedeckt ist. Breiten und Health-Fehler stehen in **Modifikator-Prozentpunkten**, angegeben als 100-fache Differenz der dimensionslosen DS05-Simulatormodifikatoren. Beispielsweise entspricht 0,1 Modifikator-Pp. einer absoluten Modifikatordifferenz von 0,001. [Ausführungs- und Datenbeschreibung](AUSFUEHRUNG.md)
+
+Alle Intervalle verwenden denselben kalibrierten J2-Punktschätzer. A basiert auf einer globalen absoluten Fehlerquantile, B auf der lokal linearen analytischen Fehlerfortpflanzung und C auf einer flach gelernten Fehlerquantile. Das kalibrierte B verwendet die gleiche Engine-Holdout-Regel zur skalaren Rekalibrierung wie A und C. Die Rohform von B bleibt als physikalisch-statistische Referenz sichtbar. Pro äußerem Fold trainieren vier Engines das Intervallmodell. Deren Punktfehler stammen aus zusätzlichen, auf drei Engines trainierten J2-Fits. Eine fünfte Engine kalibriert die Halbbreiten mit Punktprognosen eines Viererfits. Der äußerste J2-Fit verwendet fünf Engines. Die drei Trainingsgrößen können die Übertragbarkeit der Breiten beeinflussen. [Mathematische Herleitung](DIAGNOSTIC_RELIABILITY_DERIVATIONS.pdf) · [Split-Audit](results/split_topology.csv)
+
+## Bestätigte Ergebnisse
+
+### Abdeckung und Intervallbreite
+
+Pro Zelle ist **beobachtete Abdeckung / mittlere Breite** angegeben. Die kompakte Tabelle zeigt Mittelwerte, die vollständigen Tabellen enthalten auch Mediane, je Engine und nach Unterstützung und Randstatus.
+
+| Ziel | Punkte | A global | B analytisch | B kalibriert | C gelernt |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Efficiency | 8 | 94,3 % / 0,156 | 98,6 % / 0,263 | 78,8 % / 0,095 | 95,6 % / 0,216 |
+| Flow | 8 | 93,1 % / 0,797 | 98,4 % / 0,785 | 75,4 % / 0,639 | 95,8 % / 0,733 |
+| Efficiency | 64 | 93,2 % / 0,149 | 83,3 % / 0,098 | 76,6 % / 0,092 | 96,2 % / 0,240 |
+| Flow | 64 | 93,7 % / 0,854 | 90,7 % / 0,317 | 78,8 % / 0,647 | 94,4 % / 0,909 |
+
+[Alle Abdeckungs- und Breitenmetriken](results/interval_metrics.csv) · [Abdeckung und Breite im Primärszenario](figures/primar_abdeckung_breite.pdf)
+
+| Ziel | Punkte | Breitenänderung C ggü. A | Änderung bei gleicher Abdeckung | Schwächste Engine-Differenz C ggü. A | Gate |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Efficiency | 8 | +38,5 % | +24,2 % | −4,9 Pp. | verfehlt |
+| Flow | 8 | −8,1 % | −16,2 % | 0,0 Pp. | erfüllt |
+| Efficiency | 64 | +61,7 % | +33,6 % | −3,1 Pp. | verfehlt |
+| Flow | 64 | +6,5 % | +6,1 % | 0,0 Pp. | verfehlt |
+
+Das Protokoll verlangt mindestens 90 % gepoolte Coverage und mindestens 5 % weniger mittlere Breite in beiden Breitenvergleichen, bei höchstens fünf Abdeckungs-Prozentpunkten engineweiser Verschlechterung. Der retrospektive Vergleich verwendet die gehaltenen Fehler, um jedes Verfahren auf gemeinsame Abdeckung zu skalieren. Er ist ein Formvergleich der Breitenregeln. So erreicht auch **rohes B** bei gleicher gepoolter 90-%-Abdeckung mittlere Flow-Breiten von 0,294 beziehungsweise 0,302 Modifikator-Pp. gegenüber 0,567 beziehungsweise 0,736 für C. Feste globale oder analytische Breite bleibt damit ein ernst zu nehmender Vergleich. Die Rohform von B deckt allerdings nur 53,3 % beziehungsweise 48,3 % der stark degradierten Flow-Fälle ab. Die einengine-kalibrierte B-Variante verfehlt die 90 % in allen vier Zellen. Die auf der Kalibrierengine vorgeschriebenen 352 von 390 Ordnungspositionen und die dort erzielten rund 90,3 bis 90,8 % übertragen sich nicht automatisch. [Breiten bei gemeinsamer Abdeckung](results/retrospective_matched_widths.csv) · [Kalibriermultiplikatoren](results/calibration_audit.csv)
+
+C streut zwischen 86,2 und 100 % für Efficiency bei acht Punkten und zwischen 83,3 und 100 % bei 64 Punkten. Jeweils Engine 5 hat die niedrigste Efficiency-Abdeckung. Für Flow sind es 89,2 bis 100 % bei acht Punkten und 85,1 bis 100 % bei 64 Punkten. Das 64er-Minimum liegt bei Engine 2. Beim positiven Flow-Achterbefund ergibt das gepaarte 2.000-fache Bootstrap über die sechs Engines ein deskriptives 2,5–97,5-%-Intervall von **0,84 bis 1,25** für das mittlere Breitenverhältnis C/A und von **+0,6 bis +5,6 Pp.** für die Abdeckungsdifferenz. Eine Breitenreduktion in einer neuen Engine-Population lässt sich daraus nicht ableiten. [Engine-Abdeckung](figures/abdeckung_je_triebwerk.pdf) · [Gepaartes Engine-Resampling](results/six_engine_bootstrap.csv)
+
+### Punktschätzer separat
+
+Engine-Makro, angegeben als **MAE / RMSE / Bias** in Modifikator-Pp. Bias ist Vorhersage minus Istwert. Der Makro-RMSE ist das arithmetische Mittel der sechs Engine-RMSEs.
+
+| Ziel | Punkte | J2 kalibriert | RF kalibriert | Sensor-Loss-Netz |
+| --- | ---: | ---: | ---: | ---: |
+| Efficiency | 8 | 0,0293 / 0,0397 / −0,0122 | 0,0470 / 0,0800 / −0,0119 | 0,0330 / 0,0443 / −0,0122 |
+| Flow | 8 | 0,0735 / 0,1215 / +0,0229 | 0,1355 / 0,2413 / +0,0569 | 0,0689 / 0,1170 / −0,0118 |
+| Efficiency | 64 | 0,0298 / 0,0417 / −0,0097 | 0,0528 / 0,0832 / −0,0061 | 0,0348 / 0,0476 / −0,0033 |
+| Flow | 64 | 0,0761 / 0,1222 / +0,0214 | 0,1571 / 0,2644 / +0,0623 | 0,0742 / 0,1178 / +0,0061 |
+
+J2 bleibt im Primärszenario makro-gemittelt vorn für Efficiency. Das archivierte Sensor-Loss-Netz liegt bei Flow knapp vorn. Bei starker Flow-Degradation und acht Punkten liegt der J2-MAE auf Engine 5 und 6 bei 0,449 und 0,448 gegenüber 0,469 und 0,470 für das Netz. Mit 64 Punkten fällt der Netz-MAE auf Engine 6 auf 0,181 gegenüber 0,333 für J2. Auf Engine 5 liegen J2 und Netz mit 0,463 beziehungsweise 0,460 nahe beieinander. Bei Kalibrierbias −0,05 Gain-Pp. liegt der kalibrierte RF im Flow-Makro bei 0,128/0,151, J2 bei 0,216/0,215 und das Netz bei 0,250/0,230 für 8/64 Punkte. Die Reihenfolge der Punktschätzer ist regimespezifisch. Intervallverfahren C ändert keinen dieser Punktfehler. [Alle Punktmetriken je Engine, Regime und Stärkegruppe](results/point_metrics.csv)
+
+### Starke Degradation, Support und Kalibrierstress
+
+- **Starker Flow, zehn Flüge.** Sechs Flüge von Engine 5 und vier von Engine 6 erfüllen Flow ≤ −0,04. C deckt bei beiden Budgets 55/60 wiederholte Fälle ab, A jeweils 43/60. Die mittlere C-Breite wächst in dieser Gruppe auf 2,23 beziehungsweise 2,43 Modifikator-Pp. gegenüber 1,48 beziehungsweise 1,51 bei A. Die höhere Abdeckung wird durch breite Warnintervalle erkauft. Für Efficiency auf denselben zehn Flügen deckt C 70,0 beziehungsweise 50,0 % ab.
+- **Betriebszustands- und Health-Support.** Innerhalb des 64er-Budgets weisen 137 Flüge mindestens einen Punkt mit schwacher beobachteter W-Abdeckung auf. Deren J2-Flow-MAE beträgt 0,093 Modifikator-Pp., gegenüber 0,067 bei 253 vollständig unterstützten Flügen. C deckt hier 91,6 beziehungsweise 95,8 % ab, bei mittlerer Breite 1,047 beziehungsweise 0,834. Bei acht S4-Punkten meldet dieses Merkmal durchgängig ausreichende W-Abdeckung. Es misst für diese Auswahl keine Variation. Sechs Flüge haben einen tatsächlichen Flow-Wert außerhalb der jeweiligen marginalen Trainingsbox. Ihr Flow-MAE liegt bei rund 0,43 Modifikator-Pp. für beide Budgets. Tatsächlicher Health-Support und tatsächliche Boxüberschreitung dienen ausschließlich zum Bewerten dieser Gruppen.
+- **Beobachtbarer Gain und systematischer Bias.** C erreicht für Flow bei 0,025 und 0,05 % Kalibrier-SD noch 91,0 und 92,1 % mit acht Punkten, mit 64 Punkten 87,1 und 82,6 %. Bei −0,05 Gain-Pp. Bias fällt C auf 36,2/46,0 %, bei +0,05 auf 67,6/67,0 %. Dies geht im synthetischen Test mit J2-Flow-Bias von ungefähr −0,19 bzw. +0,16 Modifikator-Pp. einher. Im Clean-Szenario deckt C 95,4/93,1 % der Flow-Fälle ab. Ohne Nc und mit freiem Gain fällt C für Flow in beiden Budgets unter 47 %. Das sind Transfers von primär kalibrierten Breiten auf einen anderen Beobachtungsmodus. Historische J2/RF-Punktprognosen sind dafür vorhanden. Das Sensor-Loss-Netz wird für diese beiden Modi nicht verglichen.
+
+[Vollständige Strata und Szenarien](results/interval_metrics.csv) · [Flow-Degradation und Support](figures/flow_degradation_und_support.pdf) · [Kalibrierstress und selektive Diagnose](figures/kalibrierstress_und_risiko.pdf)
+
+### Fehlerhinweise aus beobachtbaren Größen
+
+C sortiert Risiken im Primärszenario etwas besser als B nach dessen Engine-Skalierung. Die gepoolte Spearman-Korrelation zwischen Breite und Absolutfehler liegt für C zwischen 0,13 und 0,26, für kalibriertes B zwischen 0,04 und 0,19. Unter den 50 % der Fälle mit der kleinsten Breite erreicht C für Flow MAE von 0,054/0,060 gegenüber 0,062/0,063 für kalibriertes B bei 8/64 Punkten. J2 über alle Fälle liegt bei 0,074/0,076. Die Vorteile variieren mit dem Retentionsanteil und begründen keinen allgemeinen Selektionsschwellenwert. Innerhalb der Engines hängen der Rückstand zwischen angepasstem Gain und der Kalibrierbeobachtung sowie der Residualbetrag am Schätzwert moderat mit dem tatsächlichen Fehler zusammen. Für Flow liegen die medianen engineinternen Spearman-Korrelationen beim Gain-Rückstand bei 0,29/0,33 und beim Residualbetrag bei 0,28/0,16. Die schwächste Informationsrichtung und die reine formale Flow-SD zeigen dagegen geringe Zusammenhänge. Die Prüfungen zeigen Rangzusammenhänge. Kausal getrennte Beiträge von Modellabweichung, Sensorrauschen und Box-Effekten lassen sich aus ihnen nicht bestimmen. [Merkmalsassoziationen](results/diagnostic_associations.csv) · [Selektives Risiko](results/risk_coverage.csv)
+
+## Audit und verbleibende Einschränkungen
+
+- **Geprüfte Trennung.** 126 verschachtelte Punkt-/Kovarianz-Splits schließen jeweils die bewertete Engine aus. Die vier C-Anpassungsengines, die eine Kalibrierengine und die äußere Prüfengine sind disjunkt. Die Healthy Reference passt Betriebsgrößen und KNN auf frühen Trainingszyklen an. Jede Trainingsengine wird nur aus den anderen Engines ihres Fits referenziert. Lokale Arbeitskovarianzen verwenden Forward-Fehler aus zusätzlichen gehaltenen Splits innerhalb des jeweiligen Punkt-Trainingssets. Simulator-Health dient dort zur Fehlerberechnung und beim Forward-Fit als Trainingsgröße. W-Scaler, Targets und Grenzen für die Train-Modelle stammen aus den jeweiligen Trainingssplits. [Daten- und Referenzpfad](diagnostic_data.py) · [Protokollierter Split](results/split_topology.csv)
+- **Geprüfte Inferenzinputs.** Die elf erlaubten Merkmale verwenden beobachtetes W, Sensoren, den Schätzzustand, Trainingssupport und die beobachtete Kalibrierung. Die Engine und der Flug bestimmen Zuordnung und Messziehung. Eingespritzter Gain wird ausschließlich zur Erzeugung der synthetischen Messung und Kalibrierbeobachtung verwendet. Weder wahre Fehlerkomponenten noch wahre Health-Werte, RUL, virtuelle Sensoren oder Ist-Support gelangen in den Eingabevektor. Die mit Istwert berechneten Auswertungsgruppen werden nach der Intervallvorhersage angehängt. [Merkmalsvertrag und Laufprüfung](results/verification.json)
+- **Geprüfte Vergleichbarkeit.** J2-, RF- und verfügbare NN-Punktwerte aus den Vorphasen wurden direkt übernommen. Für die zwei gröberen Kalibrier-SD wurde das eingefrorene NN aus dem bestehenden Checkpoint inferiert. Paarweise Kalibrierbeobachtungen stimmen überein. Für 456 profilweise Vergleiche beträgt der maximale Health-Abstand zwischen numerischem Nachlauf und archiviertem J2 4,3 × 10⁻¹⁶ in dimensionslosen Modifikatoren. [Profilprüfungen](results/point_replay.csv) · [Unabhängige Metrikprüfung](results/independent_replay.json)
+- **Verbleibende Unsicherheit.** Eine Kalibrierengine pro Fold, nur sechs unabhängige Engine-Cluster und zehn stark degradierte Flüge begrenzen die Verallgemeinerung. Die sechs Gain-Ziehungen sind Wiederholungen derselben Flüge. Die lokale Gauß-Arbeitskovarianz enthält keinen systematischen Modell- oder Kalibrierbias und approximiert aktive Grenzen nur über gesonderte Diagnosemerkmale. Unterabdeckung in Stressregimen und auf einzelnen Engines bleibt relevant. Die Rohvariante B und C zeigen unterschiedliche Verteilung von Breite über Normal- und Extremfälle. Die 90 % sind ein nominales Ziel, keine Abdeckungsgarantie.
+
+**Wissenschaftliche Entscheidung.** Das Ergebnis stützt eng begrenzt eine lernbare Rangordnung der J2-Fehler und eine günstigere Verteilung der Intervallbreite für den Flow-Achterfall. Für eine allgemeine lernbasierte Zuverlässigkeitsschicht reicht es nicht. Der wissenschaftliche Befund ist eine regimespezifische, empirische Fehlercharakterisierung. Er liefert keine zusätzlichen unabhängigen Messungen und keinen Nachweis struktureller Identifizierbarkeit. Geometrie, Kalibrierbias und Support bleiben dokumentierte Diagnosegrößen. Eine Architektur- oder Hyperparametersuche wurde nicht eröffnet. [Kontext-Delta](PROJECT_CONTEXT_DELTA.md) · [Quellen und Einordnung](SOURCE_REGISTER_DELTA.md)

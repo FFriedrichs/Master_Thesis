@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\title{Phase 5.6a\\Kalibrierungsbewusste Diagnosezuverlässigkeit}
+\author{Masterarbeit B2}
+\date{13. Dezember 2026}
+\begin{document}
+\maketitle
+
+\noindent Die Herkunft jeder Gleichung ist markiert. M steht für
+etablierte Mathematik, T für eine projektspezifische Herleitung,
+A für eine Modellannahme und V für das vorgeschlagene Verfahren.
+Empirische Beobachtungen stehen im Ergebnisbericht.
+
+\section{Formale lokale Unsicherheit}
+In Phase 5.5a wird das historische J2-Profil um eine unabhängige
+Gain-Beobachtung ergänzt. Für einen Flug sind $s_b=10^{-3}$,
+$\beta=b/s_b$, $\tau=\sigma_{\rm cal}/s_b$ und $p=\tau^{-2}$.
+Der aufgehellte Fehler $r$ bezieht sich auf ein lokales lineares
+Modell. $A$ und $v$ sind die Jacobians nach den standardisierten
+Health-Parametern $q$ und nach $\beta$. $c=A^Tv$, $s=v^Tv$.
+Elimination des Gains aus dem Schur-Komplement ergibt
+\[
+ F=A^TA-\frac{cc^T}{s+p},\qquad
+ K_y=F^{-1}\left(A^T-\frac{cv^T}{s+p}\right),\qquad
+ k_\beta=-F^{-1}\frac{pc}{s+p}.\tag{T1}
+\]
+Der Einfluss einer Kalibrierabweichung hat das Minuszeichen, weil
+eine zu hohe Gain-Schätzung vom Sensorresidual abgezogen wird.
+Der lokale, unbeschränkte Health-Fehler lautet
+\[
+ \Delta q \simeq K_y r+k_\beta\varepsilon_\beta,
+ \qquad \varepsilon_\beta=\varepsilon_{\rm cal}/s_b.\tag{T2}
+\]
+Sei die aufgehellte Sensorkovarianz die Einheitsmatrix und die
+Kalibrierstörung unabhängig und zentriert mit Varianz $\tau^2$.
+Dann gilt für die formale Health-Kovarianz
+\[
+ \Sigma_q=K_yK_y^T+\tau^2 k_\beta k_\beta^T=F^{-1}.\tag{T3}
+\]
+Dies setzt vollen Rang und die angenommene lokale Fehlerverteilung
+voraus. Freier Gain verwendet $p=0$ und $k_\beta=0$. Bei fehlendem
+Nc bleibt der Gain aus der Messgleichung entfernt,
+und $F=A^TA$ mit der neu aufgehellten reduzierten Sensorgeometrie.
+Die Phase 5.6a wertet die Jacobians bei den \emph{geschätzten}
+Health- und Gain-Werten aus. Modellbias, ein systematischer
+Gain-Bias, aktive Boxgrenzen und Fehler der Healthy Reference
+sind in T3 nicht enthalten. Die tatsächliche Kovarianzfortpflanzung
+würde die wahre Sensor-/Kalibrier-Kovarianz verwenden.
+Nichtzentrierte Eingangsfehler erzeugen bereits in T2 einen Bias.
+
+\section{Intervallhalbbreiten und Gruppenaufteilung}
+Für die retrospektive Bewertung wird pro Ziel der absolute
+Punktfehler in Modifikator-Prozentpunkten verwendet:
+\[
+ e_i=100\lvert \hat\theta_i-\theta_i\rvert .\tag{M1}
+\]
+Als Arbeitsannahme für B dient ein zentrierter lokaler Gaußfehler.
+Mit $D_\theta$ als Diagonale aus den Trainings-SD der Health-Skala
+ist die analytische Rohhalbbreite für Ziel $j$
+\[
+ h_{B,j}=\Phi^{-1}(0{,}95)\,100
+       \sqrt{[D_\theta\Sigma_q D_\theta]_{jj}} .\tag{A1}
+\]
+A verwendet als Rohhalbbreite eine globale empirische
+Fehlerquantile. C schätzt die bedingte Fehlerquantile durch einen
+kleinen, fest konfigurierten Regressor. Die etablierte
+Quantil-Verlustfunktion für Rest $u=e-h$ lautet
+\[
+ \rho_\alpha(u)=u\bigl(\alpha-\mathbf1\{u<0\}\bigr),
+ \qquad \alpha=0{,}90.\tag{M2}
+\]
+Nur während des Trainings kommt der bekannte absolute Fehler
+als Label vor. Der Merkmalsvertrag enthält ausschließlich
+beobachtbare Daten und Modellgrößen, etwa die formale SD, den
+gewichteten Residualbetrag am Schätzwert, Randnähe, Train-W-Abdeckung
+und beobachtete Kalibriergröße. Ein Fehler oder eine Projektion
+am wahren Health-Paar ist kein Eingabemerkmal.
+
+\section{Kalibrierung, Abdeckung und diagnostischer Breitenvergleich}
+Für eine gehaltene Kalibrierengine bilden wir aus den
+positiven Rohhalbbreiten $h_i$ die Scores $e_i/h_i$.
+Der empirische Kalibrierfaktor ist der geordnete Score mit
+Rang $\lceil0{,}90(n+1)\rceil$, höchstens $n$. Bei der Vorhersage gilt
+\[
+ c=Q_{0{,}90}^{\rm ord}\bigl(\{e_i/h_i\}_{\rm cal}\bigr),\qquad
+ [L_j,U_j]=[100\hat\theta_j-c h_j,100\hat\theta_j+c h_j].\tag{V1}
+\]
+Für die rohe analytische Variante wird $c=1$ gesetzt. Weitere
+Varianten verwenden ihre eigenen, auf derselben Kalibrierengine
+bestimmten Faktoren. Die Gruppenaufteilung trennt
+Modellanpassung, Intervallkalibrierung und äußere Prüfung.
+Sechs Gain-Ziehungen wiederholen die gleichen Flüge. Eine
+Kalibrierengine garantiert daher keine Abdeckung auf einer
+neuen Engine. Die Ordnungsquantile wird hier als empirische
+Skalierung eingesetzt. Die 90 Prozent sind nominell.
+Für ein Prüfset der Größe $N$ sind Abdeckung und mittlere Breite
+\[
+ \widehat C=N^{-1}\sum_i\mathbf1\{e_i\le c h_i\},
+ \qquad \overline W=N^{-1}\sum_i 2c h_i.\tag{M3}
+\]
+Für den nachträglichen Vergleich bei gemeinsamer Abdeckung wird
+$e_i/(c h_i)$ auf dem \emph{Prüfset} geordnet und ein zusätzlicher
+skalarer Faktor bei Rang $\lceil0{,}90N\rceil$ ausgelesen.
+Die dann ausgewiesene Breite ist eine retrospektive Diagnose der
+Form der Breitenregeln. Sie liefert keine einsetzbare Rekalibrierung.
+Die KI-Entscheidung berücksichtigt sowohl die echte OOF-Abdeckung
+als auch den Vergleich bei gemeinsamer empirischer Abdeckung.
+
+\section{Health-Grenzen und Interpretation}
+Für einen beschränkten Health-Punktschätzer $\hat\theta\in[l,u]$
+gilt der geometrische Mindestfehler
+\[
+ |\hat\theta-\theta|\ \ge\ \operatorname{dist}(\theta,[l,u])
+ =\max(l-\theta,0,\theta-u).\tag{G1}
+\]
+Diese Beziehung ist retrospektiv nachprüfbar. Die Inferenz kennt nur die
+Trainingsgrenzen und die Lage des Schätzwerts. Die ausgegebene
+Intervallbreite selbst bleibt symmetrisch und wird an der
+Trainings-Box nicht abgeschnitten. Eine enge lokale Varianz kann
+mit einem Bias oder einem nicht erfassten Modellfehler einhergehen.
+Die Bereichs- und Richtungsdiagnostik verwendet identische
+Beobachtungen wie J2 und liefert keine neue physikalische Information.
+
+Für eine vorgegebene Retentionsquote wählen wir die $k$ kleinsten
+vorhergesagten Halbbreiten $ch_i$. Mit $I_k$ als zugehöriger Indexmenge
+gilt die adaptierte Regressions-Risikokurve
+\[
+ \operatorname{Risk}(k/N)=\frac1k\sum_{i\in I_k} e_i.\tag{V2}
+\]
+Bei einem Gleichstand am Cutoff wird der erwartete Risikobeitrag des
+anteilig behaltenen Segments verwendet. In dieser Schrift ist G
+etablierte Geometrie.
+
+\end{document}

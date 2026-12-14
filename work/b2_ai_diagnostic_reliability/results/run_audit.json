@@ -1,0 +1,18 @@
+{
+  "protocol_sha256": "fe2db22c606e92c6446e92dd921e17846a449740b264b56d2b2794832ad29ea1",
+  "feature_columns": [
+    "formal_sd_pp",
+    "weak_singular_per_sqrt_m",
+    "condition",
+    "residual_rms",
+    "target_box_distance",
+    "target_at_bound",
+    "fraction_W_unsupported",
+    "healthy_distance_ratio",
+    "W_spread",
+    "abs_cal_observation_pct",
+    "abs_cal_fit_gap_pct"
+  ],
+  "fitted_regressor_models": 24,
+  "prior_models_refit": "Ridge and Healthy Reference only for generating honest inner labels and reconstructing local diagnostic geometry"
+}

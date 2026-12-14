@@ -1,0 +1,27 @@
+{
+  "protocol_sha256": "fe2db22c606e92c6446e92dd921e17846a449740b264b56d2b2794832ad29ea1",
+  "point_covariance_split_rows": 126,
+  "calibration_rows": 24,
+  "higher_order_quantile_rows": [
+    352
+  ],
+  "n_outer_archived_J2_profile_checks": 456,
+  "max_archived_J2_health_gap": 4.282598581317743e-16,
+  "max_archived_J2_gain_gap": 9.964251646010781e-17,
+  "feature_whitelist": [
+    "formal_sd_pp",
+    "weak_singular_per_sqrt_m",
+    "condition",
+    "residual_rms",
+    "target_box_distance",
+    "target_at_bound",
+    "fraction_W_unsupported",
+    "healthy_distance_ratio",
+    "W_spread",
+    "abs_cal_observation_pct",
+    "abs_cal_fit_gap_pct"
+  ],
+  "target_support_used_only_after_prediction": true,
+  "n_interval_rows": 237120,
+  "n_point_predictions": 83460
+}

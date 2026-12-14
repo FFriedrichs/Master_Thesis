@@ -1,0 +1,17 @@
+{
+  "base": "84cd5a9ce54698a9eacc8f40095e75d9427a8e1f",
+  "frozen_date": "2026-12-13",
+  "engines": [1,2,3,4,5,6],
+  "n_flights": 390,
+  "budgets": [8,64],
+  "primary": {"name": "primary", "gain_sd_pct": 0.5, "cal_sd_pct": 0.01, "cal_bias_pct": 0},
+  "secondary": ["sd_0025", "sd_005", "bias_minus", "bias_plus", "clean", "free_gain", "missing_nc"],
+  "seed_namespace": 5512026,
+  "split": "outer LOEO; calibration = predecessor of outer in cyclic 1..6 (6 precedes 1); four remaining engines fit C; point labels for fit engines leave that engine out within the four; point labels for calibration use the four fit engines; external point models use five",
+  "conditional": {"algorithm": "GradientBoostingRegressor", "loss": "quantile", "alpha": 0.90, "n_estimators": 40, "max_depth": 2, "min_samples_leaf": 40, "learning_rate": 0.05, "random_state": 5601},
+  "feature_contract": ["formal_sd_pp","weak_singular_per_sqrt_m","condition","residual_rms","target_box_distance","target_at_bound","fraction_W_unsupported","healthy_distance_ratio","W_spread","abs_cal_observation_pct","abs_cal_fit_gap_pct"],
+  "calibration": {"level": 0.90, "empirical_order_statistic": "higher ceil((n+1)*0.9)", "positive_scale_floor_pp": 0.001, "stress_recalibration": false},
+  "go": {"primary_only": true, "minimum_aggregate_coverage": 0.90, "maximum_width_ratio_vs_A": 0.95, "maximum_matched_width_ratio_vs_A": 0.95, "maximum_engine_coverage_drop_vs_A": 0.05, "require_both_budgets_and_targets": true},
+  "strong_flow_limit": -0.04,
+  "cluster_bootstrap": {"n": 2000, "seed": 5602}
+}
