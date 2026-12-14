@@ -1,0 +1,7 @@
+{
+  "interval_predictions": 237120,
+  "point_metric_rows": 880,
+  "conditional_fits": 24,
+  "numeric_absolute_tolerance": 1e-10,
+  "reproduced_without_optional_inner_archive": true
+}

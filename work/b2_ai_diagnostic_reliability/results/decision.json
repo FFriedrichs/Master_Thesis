@@ -1,0 +1,62 @@
+{
+  "go": false,
+  "details": [
+    {
+      "budget": 8,
+      "target": "eff",
+      "coverage": 0.9555555555555556,
+      "coverage_global": 0.9427350427350427,
+      "width_ratio_vs_global": 1.3849197872359196,
+      "matched_width_ratio_vs_global": 1.2420670762555814,
+      "worst_engine_coverage_difference": -0.04871794871794877,
+      "coverage_pass": true,
+      "observed_width_pass": false,
+      "matched_width_pass": false,
+      "engine_pass": true,
+      "passed": false
+    },
+    {
+      "budget": 8,
+      "target": "flow",
+      "coverage": 0.9581196581196582,
+      "coverage_global": 0.9307692307692308,
+      "width_ratio_vs_global": 0.918951891711845,
+      "matched_width_ratio_vs_global": 0.8381424586650394,
+      "worst_engine_coverage_difference": 0.0,
+      "coverage_pass": true,
+      "observed_width_pass": true,
+      "matched_width_pass": true,
+      "engine_pass": true,
+      "passed": true
+    },
+    {
+      "budget": 64,
+      "target": "eff",
+      "coverage": 0.9623931623931624,
+      "coverage_global": 0.9316239316239316,
+      "width_ratio_vs_global": 1.6172043657045496,
+      "matched_width_ratio_vs_global": 1.3360536710764637,
+      "worst_engine_coverage_difference": -0.03076923076923077,
+      "coverage_pass": true,
+      "observed_width_pass": false,
+      "matched_width_pass": false,
+      "engine_pass": true,
+      "passed": false
+    },
+    {
+      "budget": 64,
+      "target": "flow",
+      "coverage": 0.9435897435897436,
+      "coverage_global": 0.9371794871794872,
+      "width_ratio_vs_global": 1.0649062438502246,
+      "matched_width_ratio_vs_global": 1.061197390399816,
+      "worst_engine_coverage_difference": 0.0,
+      "coverage_pass": true,
+      "observed_width_pass": false,
+      "matched_width_pass": false,
+      "engine_pass": true,
+      "passed": false
+    }
+  ],
+  "protocol_sha256": "fe2db22c606e92c6446e92dd921e17846a449740b264b56d2b2794832ad29ea1"
+}

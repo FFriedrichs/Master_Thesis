@@ -1,0 +1,9 @@
+# Vorgeschlagene Ergänzung zu PROJECT_CONTEXT.md · Phase 5.6a
+
+- **Versuch.** Fehlerintervalle um kalibriertes J2 für DS05 HPC Efficiency und Flow Capacity. Sechs äußere LOEO-Folds, 390 Development-Flüge und archivierte S4-Achter- beziehungsweise 64er-Budgets. Primär 0,5 % Nc-Gain-SD und 0,01 % unabhängige Kalibrier-SD. Ein fest konfigurierter Gradient-Boosting-Quantilregressor wird globaler und analytischer Breite gegenübergestellt. Ein getrenntes inneres Triebwerk kalibriert die Halbbreiten.
+- **Bestätigter Befund.** Nur Flow mit acht Punkten erfüllt alle Gates. C erreicht 95,8 % Abdeckung gegenüber 93,1 % für A. Die mittlere Breite ist 8,1 % kleiner und bleibt bei retrospektiv gleicher Abdeckung um 16,2 % kleiner. Beim breiteren 64er-Budget ist C für Flow 6,5 % breiter. Für Efficiency ist C bei acht und 64 Punkten 38,5 und 61,7 % breiter. Systematischer Gain-Bias ±0,05 Gain-Pp. senkt die Flow-Abdeckung deutlich.
+- **Punktschätzer.** J2 bleibt im Primärszenario vorn für Efficiency, das archivierte Sensor-Loss-Netz liegt knapp vorn für Flow. Der RF bleibt als Stressvergleich relevant. Die Punktreihenfolge ist regimespezifisch. Der Quantilregressor verändert die Health-Punktwerte nicht.
+- **Einschränkungen.** Eine Kalibrierengine pro Fold, sechs Cluster und zehn schwere Flow-Flüge. Der Wechsel zwischen J2-Training auf drei, vier und fünf Engines kann die Fehlerskala verschieben. Weder nominale 90 % noch die Übertragung des acht-Punkte-Flow-Befunds auf andere Engines sind garantiert.
+- **Entscheidung.** No-Go für die getestete lernbasierte Zuverlässigkeitsschicht als allgemeines Verfahren. Kalibrierbias, Beobachtungsmodus und Support in weiteren unabhängigen Tests getrennt prüfen. Zusätzliche physikalische Information und strukturelle Identifizierbarkeit wurden durch diese Phase nicht nachgewiesen.
+
+[Vollständiger Bericht](RELIABILITY_RESULTS_REPORT.md) · [Eingefrorenes Protokoll](PHASE56A_PROTOCOL.md) · [Numerische Ergebnisse](results)
