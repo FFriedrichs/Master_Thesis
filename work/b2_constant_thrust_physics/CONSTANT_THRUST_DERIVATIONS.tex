@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[left=23mm,right=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006F68}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{teal}\sffamily PHYSICS \& ENERGY \quad / \quad PHASE 6.1}
+\fancyhead[R]{\small\color{ink}\sffamily HPC \quad 13.12.2026}
+\fancyfoot[L]{\small\sffamily Masterarbeit B2 \quad · \quad HBTF / CEA}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
+\newcommand{\topic}[1]{{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par{\large\sffamily\color{teal}\bfseries #1}\par}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\mf}{\dot m_f}
+\newcommand{\req}{F_{\rm req}}
+\newcommand{\tht}{\theta}
+\begin{document}
+\topic{HPC-Degradation bei gleichem Nettoschub}
+\textbf{Vergleichsgröße.} Ein gesundes Zweistromtriebwerk liefert bei vorgegebenem
+Flugzustand $W=(H,M,\Delta T_{\rm ISA})$ und Brennkammeraustrittstemperatur $T_0$
+den Nettoschub $\req(W,T_0)$. Bei einer Änderung der beiden HPC-Kennfeldfaktoren
+$\theta=(f_\eta,f_{\rm flow})^\top$ bleibt dieser Wert je Versuch fixiert.
+$T_0$ bezeichnet hier die gesunde T4-Vorgabe, keine Umgebungstemperatur.
+
+\subt{1 \quad Arbeit, Leistung und Zustände}
+Mit $h_t=h+V^2/2$ und Umfangsgeschwindigkeit $u$ ist die spezifische Euler-Arbeit
+$u_2c_{u2}-u_1c_{u1}$ bei vernachlässigbarer Gehäusereibarbeit positiv für Arbeit
+am Fluid. Im stationären adiabaten Einzelstrom ohne relevante Höhenänderung ergibt
+der erste Hauptsatz $P_{\rm HPC}=\dot m_{25}(h_{t30}-h_{t25})$.
+Für ideales Gas mit konstanten $c_p,\gamma$ folgt mit $\kappa=(\gamma-1)/\gamma$
+aus $\dd s=c_p\dd\ln T_t-R_g\dd\ln p_t=0$
+\begin{align}
+ \pi_C&=p_{t30}/p_{t25},\qquad T_{t30,s}=T_{t25}\pi_C^\kappa,\qquad
+ \eta_C=\frac{h_{t30,s}-h_{t25}}{h_{t30}-h_{t25}},\\
+ P_{\rm HPC}&=\frac{\dot m_{25}c_pT_{t25}}{\eta_C}(\pi_C^\kappa-1),\\
+ \dd\ln P_{\rm HPC}&=\dd\ln\dot m_{25}+\dd\ln T_{t25}-\dd\ln\eta_C+
+ \frac{\kappa\pi_C^\kappa}{\pi_C^\kappa-1}\dd\ln\pi_C .
+\end{align}
+Die isolierte Steigung $-1$ für $\eta_C$ setzt festes Druckverhältnis, Eintrittstemperatur
+und Massenstrom voraus. Im Modell bewegen sich alle vier Größen.
+Die numerische Bilanz berücksichtigt zudem die Zapfströme $b$ (cool1, cool2, cust)
+und CEA-Enthalpien mit veränderlicher Zusammensetzung und Kalorik,
+\begin{equation}
+ \dot m_{25}=\dot m_{30}+\sum_b\dot m_b,\qquad
+ P_{\rm HPC}=\dot m_{30}h_{t30}+\sum_b\dot m_b h_{tb}-\dot m_{25}h_{t25}.
+\end{equation}
+Hier liegt 25 hinter Duct 6, 30 vor der weiteren Entnahme in bld3.
+$P_{s30}$ ist statisch, $p_{t30}$ total. Station 24 liegt vor Duct 6.
+T4 ist die Totaltemperatur nach Verbrennung vor HPT-Kühlluftzumischung.
+
+\subt{2 \quad Kennfeldkoordinaten}
+Für $\tau=T_{t25}/T_*$, $\delta=p_{t25}/p_*$ mit $T_*=518{,}67\,{}^\circ{\rm R}$,
+$p_*=14{,}695951$ psia im HBTF gelten
+\begin{align}
+ n&=N_c/(s_N\sqrt{\tau}),\qquad
+ \dot m_{25}\sqrt{\tau}/\delta=s_{W0} f_{\rm flow}\,\dot m_{\rm map}(n,r),\\
+ \eta_C&=s_{\eta0} f_\eta\,\eta_{\rm map}(n,r),\qquad
+ \pi_C=1+s_\pi(\pi_{\rm map}(n,r)-1).
+\end{align}
+$r$ ist die Rline. Die Designskalierungen $s$ und die Geometrie bleiben fest.
+Die Faktoren sind dimensionslos. Der gekoppelte Abgleich bestimmt die tatsächlichen
+Werte von $\eta_C$, $\dot m_{25}$ und der mechanischen Drehzahl $N_c$.
+\newpage
+\topic{Wellen, Schub und Stellgröße}
+\subt{3 \quad Schließung des Triebwerks}
+Im stationären Modell liefern Turbinen positive Leistung. Verdichter- und
+Fanbedarf werden als positive Beträge geführt. Aus $P=\omega M_{\rm Welle}$ folgt
+bei konstanter Drehzahl ($\omega=2\pi N/60$ für $N$ in rpm)
+\begin{align}
+ 0&=P_{\rm HPT}-P_{\rm HPC}-P_{\rm aux,H}-P_{\rm loss,H},\\
+ 0&=P_{\rm LPT}-P_{\rm fan}-P_{\rm LPC}-P_{\rm aux,L}-P_{\rm loss,L}.
+\end{align}
+Die Verlustterme sind hier null, die Entnahmen betragen 250 hp auf der HP- und
+0 hp auf der LP-Welle. Die beiden Turbinen erhalten jeweils zwei Kühlluftströme.
+Damit gilt für jede von ihnen $P_T=\sum_{\rm ein}\dot m_i h_{ti}-\dot m_{\rm aus}h_{t,\rm aus}$.
+Für die Brennkammer gilt in der verwendeten CEA-Referenz
+\begin{equation}
+ \mf={\rm FAR}\,\dot m_a,\qquad
+ (\dot m_a+\mf)h_{t4}=\dot m_a h_{ta}+\mf h_f .
+\end{equation}
+$\dot m_a$ ist die nach den Entnahmen verbleibende Luft. Die Reaktantenreferenz
+für Jet-A(g) hat $h_f=0$ Btu/lbm. CEA löst den thermochemischen Zustand aus
+Zusammensetzung, Enthalpie und Druck. Ein weiterer Heizwertterm würde die
+Energiezufuhr inkonsistent behandeln. Die Annahme $H_u=43$ MJ/kg dient ausschließlich
+der getrennten Einordnung $\eta_o=F_NV_0/(\mf H_u)$ in SI-Einheiten.
+
+\subt{4 \quad Zwei Randbedingungen}
+Die allgemeine Schubgleichung summiert Austrittsimpuls und Druckkraft der Düsen
+und zieht den eintretenden Impuls ab. HBTF verwendet die berechneten Bruttoschübe
+einschließlich der Düsenmodelle und den Einlaufwiderstand,
+\begin{equation}
+ F_N=F_{g,\rm core}+F_{g,\rm bypass}-F_{\rm ram},\qquad
+ \req=F_N(z_0,\mathbf{1},T_0,W).
+\end{equation}
+Die Schubleistung $F_NV_0$ ist bei gleichem Flugzustand und Schub konstant.
+Der Vortriebswirkungsgrad $\eta_p=\eta_o/\eta_{\rm th}$ würde zusätzlich die dem
+Strahl zugeführte Leistung und eine konsistente Bilanz beider Ströme erfordern.
+Aus dem Verbrauch allein folgt kein separater Wert für $\eta_p$.
+
+Die neun Koordinaten $z$ sind FAR, Eintrittsmassenstrom, Bypassverhältnis, LP- und
+HP-Drehzahl sowie NpMap und PRmap für HPT und LPT. Die Residuen $R$ umfassen
+$T_{4,\rm ist}-T$, zwei Düsenhalsflächen, beide Wellen und vier Turbinenkennfeldabgleiche.
+$T$ ist eine freie T4-Vorgabe für die Herleitung. Übrige interne Gleichungen sind
+bereits mitgelöst. Die erste Residuenzeile setzt $T=T_{4,\rm ist}$.
+
+\textbf{Direkte Kontrolle.} Im Modus T4 bestimmt FAR die vorgegebene Temperatur.
+Im Schubmodus ersetzt $\mathrm{PC}\,F_{\max}-F_N=0$ mit $\mathrm{PC}=1$ und
+$F_{\max}=\req$ diese erste Gleichung. Das eliminiert die freie Temperaturvariable.
+FAR stellt den Schub ein, T4 wird aus der Brennkammer ausgelesen.
+\newpage
+\topic{Implizite Sensitivität und Kompensation}
+\subt{5 \quad Erweitertes Gleichgewicht}
+Seien $R(z,\theta,T,W)=0$ und $F(z,\theta,T,W)=F_N=\req$.
+Für einen festen Versuch sind $\dd W=0$ und $\dd\req=0$. In einer glatten
+Interpolationszelle liefert die Differentiation beider Gleichungen
+\begin{equation}
+ \underbrace{\begin{bmatrix}R_z&R_T\\ F_z&F_T\end{bmatrix}}_{\mathcal A}
+ \begin{bmatrix}Z_F\\ t_F\end{bmatrix}
+ =-\begin{bmatrix}R_\theta\\F_\theta\end{bmatrix},
+ \quad Z_F=\left.\frac{\dd z}{\dd\theta}\right|_{F_N},\quad
+ t_F=\left.\frac{\dd T}{\dd\theta}\right|_{F_N}.
+\end{equation}
+Die Indizes an $R,F$ bezeichnen partielle Ableitungen. Für die verwendete
+Partition ist $R_T=-e_1$, $F_T=0$. Das bedeutet nicht, dass die Schubantwort
+auf eine veränderte Temperaturvorgabe verschwindet. Die neun Zustände bewegen sich mit.
+
+\subt{6 \quad Reduktion und lokaler Schubhebel}
+Ist $R_z$ regulär, ergeben sich bei fixierter Temperatur bzw. fixierten Faktoren
+$Z_T=-R_z^{-1}R_\theta$ und $z_T=-R_z^{-1}R_T$. Für eine beliebige Ausgabe $y$,
+einschließlich des Schubs, definieren wir die totalen Ableitungen nach innerem Abgleich
+\begin{equation}
+ D_\theta y=y_\theta+y_z Z_T,\qquad D_Ty=y_T+y_z z_T .
+\end{equation}
+Einsetzen von $Z_F=Z_T+z_T t_F$ in die Schubzeile ergibt
+$0=D_\theta F+(D_T F)t_F$. Damit gilt
+\begin{align}
+ \boxed{t_F=-(D_TF)^{-1}D_\theta F}
+ &=-\left(\left.\frac{\dd F_N}{\dd T_4}\right|_\theta\right)^{-1}
+       \left.\frac{\dd F_N}{\dd\theta}\right|_{T_4},\\
+ \boxed{\left.\frac{\dd y}{\dd\theta}\right|_{F_N}
+ =D_\theta y+(D_Ty)t_F}
+ &=D_\theta y-\frac{D_Ty}{D_TF}D_\theta F .
+\end{align}
+Das Schur-Komplement $D_TF=F_T-F_zR_z^{-1}R_T$ ist skalar.
+$\det\mathcal A=\det(R_z)D_TF$ zeigt die lokale Bedingung.
+Die Rechnung löst lineare Systeme. Die Inversen dienen der Schreibweise.
+
+\subt{7 \quad Skalierung und Prüfung}
+Für $D_x=\mathrm{diag}(|z_0|,T_0)$ und positive Residuenmaßstäbe $D_r$ werden
+Rang und $\mathrm{cond}_2$ an $D_r^{-1}\mathcal A D_x$ geprüft.
+$D_r$ enthält die Beträge der rechten Bilanzseiten mit Untergrenze eins in
+nativen Einheiten, zuletzt $\req$. Der dimensionslose Schubhebel ist
+$T_0 D_TF/\req$. Diese Prüfung betrifft die zehn reduzierten Gleichungen.
+Ein Ausfall der inneren Faktorisierung lässt ihren Rang offen.
+Eine reguläre Zellmatrix am Kennfeldknick garantiert keine eindeutige Tangente.
+\newpage
+\topic{Energetische Antworten und Grenzen}
+\subt{8 \quad Anwendung auf die Ergebnisgrößen}
+Sei $\mathcal L y=D_\theta y+(D_Ty)t_F$. Bei festem Schub gilt
+$\mathcal L F_N=0$, $\mathcal L T_4=t_F$. Mit $C=1$ für kg/(N\,s) in SI
+oder $C=3600$ für lbm/(lbf\,h) aus lbm/s und lbf gilt
+\begin{align}
+ {\rm TSFC}&=C\,\mf/F_N,\qquad
+ \dd{\rm TSFC}=C\left(\frac{\dd\mf}{F_N}-\frac{\mf}{F_N^2}\dd F_N\right),\\
+ \mathcal L{\rm TSFC}&=\frac{C}{\req}\mathcal L\mf,\qquad
+ \mathcal L\mf=\dot m_a\mathcal L{\rm FAR}+{\rm FAR}\,\mathcal L\dot m_a .
+\end{align}
+Differenziert man die Enthalpiestrombilanz, erhält man für den HPC
+\begin{equation}
+ \mathcal L P_C=\sum_i \epsilon_i(h_{ti}\mathcal L\dot m_i+\dot m_i\mathcal L h_{ti}),
+ \qquad \epsilon_{\rm aus}=1,\quad\epsilon_{\rm ein}=-1 .
+\end{equation}
+Damit ist $\mathcal L P_{\rm HPT}=\mathcal L P_C$ bei fester Entnahme und
+verlustloser HP-Welle, bis auf gerundete Modellkonstanten.
+$\mathcal L N_c$ ist die HP-Zeile von $Z_F$.
+Für das Druckverhältnis gilt $\mathcal L\ln\pi_C=\mathcal L\ln p_{t30}-
+\mathcal L\ln p_{t25}$. Dieselbe Vorschrift gilt zeilenweise für $\eta_C,\dot m_{25}$
+sowie für alle Temperatur- und Druckausgaben bis zum LPT-Austritt.
+\begin{align}
+ y_E&=(T_4,\mf,{\rm TSFC},P_C,P_{\rm HPT},N_c,\pi_C,\eta_C,\dot m_{25})^\top,\\
+ S_E(W)&=\mathcal L y_E,\qquad \widehat S_E=\mathrm{diag}(y_{E,0})^{-1} S_E .
+\end{align}
+$\widehat S_E$ misst relative Antworten pro Faktoreinheit. Bei $f_j=1$ entspricht
+$-\widehat S_{E,ij}$ der linearen Prozentänderung für eine Absenkung um ein Prozent.
+Die Spaltengeometrie hängt von Zeilenwahl und Skalierung ab.
+
+\subt{9 \quad Endliche Änderungen}
+Mit $d_B=100(y_B/y_0-1)$ für Eingriff $B$ ist die Interaktion
+$I=d_{\eta+{\rm flow}}-d_\eta-d_{\rm flow}$ in Prozentpunkten.
+Der Fehler zur linearen Prognose ist $d_B-100\widehat S_E\Delta\theta_B$.
+An Knicken dient die linke Sekante separat als Vergleich.
+Eine Summe zweier Richtungsantworten muss dort keine gemeinsame Richtungsableitung sein.
+
+\small\textbf{Einheiten und Quellen.} Native Tabellen verwenden $^\circ$R, psia, lbm/s, hp,
+rpm und lbf. In SI gelten die Faktoren $5/9$, $6894{,}7573$, $0{,}45359237$,
+$745{,}6999$, $2\pi/60$ und $4{,}4482216$. GTM G01--G06, NASA Glenn, MIT
+§§11.4 und 11.6 sowie pyCycle 4.4.0 sind im Quellenregister mit Fundstellen dokumentiert.
+Die Ableitungsregeln sind Standardmathematik. Projektspezifisch sind der gepaarte
+Versuch, die Schließung und die numerische Prüfung.
+\end{document}

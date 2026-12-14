@@ -1,0 +1,4 @@
+run*_out/
+__pycache__/
+.ruff_cache/
+<stdin>*_out/
