@@ -1,0 +1,17 @@
+point,label,output,radius,primary,normal,tangent,ratio,below_threshold,cell_changes,open_cases,switches,tangent_states,normal_states,result,with_classification
+START,edge,MT,0.00025,False,0.24989861665643626,4.477037944323254e-06,1.7915417076831368e-05,True,0,1,3,active open,infeasible slack,supported,inconclusive
+START,edge,MF,0.00025,False,9.412261822690198,0.00015584868560836185,1.6558048271952705e-05,True,0,1,3,active open,infeasible slack,supported,inconclusive
+START,edge,MT,0.0005,True,0.49988630490260116,1.6379405628362696e-05,3.276626198342059e-05,True,0,2,4,open open,infeasible slack,supported,inconclusive
+START,edge,MF,0.0005,True,18.825312608416425,0.0006095969074522145,3.238176810831156e-05,True,0,2,4,open open,infeasible slack,supported,inconclusive
+START,edge,MT,0.001,False,1.0001237340988054,6.191267453282813e-05,6.190501477161382e-05,True,0,0,4,slack slack,infeasible slack,supported,supported
+START,edge,MF,0.001,False,37.653745971078024,0.0024711554069654085,6.562840809686005e-05,True,0,0,4,slack slack,infeasible slack,supported,supported
+START,edge,MT,0.002,False,2.021308058911523,0.00025781639705100027,0.0001275492846893584,True,1,0,4,slack slack,infeasible slack,inconclusive,inconclusive
+START,edge,MF,0.002,False,76.47989202045392,0.009819145383517025,0.0001283885884787988,True,1,0,4,slack slack,infeasible slack,inconclusive,inconclusive
+STEIG_MITTEL,edge,MT,0.00025,False,0.22346445137196091,4.542118353533118e-06,2.0325910119693598e-05,True,0,0,2,active active,infeasible slack,supported,supported
+STEIG_MITTEL,edge,MF,0.00025,False,3.835178886209178,7.743027708784211e-05,2.0189482520951413e-05,True,0,0,2,active active,infeasible slack,supported,supported
+STEIG_MITTEL,edge,MT,0.0005,True,0.4470075340441326,1.823311019203781e-05,4.078926819662434e-05,True,0,2,4,open open,infeasible slack,supported,inconclusive
+STEIG_MITTEL,edge,MF,0.0005,True,7.670528812366683,0.00030883399995218497,4.026241312779798e-05,True,0,2,4,open open,infeasible slack,supported,inconclusive
+STEIG_MITTEL,edge,MT,0.001,False,0.8943293689617349,7.313967317814886e-05,8.178158485733263e-05,True,0,0,4,slack slack,infeasible slack,supported,supported
+STEIG_MITTEL,edge,MF,0.001,False,15.341708802257926,0.0012390773845254444,8.076527852901772e-05,True,0,0,4,slack slack,infeasible slack,supported,supported
+STEIG_MITTEL,edge,MT,0.002,False,1.7899153279533189,0.00029456402924349985,0.00016456869475514214,True,0,0,4,slack slack,infeasible slack,supported,supported
+STEIG_MITTEL,edge,MF,0.002,False,30.68625921142484,0.005060455936472863,0.00016490950889800208,True,0,0,4,slack slack,infeasible slack,supported,supported

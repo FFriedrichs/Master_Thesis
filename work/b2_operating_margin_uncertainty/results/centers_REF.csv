@@ -1,0 +1,2 @@
+point,label,goal,MT,MF,status,q,repeat_MT,MT_e,MT_w,repeat_MF,MF_e,MF_w,repeat_q,q_e,q_w,lever_lbf_K,gap,approved,q_ok
+REF,knot,5899.999999774598,0.0,-5.708352546207607e-08,active,0.468869345388965,2.2737367544323206e-13,,,5.708352546207607e-08,,,5.551115123125783e-17,,,11.542740462036317,,False,False

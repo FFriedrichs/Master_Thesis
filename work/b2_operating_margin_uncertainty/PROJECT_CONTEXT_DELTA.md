@@ -1,0 +1,9 @@
+# Übergabe an die Forschungskoordination · Physics & Energy 6.2b
+
+Ausgangspunkt ist 6.2a auf b4a219f147a1e26272b04958292d937701a34fc9. Der [Prüfplan](PHASE62B_PROTOCOL.md) wurde vor der Rechnung in 823f743ce124f6659f071b584990019087fe6e4c eingefroren. Änderungen liegen ausschließlich in work/b2_operating_margin_uncertainty auf research/physics-uncertainty-6.2b. Die zentralen Dokumente bleiben unverändert.
+
+**Abgeschlossen.** Zwei Flugbedingungen mit je drei festen Schubforderungen, eine Teillastkontrolle und der separate REF-Knick wurden mit stationärem HBTF geprüft. Alle 1080 Szenarien sind gerechnet. Die [Verifikation](NUMERICAL_VERIFICATION.md) enthält Wiederholungen, Ableitungen, physikalische Prüfungen und den reproduzierten Tabellenaufbau. Es wurden ausschließlich synthetische Fehler in den beiden pyCycle-Faktoren verwendet. DS05 blieb unberührt.
+
+**Befund.** H1 und H2 werden in allen anwendbaren Prüfungen gestützt. H3 erfüllt die direkte Größenschwelle in beiden Reserven an beiden Flugpunkten. Vier tangentiale Klassifikationen am Hauptradius und eine weitere bei kleinerem Radius bleiben offen. Zwei falsche Freigaben und 154 falsche Ablehnungen entstehen schon durch die geschätzten Faktoren. Die lokale Näherung fügt bei den 1075 eindeutigen Vergleichen keinen Klassenfehler hinzu. Beim Verbrauch sind 617 gemeinsame Paare definiert.
+
+**Entscheidung offen.** Die [Gesamtauswertung](HYPOTHESIS_TEST_RESULTS.md) empfiehlt weitere kontrollierte Forschung zur getrennten Identifikation beider Faktoren bei schwacher tangentialer Beobachtbarkeit der Reserven. Die Forschungskoordination entscheidet über Phase 6.3. Ein alleiniger linearer Betriebsentscheid am aktiven Rand bleibt gesperrt. Eine Zuordnung zu DS05 erfordert eine validierte Transformation und eine eigene Fehleranalyse. Es gibt keine Änderung an AI, Training, Testauswertung oder Optimierung.
