@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{14314A}
+\definecolor{green}{HTML}{006F68}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{green}\sffamily PHYSICS \& ENERGY \quad / \quad PHASE 6.2b}
+\fancyhead[R]{\small\color{navy}\sffamily HPC \quad 15.12.2026}
+\fancyfoot[L]{\small\sffamily Masterarbeit B2 \quad · \quad HBTF / CEA}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
+\newcommand{\topic}[1]{{\LARGE\sffamily\bfseries\color{navy}#1\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par{\large\sffamily\color{green}\bfseries #1}\par}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\fa}{\mathrm{FAR}}
+\newcommand{\mf}{\dot m_f}
+\newcommand{\req}{F_{\rm req}}
+\newcommand{\tr}{T_{\rm req}}
+\newcommand{\tl}{T_{\rm lim}}
+\newcommand{\ft}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\begin{document}
+\topic{Vom Diagnosefehler zur Betriebsreserve}
+\textbf{Frage.} Wie verändert eine fehlerhafte Zuordnung von HPC-Wirkungsgrad und
+Durchsatz den geschätzten Brennstoffbedarf und die Entscheidung über die
+Erreichbarkeit des Sollschubs? Die Rechnung setzt feste Flugbedingungen $W$ voraus.
+Der Vektor $\theta=(f_\eta,f_{\rm flow})\T$ skaliert die beiden HPC-Kartenwerte.
+Der tatsächliche Komponentenwirkungsgrad und der Durchsatz hängen zusätzlich von
+der Lage auf der Karte ab.
+
+\subt{1 \quad Gleichgewicht und Last}
+Seien $u$ die vorgegebene Brennkammeraustrittstemperatur und $z$ die inneren
+Zustände des HBTF einschließlich FAR und Drehzahlen. Auf einem regulären Ast
+folgt aus $R(z,\theta,u,W)=0$ für eine Ausgabe $y$ und $v\in\{\theta,u\}$
+\begin{equation}
+ z_v=-R_z^{-1}R_v,\qquad D_v y=y_v-y_zR_z^{-1}R_v .
+\end{equation}
+Die Totale enthalten das vollständige Matching der Komponenten.
+$\ft(\theta,u)$ bezeichnet den abgeglichenen Nettoschub, $q(\theta,u)$ den
+Brennstoffstrom. Die Abhängigkeit von $W$ wird im Folgenden unterdrückt.
+Für eine feste Schubanforderung $\req$ löst $\tr$ die Gleichung
+$\ft(\theta,\tr)=\req$. Bei positivem Schubanstieg und erreichbarer
+Temperaturschranke $\tl$ auf dem geprüften Ast gilt
+\begin{align}
+ M_T&=\tl-\tr, &
+ M_F&=\ft(\theta,\tl)-\req,\\
+ J_T&=\left.\frac{D_\theta \ft}{D_u\ft}\right|_{\tr},&
+ J_F&=\left.D_\theta\ft\right|_{\tl},\\
+ J_q&=\left.D_\theta q\right|_{\tr}
+       -\left.D_u q\right|_{\tr}J_T. &&
+\end{align}
+Hier ist $J_T=-\dd\tr/\dd\theta$ aus der Ableitung der Schubgleichung.
+$J_q$ gilt operativ nur im zulässigen Inneren oder in einer zulässigen
+Richtung am Rand. Die 2862-Grad-Vorgabe dient allein der Konstruktion des
+unbeschränkten Bedarfs.
+
+\subt{2 \quad Einheiten und Bezug}
+Für START und STEIG\_MITTEL wird $\req=\ft(\theta_0,u_0)$ einmalig mit
+$\theta_0=(0{,}99,0{,}99)\T$ und $u_0\in\{2852,2857,2862\}\,{}^\circ\mathrm{R}$
+bestimmt. $\tl=2857\,{}^\circ\mathrm{R}$ ist eine Szenariovorgabe.
+Temperaturdifferenzen in $^\circ\mathrm R$ werden mit $5/9$ in K umgerechnet,
+Schub wird in lbf, Verbrauch in kg/s berichtet.
+
+\small\textbf{Herkunft.} Phase 6.1, Gl. (11)--(14), und Phase 6.2a,
+Gl. (3)--(11) und (15). Die Identität für den Verbrauch folgt aus der
+Kettenregel bei konstantem Sollschub.
+\newpage
+\topic{Richtung und Größe eines Fehlers}
+\subt{3 \quad Drei verschiedene Fehler}
+Auf der gemeinsamen zulässigen Menge sei
+$g=(q,M_T,M_F)\T$ mit der Zeilenmatrix $J_g=(J_q\T,J_T\T,J_F\T)\T$.
+Bei fehlender Zulässigkeit wird nur die Margenabbildung betrachtet. Für eine
+geschätzte Gesundheit $\hat\theta$ definieren wir
+\begin{align}
+ e_\theta&=\eps=\hat\theta-\theta,\\
+ \Delta g_{\rm nl}&=g(\theta+\eps)-g(\theta),\qquad
+ \Delta g_{\rm lin}=J_g\eps,\\
+ e_{\rm lin}&=\Delta g_{\rm nl}-\Delta g_{\rm lin}.
+\end{align}
+Die Modellschätzung kann bereits bei $e_{\rm lin}=0$ zu einer falschen
+Entscheidung führen, wenn $e_\theta$ die wahre Reserve über die Grenze schiebt.
+
+\subt{4 \quad H1 und das Restglied}
+Für $\eps=rv$ mit $\|v\|_2=1$ ergibt eine zweimal stetig differenzierbare
+Komponente $g_k$ innerhalb einer Zelle
+\begin{equation}
+ e_{{\rm lin},k}(rv)=\tfrac12 r^2 v\T H_k(\theta)v+o(r^2).
+\end{equation}
+Ist der quadratische Term ungleich null, konvergiert der Quotient der
+absoluten Restglieder bei $r$ und $r/2$ gegen vier. Ein verschwindender
+Leitterm, ein Wechsel der Interpolationszelle oder numerische Fehler können
+diesen Test unentscheidbar machen. Beide Restglieder müssen über dem
+Zehnfachen des Wiederholungsfehlers liegen.
+
+\subt{5 \quad H3 und die Grenzrichtung}
+Am glatten Rand gilt $\tr=\tl$. Aus (3) folgen
+\begin{align}
+ J_F&=\left.D_u\ft\right|_{\tl}J_T,\qquad
+ \operatorname{rang}\begin{bmatrix}J_T\\J_F\end{bmatrix}\leq1,\\
+ n&=J_T\T/\|J_T\|_2,\qquad t=(-n_2,n_1)\T,\qquad J_Tt=J_Ft=0.
+\end{align}
+Dabei ist $J_T\ne0$ erforderlich. Für $k\in\{T,F\}$ ist der direkte
+Vergleich bei gleicher Fehlernorm
+\begin{equation}
+ Q_k(r)=\frac{\max_{s=\pm1}|\Delta M_k(srt)|}
+ {\max_{s=\pm1}|\Delta M_k(srn)|}.
+\end{equation}
+Bei nichtverschwindendem Normalanstieg ist $Q_k(r)=O(r)$ im glatten
+Fall. Die zwei Reserven können einen tangentialen Faktorfehler in erster
+Ordnung nicht erkennen. Das sagt nichts über die Güte zusätzlicher Sensoren aus.
+\newpage
+\topic{Korrelation, Bias und Selektion}
+\subt{6 \quad H2 mit genau vier Stützstellen}
+Die Vorzeichen $u,v\in\{-1,1\}$ treten in allen vier Kombinationen mit
+Gewicht $1/4$ auf. Hier bezeichnet $u$ ein Vorzeichen. Mit vorgegebenem Bias
+$b$, Skala $s$ und Korrelation $\rho$ gilt
+\begin{equation}
+ \eps=b+s\begin{bmatrix}1&0\\ \rho&\sqrt{1-\rho^2}\end{bmatrix}
+ \begin{bmatrix}u\\v\end{bmatrix},\qquad
+ \Sigma_\eps=s^2\begin{bmatrix}1&\rho\\\rho&1\end{bmatrix}.
+\end{equation}
+Wegen $\mathrm E[u]=\mathrm E[v]=\mathrm E[uv]=0$ und $u^2=v^2=1$
+ist der Mittelwert exakt $b$. Die Kovarianz folgt durch Matrixmultiplikation.
+Für die lineare Prognose gilt exakt
+\begin{equation}
+ \mathrm E[\Delta g_{\rm lin}]=J_g b,\qquad
+ \cov(\Delta g_{\rm lin})=J_g\Sigma_\eps J_g\T .
+\end{equation}
+Für eine Zeile $j=(j_1,j_2)$ beträgt die Differenz der linearen Varianzen
+bei $+\rho$ und $-\rho$, $\rho>0$,
+\begin{equation}
+ \var_{+\rho}(j\eps)-\var_{-\rho}(j\eps)=4s^2\rho j_1j_2.
+\end{equation}
+Bei gleichgerichteten positiven Steigungen ist auch die Differenz der
+Standardabweichungen positiv. Die nichtlineare Abbildung kann schon bei
+$b=0$ einen Mittelwert ungleich null erzeugen. Aus (8) folgt lokal für
+den führenden Zusatz zum Mittelwert
+$\tfrac12\operatorname{tr}\{H_k(\Sigma_\eps+bb\T)\}$.
+
+\subt{7 \quad Gemeinsame zulässige Fälle}
+Sei $S$ die Indexmenge, auf der wahrer und geschätzter Zustand zulässig sind.
+Für die auf $S$ beschränkten Momente gilt bei Masse $p_S>0$
+\begin{align}
+ p_S&=\sum_{i\in S}p_i,\qquad w_i=p_i/p_S,\qquad
+ \bar x_S=\sum_{i\in S}w_ix_i,\\
+ C_S(x)&=\sum_{i\in S}w_i(x_i-\bar x_S)(x_i-\bar x_S)\T.
+\end{align}
+Für $x_i=\Delta g_{{\rm nl},i}$ sind dies die direkten bedingten Momente.
+Der korrekte lineare Vergleich verwendet $J_g\bar\eps_S$ und
+$J_g C_S(\eps)J_g\T$. Bei $p_S=0$ ist der Vergleich undefiniert.
+Bei einem einzigen Paar ist die bedingte Streuung null. Daraus folgt
+keine Sicherheit über den gesamten Träger.
+
+\small\textbf{Herkunft.} Phase 6.2a, Gl. (12)--(18). Vierpunktregel,
+Richtungsvergleich und Entscheidungskriterien folgen dem freigegebenen
+Versuchsplan. Keine empirische Posteriorverteilung.
+\newpage
+\topic{Was entscheidet die Näherung?}
+\subt{8 \quad Zulässigkeit und Status}
+Sei $s_\delta(x)$ gleich null für $|x|\leq\delta$, sonst gleich
+$\operatorname{sgn}(x)$. Wir vergleichen
+\begin{equation}
+ s_T=s_{10^{-5}/1{,}8}(M_T\,[\mathrm K]),\qquad
+ s_F=s_{10^{-7}\req}(M_F\,[\mathrm{lbf}]).
+\end{equation}
+Gleiche Vorzeichen geben bei $+1$ positive Reserve, bei $0$ eine aktive
+Grenze und bei $-1$ ein Defizit an. Die aktive Grenze zählt als zulässig.
+Unterschiedliche Klassen oder eine gescheiterte Astprüfung bleiben offen.
+Beide Nullbänder werden unabhängig angewendet. Auch zwei kleine positive
+Reserven können daher zu einer offenen Klassifikation führen.
+
+Die signierte Reserve unterscheidet sich vom tatsächlich begrenzten Schub
+$F_{\rm geliefert}=\min(\req,F_{\max})$. Dessen Richtungsableitung am
+glatten aktiven Grenzpunkt ist $\min(0,J_Fv)$. Die Vorzeichenprüfung
+verwendet den ungekürzten Wert von $M_F$.
+
+\subt{9 \quad Zwei Vergleiche und ihre Kosten}
+Mit $C$ als Klassifikationsregel lauten die drei Entscheidungen
+\begin{equation}
+ A=C(g_0),\qquad B=C(g_0+\Delta g_{\rm nl}),\qquad
+ C_{\rm lin}=C(g_0+J_g\eps).
+\end{equation}
+$A\to B$ prüft den Diagnosefehler, $B\to C_{\rm lin}$ die zusätzliche
+Abweichung durch Linearisierung. $A\to C_{\rm lin}$ beschreibt ergänzend
+die gesamte Entscheidung. Die beiden ersten Fehlerraten sind nicht additiv.
+
+Bei wahrer Unzulässigkeit und geschätzter Zulässigkeit zählt der Fall als
+falsche Freigabe (FA), bei der Gegenrichtung als falsche Ablehnung (FR).
+Offene Fälle bleiben im Nenner $N$. Je Vergleich gilt
+\begin{equation}
+ L_w=wN_{\rm FA}+N_{\rm FR},\qquad \bar L_w=L_w/N,
+ \qquad w\in\{1,5,10\}.
+\end{equation}
+Der Wert von fünf ist eine hypothetische Präferenz. Offene Fälle werden
+separat ausgewiesen und verhindern eine uneingeschränkte Freigabe. Ein
+kleines $\bar L_w$ allein ist somit kein Zuverlässigkeitsnachweis.
+
+\subt{10 \quad Geltungsbereich}
+Die Auswertung betrifft ein stationäres Modell mit festgelegten Flugbedingungen.
+Eine Kalibrierung der Faktoren auf Messdaten, eine reale Materialgrenze oder
+ein Ausfallrisiko folgt aus den vier Stützstellen nicht. Quellen, Modellrevision
+und Gleichungsbezüge sind in SOURCE\_REGISTER\_DELTA.md dokumentiert.
+\end{document}
