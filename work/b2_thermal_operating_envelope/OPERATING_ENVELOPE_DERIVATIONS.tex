@@ -1,0 +1,206 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{14314A}
+\definecolor{green}{HTML}{006F68}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{green}\sffamily PHYSICS \& ENERGY \quad / \quad PHASE 6.2a}
+\fancyhead[R]{\small\color{navy}\sffamily HPC \quad 15.12.2026}
+\fancyfoot[L]{\small\sffamily Masterarbeit B2 \quad · \quad HBTF / CEA}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
+\newcommand{\topic}[1]{{\LARGE\sffamily\bfseries\color{navy}#1\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par{\large\sffamily\color{green}\bfseries #1}\par}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\fa}{\mathrm{FAR}}
+\newcommand{\mf}{\dot m_f}
+\newcommand{\req}{F_{\rm req}}
+\newcommand{\tr}{T_{\rm req}}
+\newcommand{\tl}{T_{\rm lim}}
+\newcommand{\ft}{\mathcal F}
+\begin{document}
+\topic{Wie viel Schub bleibt bei begrenzter T4?}
+Für $\theta=(f_\eta,f_{\rm flow})^\top$ und $W=(H,M,\Delta T_{\rm ISA})$ seien
+Verdichterkarte, Designkalibrierung, Geometrie, Entnahmen und übrige Skalierungen
+wie in Phase 6.1 gegeben. Die HPC-Skalierungen sind $s_{\eta0} f_\eta$ und
+$s_{W0} f_{\rm flow}$. Die tatsächlichen Werte von Wirkungsgrad und Durchsatz
+ändern sich zusätzlich durch die Bewegung auf der Karte. $\req$ ist der bei
+gesunden Faktoren $(1,1)$ und historischer T4-Vorgabe berechnete Nettoschub des
+jeweiligen Sollpunkts. Bei Differentiation ist $\req$ konstant.
+
+\subt{1 \quad Eine freie Lastkoordinate}
+Nach innerem Abgleich der CEA- und Komponentengleichungen bleiben neun Koordinaten
+$z=(a,x)$ mit $a=\fa=\mf/\dot m_{\rm Luft,Brennkammer}$ und
+\[
+ x=(\dot m_0,\mathrm{BPR},N_L,N_c,n_{\rm HPT},r_{\rm HPT},n_{\rm LPT},r_{\rm LPT})^\top .
+\]
+$n,r$ bezeichnen hier NpMap und PRmap der Turbinen. Die acht Residuen $G$ prüfen
+zwei Düsenhalsflächen, zwei Wellen und vier Turbinenkennfeldbedingungen.
+$T(z,\theta,W)$ ist die Totaltemperatur am Brennkammeraustritt, $F$ die Summe
+der beiden Bruttoschübe abzüglich Einlaufwiderstand. Bei regulärem $G_x$ gilt
+\begin{align}
+ G(a,x,\theta,W)&=0,\qquad x_a=-G_x^{-1}G_a,\\
+ \dot T_a&=T_a-T_xG_x^{-1}G_a,\qquad
+ \dot F_a=F_a-F_xG_x^{-1}G_a .
+\end{align}
+Der Punkt über $T,F$ kennzeichnet hier die entlang der Lastkurve ausgewertete
+Ableitung nach $a$, keine Zeitableitung. Rang acht von $G_z$ liefert lokal
+eine Kurve. Erst die Regularität des Blocks $G_x$ macht FAR zur eindeutigen
+lokalen Koordinate. Die Gleichungen $\dot T_a>0$ und $\dot F_a>0$ sind
+zusätzliche Prüfbedingungen für das betrachtete Intervall.
+
+\subt{2 \quad Zwei Arten von Randbedingungen}
+Bei festem Schub wird $G=0$ um $F-\req=0$ ergänzt. Bei vorgegebener
+T4 $u$ lautet das entsprechende System
+\begin{equation}
+ R(z,\theta,u,W)=\begin{bmatrix}T(z,\theta,W)-u\\G(z,\theta,W)\end{bmatrix}=0 .
+\end{equation}
+Beide Probleme haben bei vollem Rang neun Unbekannte und neun Gleichungen.
+Das Schur-Komplement nach Elimination von $x$ ist jeweils $\dot F_a$ oder
+$\dot T_a$. Eine reine Schranke $T\leq\tl$ lässt im Inneren dagegen die
+Last frei. Am aktiven Rand ist $u=\tl$ vorgegeben. Die Wahl
+$\tl=2857\,{}^\circ\mathrm R=1587{,}22\,\mathrm K$ ist ein Modellszenario.
+\newpage
+\topic{Vom Gleichgewicht zur Schubgrenze}
+\subt{3 \quad Totale Ableitungen bei vorgegebener Temperatur}
+Bei regulärem $R_z$ folgt für $v\in\{\theta,u\}$ und beliebige Ausgabe $y$
+\begin{equation}
+ z_v=-R_z^{-1}R_v,\qquad D_v y=y_v-y_zR_z^{-1}R_v .
+\end{equation}
+Die Berechnung verwendet lineare Gleichungssysteme. $\ft(\theta,u,W)=F(z(\theta,u,W),\theta,W)$
+und $q(\theta,u,W)=\mf$ bezeichnen die nachgeregelten Ausgaben.
+Solange $\dot T_a$ und $\dot F_a$ positiv sind, gelten
+\begin{equation}
+ D_u F=\frac{\dot F_a}{\dot T_a}>0,\quad
+ D_u a=\frac{1}{\dot T_a}>0,\quad
+ \dot F_a=\frac{D_u F}{D_u a}.
+\end{equation}
+Damit kann man die FAR-Kurve über die im Modell vorhandene T4-Vorgabe
+abtasten. Die Differenzenquotienten zwischen getrennt gelösten Zuständen
+und die lokalen Ableitungen ergänzen einander.
+
+\subt{4 \quad Eingeschränkte Lastwahl}
+Betrachtet wird nur der untersuchte zusammenhängende zulässige Zweig $I$.
+Auf diesem Zweig lautet das Problem
+\begin{equation}
+ F_{\max,I}=\max_{a\in I}\{F(a,x(a),\theta,W)\mid
+ T(a,x(a),\theta,W)\leq\tl,\quad b(a,x(a),\theta,W)\leq0\}.
+\end{equation}
+$b$ fasst die geprüften Modellgrenzen zusammen. Bei strenger Monotonie,
+erreichbarer Temperaturschranke und keiner früher bindenden Nebenbedingung
+liegt der größte Schub am oberen Ende des zulässigen Lastintervalls,
+\begin{equation}
+ F_{\max,I}=\ft(\theta,\tl,W),\qquad
+ \frac{\partial F_{\max,I}}{\partial\tl}=D_u F\big|_{\tl}.
+\end{equation}
+Die zweite Gleichung beschreibt die lokale Änderung der verfügbaren
+Schubkraft pro Temperaturänderung.
+Bei einem Wechsel der aktiven Grenze ist sie neu zu prüfen.
+Eine diskrete Abtastung mit positiven lokalen Ableitungen belegt keine globale
+Monotonie außerhalb der untersuchten Punkte.
+
+\subt{5 \quad Sollschub und Spielräume}
+Für den freien Temperaturbedarf $\tr$ und die beiden vorzeichenbehafteten
+Reserven gilt
+\begin{align}
+ \ft(\theta,\tr,W)&=\req,\\
+ M_T&=\tl-\tr,\qquad M_F=\ft(\theta,\tl,W)-\req.
+\end{align}
+Auch oberhalb der Schranke darf eine unbeschränkte Referenzlösung zur Berechnung
+von $M_T$ dienen. Ein Verbrauch für den vorgegebenen Schub wird dort nicht
+als zulässiges Ergebnis ausgewiesen.
+\newpage
+\topic{Lokale Grenzgeometrie}
+\subt{6 \quad Unterschiedliche Ableitungspunkte}
+Aus (8) folgt für $D_u F\ne0$
+\begin{align}
+ \left.\frac{\dd\tr}{\dd\theta}\right|_{\req,W}
+ &=-\frac{D_\theta F|_{\tr}}{D_u F|_{\tr}},\\
+ \boxed{J_T=\partial_\theta M_T=\frac{D_\theta F|_{\tr}}{D_u F|_{\tr}}},\qquad
+ &\boxed{J_F=\partial_\theta M_F=D_\theta F|_{\tl}} .
+\end{align}
+Der erste Ausdruck setzt das innere Gleichgewicht am Sollschub voraus,
+der zweite das bei festem Temperaturlimit. Insbesondere wäre die Ableitung
+des stets auf $\req$ geregelten Schubs null. Sie liefert keine Schubreserve.
+
+\subt{7 \quad Eine gemeinsame Nullgrenze}
+Liegt die gesamte Verbindung zwischen $\tr$ und $\tl$ auf demselben stetigen,
+stückweise glatten, monotonen Ast, dann gilt
+\begin{equation}
+ M_F=\ft(\theta,\tl,W)-\ft(\theta,\tr,W)=
+ \int_{\tr}^{\tl} D_u F(\theta,u,W)\,\dd u .
+\end{equation}
+Bei positiver Steigung stimmen die Vorzeichen überein, einschließlich null.
+Am glatten Rand $\tr=\tl$ folgt direkt aus (11)
+\begin{equation}
+ \boxed{J_F=(D_u F|_{\tl})J_T},\qquad
+ \mathrm{rang}\begin{bmatrix}J_T\\J_F\end{bmatrix}\leq1 .
+\end{equation}
+Die beiden Reserven zeigen dort in dieselbe Richtung im Faktorraum.
+Bei $J_{T,2}\ne0$ besitzt die Nullkurve die lokale Steigung
+\begin{equation}
+ \left.\frac{\dd f_{\rm flow}}{\dd f_\eta}\right|_{M_T=0}
+ =-J_{T,1}/J_{T,2}.
+\end{equation}
+Ein zu $J_T$ orthogonaler Schätzfehler kann die beiden Faktoren verwechseln und
+dennoch beide Reserven in erster Ordnung unverändert lassen. Umgekehrt kann eine
+kleine Verschiebung entlang der Normalen die Zulässigkeit ändern.
+
+\subt{8 \quad Wechsel der aktiven Bedingung}
+Bei einer auf den verfügbaren Schub begrenzten Anforderung wäre
+$F_{\rm geliefert}=\min(\req,F_{\max,I})$. Dessen Ableitung ist im
+erfüllbaren Inneren null und im Defizit $J_F$. Am glatten Übergang gilt für
+Richtung $v$ die einseitige Richtungsableitung $\min(0,J_Fv)$.
+Die vorzeichenbehaftete Reserve selbst wird nicht abgeschnitten.
+Bei einem Kennfeldknick sind die jeweiligen einseitigen Steigungen zu prüfen.
+\newpage
+\topic{Empfindlichkeit gegenüber Diagnosefehlern}
+\subt{9 \quad Verbrauch und Unsicherheit}
+Bei erfüllbarem Sollschub ist der Brennstoffbedarf $q(\theta,\tr,W)$.
+Mit den Ableitungen aus (4) und (10) erhält man
+\begin{equation}
+ J_q=D_\theta q|_{\tr}-(D_u q|_{\tr})J_T,\qquad
+ J_{\rm TSFC}=J_q/\req
+\end{equation}
+in SI-Einheiten. Wenn $M_T<0$, sind beide Größen bei diesem Sollschub
+für die eingeschränkte Fragestellung undefiniert. Am Rand bleiben nur
+zulässige Richtungen für eine betriebliche Interpretation.
+
+Für einen kleinen Schätzfehler $\epsilon=\hat\theta-\theta$ mit Mittelwert
+$b$ und Kovarianz $\Sigma$ gilt im glatten zulässigen Inneren
+\begin{align}
+ g&=(q,M_T,M_F)^\top,\qquad J_g=(J_q^\top,J_T^\top,J_F^\top)^\top,\\
+ \Delta g&\approx J_g\epsilon,\quad
+ \mathrm E[\Delta g]\approx J_g b,\quad
+ \mathrm{Cov}(\Delta g)\approx J_g\Sigma J_g^\top .
+\end{align}
+Für eine der Zeilen $j=(j_1,j_2)$ folgt
+\begin{equation}
+ \sigma_g^2\approx j_1^2\sigma_\eta^2+j_2^2\sigma_{\rm flow}^2
+       +2j_1j_2\rho\sigma_\eta\sigma_{\rm flow}.
+\end{equation}
+Bei gleichgerichteten Steigungen verstärkt positive Korrelation die Varianz.
+Eine Näherung für den Erwartungswert erfasst keine Krümmung und keine
+Selektion nach Zulässigkeit. Die Formeln definieren die spätere Prüfung.
+Hier wurden keine Fehlerverteilungen eingesetzt.
+
+\subt{10 \quad Endliche Wirkungen und Maßeinheiten}
+Für $y_{ij}=y(1-i/100,1-j/100)$ mit $i,j\in\{0,1,2\}$ gilt
+\begin{equation}
+ I_{ij}=y_{ij}-y_{i0}-y_{0j}+y_{00},\qquad
+ S^-_k(h)=\frac{y(\theta)-y(\theta-he_k)}{h}.
+\end{equation}
+$S^-_k$ ist eine Steigung bezüglich des steigenden Faktors. Der Verlust hat
+umgekehrtes Vorzeichen. $I_{ij}$ erfordert vier gültige Ecken. Reserven sind
+in K und lbf angegeben, $1\,{}^\circ{\rm R}$ als Differenz entspricht
+$5/9$ K, $1$ lbf entspricht $4{,}448221615$ N. Der Verbrauch steht in kg/s,
+TSFC in mg/(N\,s), Drehzahlen in rpm und Leistungen in hp.
+
+\small\textbf{Quellen.} Hendricks und Gray (2019), Gl. (11)--(14), HBTF
+4.4.0, GTM G01--G06 und Phase 6.1. Die genaue Zuordnung steht im
+Quellenregister. Implizite Differentiation und Fehlerfortpflanzung sind
+Standardverfahren. Ihre Anwendung hier ist auf den gewählten Modellzweig begrenzt.
+\end{document}
