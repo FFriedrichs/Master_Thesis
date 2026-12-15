@@ -1,0 +1,5 @@
+baseline*_out/
+envelope*_out/
+midpoints*_out/
+__pycache__/
+.ruff_cache/
