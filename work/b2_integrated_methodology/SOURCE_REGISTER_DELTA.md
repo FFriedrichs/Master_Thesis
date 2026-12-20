@@ -1,0 +1,29 @@
+# Quellenregister · Kalibrierung, Diagnose und Folgen
+
+Dieses Register unterscheidet den gezielten Literaturvergleich von einer systematischen Neuheitsprüfung. Für die neu verglichenen Arbeiten wurden bibliografische Angaben und, wo genannt, Kurzfassungen ausgewertet. Für die früher dokumentierten Modell- und Literaturbelege verweisen die Links auf die archivierten Fundstellen. Keine externe Publikation validiert die angenommenen Sensor- oder Kalibrier-SD.
+
+## Theorie und verwandte Arbeiten
+
+| Literatur | Grundlage der Einordnung | Bezug und Grenze |
+|---|---|---|
+| Urban (1973), [Gas Path Analysis Applied to Turbine Engine Condition Monitoring](https://doi.org/10.2514/3.60240) | Titel und Einordnung in [5.1](../b2_mathematical_framework/MATHEMATICAL_FRAMEWORK.md) | Diagnose über die Beziehung zwischen Gaspfadmessungen und Komponentenänderungen ist etabliert. |
+| Simon und Rinehart (2016), [Sensor Selection for Aircraft Engine Performance Estimation and Gas Path Fault Diagnostics](https://doi.org/10.1115/1.4032339) | Bibliografie und 5.1 | Sensorwahl für Triebwerksleistung und Fehlersuche gehört zum Stand der Technik. Eine Auswahloptimierung wurde hier nicht vorgenommen. |
+| Frisch und Waugh (1933), [Partial Time Regressions as Compared with Individual Trends](https://doi.org/10.2307/1907330) | Historischer Bezug in 5.1 | Herausprojizieren gemeinsamer Störspalten. Die konkrete gewichtete Erweiterung mit externer Ablesung ist in Gl. (6)–(9) hergeleitet. |
+| JCGM 100:2008, [Guide to the Expression of Uncertainty in Measurement](https://www.bipm.org/en/committees/jc/jcgm/publications), §§5.1–5.2 | Bezug für lineare Unsicherheitsfortpflanzung und korrelierte Eingänge | Die zugehörigen Kovarianzen müssten für eine Messanwendung belegt werden. Eine synthetische Gewichtung liefert diesen Beleg nicht. |
+| Attia, Alexanderian und Saibaba (2018), [Goal-oriented optimal design of experiments for large-scale Bayesian linear inverse problems](https://doi.org/10.1088/1361-6420/aad210) | [Crossref-Kurzfassung](https://api.crossref.org/works/10.1088/1361-6420/aad210) | Der Unterschied zwischen Unsicherheit des Parameters und Unsicherheit einer abgeleiteten Zielgröße ist bereits Gegenstand zielorientierter Versuchsplanung. Hier gibt es keine Bayes-Priorverteilung oder Optimierung des Versuchsplans. |
+| Caruana (1997), [Multitask Learning](https://doi.org/10.1023/A:1007379606734) | Bibliografischer Methodenbezug | Gemeinsames Lernen mehrerer Aufgaben ist ein etablierter Ansatz. Die vorliegende Kette enthält keinen gemeinsam trainierten Prognosekopf. |
+| Li, Li, Yue, Zio und Wu (2022), [A Deep Branched Network for Failure Mode Diagnostics and Remaining Useful Life Prediction](https://doi.org/10.1109/TIM.2022.3195280), IEEE Transactions on Instrumentation and Measurement 71, 1–11 | [Metadaten](https://api.crossref.org/works/10.1109/TIM.2022.3195280) und Register 6.2a | Motiviert die Verbindung von Fehlermodusdiagnose und nachgeschalteter Prognose. Kein Beleg für die zwei kontinuierlichen HPC-Faktoren, den Kalibrieroperator oder die T4-Grenzgleichungen. |
+| Elmachtoub und Grigas (2022), [Smart “Predict, then Optimize”](https://doi.org/10.1287/mnsc.2020.3922) | [Crossref-Kurzfassung](https://api.crossref.org/works/10.1287/mnsc.2020.3922) | Entscheidungsbezogenes Lernen berücksichtigt die Verwendung von Vorhersagen in der Optimierung. Hier werden Betriebsklassen ausschließlich nachträglich bewertet. |
+
+## Simulatoren und physikalische Grenzen
+
+- Arias Chao et al. (2021), [N-CMAPSS](https://doi.org/10.3390/data6010005), §§2–3 und Tabellen 4–8. Messkanäle, Betriebsgrößen und Modifier. Siehe auch [5.6a-Quellenregister](https://github.com/FFriedrichs/Master_Thesis/blob/550aac4af0c10bc209ef4021f162beb6aa31591b/work/b2_ai_diagnostic_reliability/SOURCE_REGISTER_DELTA.md).
+- Hendricks und Gray (2019), [pyCycle](https://doi.org/10.3390/aerospace6080087), §2 und Gl. (11)–(14). [HBTF-Quellstand](https://github.com/OpenMDAO/pyCycle/blob/867f1d6acb340d5a9840ce5a53345aa8893ce133/example_cycles/high_bypass_turbofan.py#L149-L228). Systemabgleich und Laststeuerung. Zu Verdichterarbeit, korrigierten Größen und den Belegstellen aus RWTH GTM siehe [Register 6.1](../b2_constant_thrust_physics/SOURCE_REGISTER_DELTA.md).
+- Mathioudakis et al. (2024), [Signatures of Compressor and Turbine Faults in Gas Turbine Performance Diagnostics](https://doi.org/10.3390/en17143409), eingeordnet in 6.1. Komponentenfehler und Änderung von Leistungsparametern sind bekannte Diagnosegegenstände.
+- Sun et al. (2021), [Compressor Degradation Management Strategies](https://doi.org/10.3390/en14185711), Abb. 21–22, §§5.2 und 6–7. Gurrola Arrieta et al. (2024), [An Engine Deterioration Model](https://doi.org/10.3390/aerospace11060426), §§2–4 und 6. [Fundstellen 6.2a](../b2_thermal_operating_envelope/SOURCE_REGISTER_DELTA.md). Berücksichtigt werden Schuberholung und Verbrauchsfolgen in anderen Triebwerksmodellen. Ein Herstellerlimit oder ein Missionsverbrauch folgt daraus für das HBTF nicht.
+
+## Gleichungen und historische Daten
+
+[Zentralkatalog](../../MATHEMATICAL_FORMULA_CATALOG.md) · [5.5a](../b2_calibration_aware_diagnosis/CALIBRATION_DERIVATIONS.tex) · [5.6a T1–T3](https://github.com/FFriedrichs/Master_Thesis/blob/550aac4af0c10bc209ef4021f162beb6aa31591b/work/b2_ai_diagnostic_reliability/FORMULA_CATALOG_DELTA.md) · [6.1](../b2_constant_thrust_physics/FORMULA_CATALOG_DELTA.md) · [6.2a](../b2_thermal_operating_envelope/FORMULA_CATALOG_DELTA.md) · [6.2b](../b2_operating_margin_uncertainty/FORMULA_CATALOG_DELTA.md) · [Quellen 6.2b](../b2_operating_margin_uncertainty/SOURCE_REGISTER_DELTA.md).
+
+Die [Bestandsaufnahme](MODEL_INTERFACE_AUDIT.md) verknüpft die Ergebnisse mit den Originaldateien. [I01–I09](FORMULA_CATALOG_DELTA.md) ordnet die Gleichungen des Piloten nach Herkunft.
