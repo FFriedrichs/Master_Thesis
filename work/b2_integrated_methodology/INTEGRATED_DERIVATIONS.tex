@@ -1,0 +1,209 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{14314A}
+\definecolor{green}{HTML}{006F68}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{green}\sffamily INTEGRIERTE METHODIK \quad / \quad PHASE 6.3a}
+\fancyhead[R]{\small\color{navy}\sffamily HPC \quad Modellstudie}
+\fancyfoot[L]{\small\sffamily Masterarbeit B2 \quad · \quad HBTF / CEA}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
+\newcommand{\topic}[1]{{\LARGE\sffamily\bfseries\color{navy}#1\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par{\large\sffamily\color{green}\bfseries #1}\par}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\ph}{\varphi}
+\newcommand{\tht}{\theta}
+\newcommand{\bvec}{\boldsymbol}
+\begin{document}
+\topic{Vom Messsignal zu zwei HPC-Faktoren}
+\textbf{Ziel.} Die Faktoren getrennt schätzen, die Folgen anschließend prüfen.
+Kennzeichnung der Beziehungen auf allen Seiten\par
+\textcolor{green}{\textbf{T}} etablierte Theorie \quad
+\textcolor{green}{\textbf{P}} Vorarbeit B2 \quad
+\textcolor{green}{\textbf{V}} Versuchsvorschlag \quad
+\textcolor{green}{\textbf{N}} numerischer Befund
+\subt{1 \quad Einheitlicher Abstand innerhalb eines Simulators [P, V]}
+Im stationären HBTF wirken zwei Faktoren auf die HPC-Kennfelder.
+Die lokale Koordinate misst Abweichungen in Faktor-Prozentpunkten.
+\begin{equation}
+ \ph=S_\theta^{-1}(\theta-\theta_0),\quad
+ \theta=(f_\eta,f_{\rm flow})\T,\quad
+ S_\theta=0.01 I_2,\qquad \theta_0=(0.99,0.99)\T .
+\end{equation}
+In DS05 treten an die Stelle der Multiplikatoren die beiden HPC-Modifier.
+Zentrum und diagonale Skala stammen dort aus dem jeweiligen Trainingsfold.
+Ein Eigenvektor gehört stets zu einer festgelegten Metrik. Seine Einträge
+sind zwischen den Simulatoren ohne validierte Transformation unvergleichbar.
+\subt{2 \quad Antwort bei festem Schub [T, P]}
+Seien $R$ die gekoppelten Residuen einschließlich der Schubgleichung und
+$z$ die inneren Zustände. Bei regulärem $R_z$ folgt lokal
+\begin{equation}
+ R(z,\theta,W)=0,\quad y=h(z,\theta,W),\qquad
+ H=\frac{dy}{d\theta}=h_\theta-h_zR_z^{-1}R_\theta .
+\end{equation}
+Das gilt in einer glatten Modellpartition. Für ein additiv gestörtes
+Gleichgewicht mit Störung $d_R$ und direktem Messfehler $d_h$ ist der
+zusätzliche Messbeitrag $d_h-h_zR_z^{-1}d_R$ in erster Ordnung.
+\subt{3 \quad Relativer Gain auf absoluter Drehzahl [P]}
+Sei $E$ die Diagonalmatrix zur Auswahl von Nc. $LL\T$ ist die positive
+Arbeitskovarianz der Messfehler. Für $s_b=10^{-3}$, $\beta=b/s_b$ und
+$y_0=h(z_0,\theta_0,W)$ setzen wir
+\begin{align}
+ x&=L^{-1}(y_{\rm obs}-y_0),& A_0&=L^{-1}HS_\theta,\\
+ a&=s_bL^{-1}Ey_0,&D&=s_bL^{-1}EHS_\theta .
+\end{align}
+Einsetzen von $(I+bE)(y_0+HS_\theta\ph)$ liefert
+\begin{equation}
+ m=A_0\ph+\beta(a+D\ph),\qquad
+ \min_{\ph,\beta}\|x-m\|_2^2+p(\beta-\beta_{\rm cal})^2 .
+\end{equation}
+Die unabhängige Beobachtung hat Gewicht $p=(s_b/\sigma_{\rm cal})^2$.
+Ohne sie ist $p=0$. Der Pilot verwendet feste Boxen. Ein fehlerbehaftetes
+Kalibriersignal kann die Schätzung trotz hoher Präzision verschieben.
+
+\small\textbf{Bezüge.} B2 P01--P04, Phase 5.5a und Phase 6.1, Gl. (11)--(14).
+\newpage
+\topic{Welche Information bleibt nach dem Gain?}
+\subt{4 \quad Eliminieren einer Störgröße [T]}
+Für die lokalen Spalten $A,V$ und Gewicht $W_y$ liefern die
+Normalgleichungen mit unabhängiger Zusatzpräzision $P$ und Störung $e$
+\begin{equation}
+ \begin{bmatrix}A\T W_y A&A\T W_y V\\
+ V\T W_y A&V\T W_y V+P\end{bmatrix}
+ \binom{\delta\ph}{\delta\beta}=
+ \binom{A\T W_y r}{V\T W_y r+Pe}.
+\end{equation}
+Mit $G=V\T W_yV+P$ und regulärem $G$ ergibt die zweite Zeile
+$\delta\beta=G^{-1}(V\T W_y(r-A\delta\ph)+Pe)$. In die erste eingesetzt,
+verbleibt links die effektive Information
+\begin{equation}
+ F=A\T W_yA-A\T W_yV G^{-1} V\T W_yA.
+\end{equation}
+\subt{5 \quad Spezialisierung auf J2 [P]}
+Aufgehellt ist $W_y=I$. Setze $A=A_0+\beta D$, $v=a+D\ph$,
+$s=v\T v$ und $c=A\T v$. Bei $s+p>0$ gilt
+\begin{align}
+ F(p)&=A\T A-\frac{cc\T}{s+p},&
+ \frac{\partial F}{\partial p}&=\frac{cc\T}{(s+p)^2}\succeq 0,\\
+ K_y&=F^{-1}\left(A\T-\frac{cv\T}{s+p}\right),&
+ k&=-F^{-1}c\frac{p}{s+p}.
+\end{align}
+Bei $s=0$ entfällt die Kopplung. Bei einem einzelnen, unabhängig
+gewichteten Nc-Kanal und freiem Gain entfernt die Projektion genau
+diesen Kanal. Für $p\to\infty$ ist die Drehzahlverstärkung vorgegeben.
+\subt{6 \quad Unsicherheit und Grenzen [T, P]}
+Mit $K=[K_y,k]$, $\xi=(r\T,e)\T$ und $e=(b_{\rm cal}-b)/s_b$ gilt
+\begin{equation}
+ \delta\ph\simeq K\xi,\qquad
+ \operatorname{Bias}(\hat\ph)\simeq K\,\mathbb E[\xi],\qquad
+ \Sigma_{\ph}\simeq K\Sigma_\xi K\T .
+\end{equation}
+Bei $\Sigma_\xi=\operatorname{diag}(I,1/p)$ liefert Ausmultiplizieren
+$F\Sigma_{\ph}F=A\T A-cc\T/(s+p)=F$ im linearen Modell. Frei entfällt
+die Kalibrierkomponente. Die Identität setzt korrekte Gewichte voraus.
+Das reale Rauschen und der Modellfehler sind hier unbekannt.
+
+Ein singuläres $F$ lässt eine Health-Kombination lokal unbestimmt.
+Bei einer aktiven Box gilt höchstens die Projektion auf freie Variablen
+einer stabilen Fläche. Beim Wechsel der Fläche begrenzt ein Tangentialkegel
+die zulässigen Schritte. Ein durch die Box beschränkter Fehler liefert
+keinen Nachweis zusätzlicher Sensorinformation.
+
+\small\textbf{Bezüge.} Partitionierte Regression, Phase 5.1 und 5.5a,
+Katalog P04 und Phase 5.6a T1--T3.
+\newpage
+\topic{Wie übertragen sich Fehler auf Reserven?}
+\subt{7 \quad Zwei Lastrechnungen [P]}
+Sei $\mathcal F(\theta,u)$ der bei gegebener Totaltemperatur $u$ nach
+innerem Matching verfügbare Schub. Flugbedingung und Geometrie bleiben
+fest. Der Bedarfspunkt $r$ löst $\mathcal F(\theta,u_r)=F_{\rm req}$.
+Die Grenze $l$ hat die feste Temperatur $u_l$. Für $\mathcal F_u>0$
+und einen verifizierten Ast sind die betrachteten Größen
+\begin{equation}
+ g=\begin{bmatrix}q(\theta,u_r)\\u_l-u_r\\
+ \mathcal F(\theta,u_l)-F_{\rm req}\end{bmatrix},
+ \qquad [q,M_T,M_F]=[\mathrm{kg/s},\mathrm K,\mathrm{lbf}]
+ \quad\text{(Einheiten)}.
+\end{equation}
+$q$ ist nur bei erfüllbarer Anforderung als operativer Verbrauch definiert.
+Alle folgenden partiellen Lastableitungen schließen die innere Anpassung ein.
+Differentiation der Schubvorgabe liefert
+\begin{align}
+ J_T&=-\partial_\theta u_r
+       =(\mathcal F_\theta/\mathcal F_u)_r,&
+ J_F&=(\mathcal F_\theta)_l,\\
+ J_q&=(q_\theta)_r-(q_u)_r J_T,&
+ H&=(h_\theta)_r-(h_u)_r J_T .
+\end{align}
+Die letzte Beziehung ist der Weg über die T4-Führung. Im Pilot wird
+direkt bei festem Nettoschub differenziert und mit unabhängig abgeglichenen
+Endpunkten verglichen. Ein Hebel in lbf pro Grad Rankine wird zur
+Umrechnung in lbf/K mit 1,8 multipliziert.
+\subt{8 \quad Fehlerarten und Auswertung [P, V]}
+Mit $J_g$ aus den Zeilen $J_q,J_T,J_F$, $B=J_g(\theta_0)S_\theta$,
+Wahrheit $\theta_*$ und Schätzung $\hat\theta$ gilt
+\begin{align}
+ e_\theta&=\hat\theta-\theta_*,&
+ D_g&=g(\hat\theta)-g(\theta_*),\\
+ L_g&=J_g(\theta_0)e_\theta,&
+ R_g^{\rm lin}&=D_g-L_g,\\
+ \delta g&\simeq BK\xi,&
+ \Sigma_g&\simeq BK\Sigma_\xi K\T B\T .
+\end{align}
+Äquivalent gilt $\Sigma_g\simeq J_g\Sigma_\theta J_g\T$ mit
+$\Sigma_\theta=S_\theta\Sigma_\ph S_\theta\T$. Bei Auswahl gemeinsam
+zulässiger Fälle ist die Verteilung neu zu bedingen.
+
+Für den Einsatz lautet die lokale Prognose $g_0+B\hat\ph$ ohne Kenntnis der
+Wahrheit. Ihr Rest ist $g(\hat\theta)-g_0-B\hat\ph$. Davon ist der Rest
+der verdeckten Wahrheit abzuziehen, um $R_g^{\rm lin}$ zu erhalten.
+Die Klassifikation nutzt die separaten Nullbänder der Phase 6.2a.
+\par\small\textbf{Bezüge.} E61.3--4, E04--07 und U01--06.
+\newpage
+\topic{Was kleine Reservefehler verdecken}
+\subt{9 \quad Richtungen und Verstärkung [T, V]}
+Für eine Zeile $b_g$ von $B$ und orthonormale Eigenvektoren von $F$ sei
+$Fv_i=\lambda_i v_i$, $0<\lambda_w<\lambda_s$. Im selben skalierten Raum
+definieren wir
+\begin{equation}
+ n_g=b_g\T/\|b_g\|_2,\qquad
+ \alpha_g=|n_g\T v_w|,\qquad
+ R_{g,i}=\frac{|b_gv_i|}{\sqrt{\lambda_i}} .
+\end{equation}
+Die Ausrichtung ist unabhängig vom Vorzeichen des Eigenvektors.
+Bei verschwindendem Gradienten oder mehrfachen Eigenwerten entfällt die
+eindeutige Winkelangabe. Die physikalische Zeile behält für $R_{g,i}$
+ihre Einheit. Aus der Spektralzerlegung folgt
+\begin{equation}
+ b_g F^{-1}b_g\T=R_{g,w}^2+R_{g,s}^2 .
+\end{equation}
+Eine geringe Ausrichtung kann mit hoher Verstärkung zusammentreffen.
+Diese formale Zerlegung beschreibt eine Arbeitskovarianz im Inneren.
+Sie ist weder eine empirische Prognosegüte noch eine Ausfallwahrscheinlichkeit.
+\subt{10 \quad Gemeinsame Tangente [P]}
+Am aktiven glatten Rand gilt $u_r=u_l$. Damit sind
+\begin{equation}
+ J_F=(\mathcal F_u)_l J_T,\qquad
+ t=(-n_{T,2},n_{T,1})\T,\qquad
+ J_T S_\theta t=J_F S_\theta t=0 .
+\end{equation}
+Die beiden Reserven besitzen zusammen Rang eins, sofern $J_T\ne0$.
+Ein Tangentialfehler kann beide Faktoren verändern. Die Reserven reagieren
+erst in höherer Ordnung. Die Ableitung des gekappten Schubs ist am Rand
+richtungsabhängig. Keine der berechneten Reserven wird als Messung zurückgeführt.
+\subt{11 \quad Beobachtung am START-Zentrum [N]}
+Bei sechs Kanälen steigt der kleinste Eigenwert durch das hypothetische
+Kalibriersignal von 1,369 auf 266,226. Gleichzeitig steigt die Ausrichtung
+zur thermischen Normalen von 0,00337 auf 0,01338.
+Der schwache formale Beitrag fällt von 0,02877 auf 0,00820 K.
+Der starke Beitrag bleibt mit rund 0,098 K dominant. Diese Unterscheidung
+erklärt, warum ein großer diagnostischer Informationsgewinn nur mäßig auf
+die Temperaturreserve durchschlagen kann.
+
+\small\textbf{Bezüge.} U03, Versuchsplan 6.3a, Tabellen information.csv
+und geometry.csv. Der Vergleich gilt für ein lokales stationäres Modell.
+\end{document}
